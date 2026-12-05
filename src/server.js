@@ -166,9 +166,12 @@ async function proxyHandler(req, res) {
   const controller = new AbortController();
   let headerTimer;
   let bodyTimer;
+  let clientDisconnected = false;
+  let upstreamTimedOut = false;
 
   const abortForDisconnectedClient = function () {
     if (!res.writableEnded && !controller.signal.aborted) {
+      clientDisconnected = true;
       controller.abort(new Error('El cliente cerró la conexión'));
     }
   };
@@ -185,6 +188,7 @@ async function proxyHandler(req, res) {
     if (req.headers['if-range']) headers['if-range'] = req.headers['if-range'];
 
     headerTimer = setTimeout(function () {
+      upstreamTimedOut = true;
       controller.abort(new Error('Tiempo de espera agotado al conectar con el proveedor'));
     }, UPSTREAM_HEADER_TIMEOUT_MS);
     if (headerTimer.unref) headerTimer.unref();
@@ -214,6 +218,7 @@ async function proxyHandler(req, res) {
 
     if (isHls && req.method !== 'HEAD') {
       bodyTimer = setTimeout(function () {
+        upstreamTimedOut = true;
         controller.abort(new Error('Tiempo de espera agotado leyendo playlist HLS'));
       }, HLS_BODY_TIMEOUT_MS);
       if (bodyTimer.unref) bodyTimer.unref();
@@ -278,9 +283,9 @@ async function proxyHandler(req, res) {
     completedProxyRequests++;
   } catch (error) {
     failedProxyRequests++;
-    const clientClosed = res.destroyed || res.writableEnded || controller.signal.aborted;
+    const clientClosed = clientDisconnected || res.destroyed || res.writableEnded;
     if (!clientClosed && !res.headersSent) {
-      const status = error.name === 'TimeoutError' || /Tiempo de espera/.test(error.message) ? 504 : 502;
+      const status = upstreamTimedOut || error.name === 'TimeoutError' || /Tiempo de espera/.test(error.message) ? 504 : 502;
       res.status(status).send('No se pudo obtener el contenido del proveedor.');
     } else if (!clientClosed && res.headersSent) {
       res.destroy(error);
