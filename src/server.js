@@ -265,7 +265,7 @@ async function start() {
           if (!['http:', 'https:'].includes(resolved.protocol)) {
             throw new Error('URI HLS no permitida');
           }
-          return '/proxy/' + codec.encode(resolved.toString());
+          return BASE_URL + '/proxy/' + codec.encode(resolved.toString());
         }
 
         playlist = playlist.split(/\r?\n/).map(function (line) {
