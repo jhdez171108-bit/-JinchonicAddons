@@ -12,7 +12,7 @@ const addonVersion = '2.0.0';
 
 function slug(value) {
   return String(value || '')
-    .normalize('NFD').replace(/[\\u0300-\\u036f]/g, '')
+    .normalize('NFD').replace(/[\u0300-\u036f]/g, '')
     .toLowerCase().replace(/[^a-z0-9]+/g, '-')
     .replace(/^-|-$/g, '').slice(0, 48) || 'sin-categoria';
 }
@@ -20,7 +20,7 @@ function slug(value) {
 function writeJson(relativePath, value) {
   const target = path.join(outputPath, relativePath);
   fs.mkdirSync(path.dirname(target), { recursive: true });
-  fs.writeFileSync(target, `${JSON.stringify(value)}\\n`, 'utf8');
+  fs.writeFileSync(target, `${JSON.stringify(value)}\n`, 'utf8');
 }
 
 function build() {
@@ -32,7 +32,7 @@ function build() {
   const byGroup = new Map(groups.map(group => [group, []]));
   const prepared = channels.map((channel, index) => {
     const digest = crypto.createHash('sha256')
-      .update(`${index}\\0${channel.group}\\0${channel.name}\\0${channel.url}`)
+      .update(`${index}\0${channel.group}\0${channel.name}\0${channel.url}`)
       .digest('hex').slice(0, 20);
     const id = `jinchonic-${String(index + 1).padStart(4, '0')}-${digest}`;
     const meta = {
@@ -87,7 +87,7 @@ function build() {
     generatedAt: new Date().toISOString(),
     note: 'Las URL de reproducción están expuestas por diseño en esta versión estática.'
   };
-  fs.writeFileSync(path.join(outputPath, 'build-info.json'), `${JSON.stringify(summary, null, 2)}\\n`, 'utf8');
+  fs.writeFileSync(path.join(outputPath, 'build-info.json'), `${JSON.stringify(summary, null, 2)}\n`, 'utf8');
 
   console.log(`${addonName} ${addonVersion}: ${channels.length} canales / ${groups.length} categorías`);
   groups.forEach(group => console.log(`- ${group}: ${byGroup.get(group).length}`));
