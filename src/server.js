@@ -15,7 +15,7 @@ const { createProxyCodec } = require('./security');
 const PORT = Number(process.env.PORT || 7000);
 const BASE_URL = String(process.env.PUBLIC_BASE_URL || ('http://127.0.0.1:' + PORT)).replace(/\/$/, '');
 const CACHE_MS = Math.max(30, Number(process.env.M3U_CACHE_SECONDS || 300)) * 1000;
-const PROXY_MAX_CONCURRENT = Math.min(250, Math.max(10, Number(process.env.PROXY_MAX_CONCURRENT || 80)));
+const PROXY_MAX_CONCURRENT = Math.min(250, Math.max(10, Number(process.env.PROXY_MAX_CONCURRENT || 60)));
 const UPSTREAM_HEADER_TIMEOUT_MS = Math.max(5000, Number(process.env.UPSTREAM_HEADER_TIMEOUT_MS || 15000));
 const HLS_BODY_TIMEOUT_MS = Math.max(5000, Number(process.env.HLS_BODY_TIMEOUT_MS || 15000));
 const codec = createProxyCodec(process.env.PROXY_SECRET || '');
@@ -448,8 +448,6 @@ async function start() {
   });
 
   server.keepAliveTimeout = 65000;
-  server.headersTimeout = 66000;
-  server.requestTimeout = 30000;
 
   function shutdown(signal) {
     console.log(signal + ': cerrando servidor de forma ordenada...');
