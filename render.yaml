@@ -1,0 +1,21 @@
+services:
+  - type: web
+    name: jinchonic-addons-gold
+    runtime: node
+    plan: free
+    buildCommand: npm install
+    startCommand: npm start
+    healthCheckPath: /health
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: PROXY_SECRET
+        generateValue: true
+      - key: PUBLIC_BASE_URL
+        sync: false
+      - key: M3U_PATH
+        value: /etc/secrets/channels.m3u
+      - key: M3U_CACHE_SECONDS
+        value: "300"
+      - key: ADMIN_TOKEN
+        sync: false
