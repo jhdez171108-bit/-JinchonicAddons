@@ -8,16 +8,29 @@ const fs = require('node:fs/promises');
 const path = require('node:path');
 const crypto = require('node:crypto');
 const { Readable } = require('node:stream');
+const { pipeline } = require('node:stream/promises');
 const { parseM3U } = require('./m3u');
 const { createProxyCodec } = require('./security');
 
 const PORT = Number(process.env.PORT || 7000);
 const BASE_URL = String(process.env.PUBLIC_BASE_URL || ('http://127.0.0.1:' + PORT)).replace(/\/$/, '');
 const CACHE_MS = Math.max(30, Number(process.env.M3U_CACHE_SECONDS || 300)) * 1000;
+const PROXY_MAX_CONCURRENT = Math.min(250, Math.max(10, Number(process.env.PROXY_MAX_CONCURRENT || 80)));
+const UPSTREAM_HEADER_TIMEOUT_MS = Math.max(5000, Number(process.env.UPSTREAM_HEADER_TIMEOUT_MS || 15000));
+const HLS_BODY_TIMEOUT_MS = Math.max(5000, Number(process.env.HLS_BODY_TIMEOUT_MS || 15000));
 const codec = createProxyCodec(process.env.PROXY_SECRET || '');
 
-let cache = { expires: 0, channels: [], byId: new Map(), groups: [] };
+let cache = {
+  expires: 0,
+  channels: [],
+  byId: new Map(),
+  byGroup: new Map(),
+  groups: []
+};
 let loading = null;
+let activeProxyRequests = 0;
+let completedProxyRequests = 0;
+let failedProxyRequests = 0;
 
 async function getM3UText() {
   if (process.env.M3U_URL) {
@@ -27,7 +40,7 @@ async function getM3UText() {
       headers,
       signal: AbortSignal.timeout(20000)
     });
-    if (!response.ok) throw new Error('No se pudo obtener la M3U: HTTP ' + response.status);
+    if (!response.ok) throw new Error('No se pudo obtener la lista M3U: HTTP ' + response.status);
     return response.text();
   }
 
@@ -52,27 +65,45 @@ function channelId(url, index) {
     .slice(0, 24);
 }
 
+function normalizeSearch(value) {
+  return String(value || '')
+    .normalize('NFD')
+    .replace(/[\u0300-\u036f]/g, '')
+    .toLocaleLowerCase('es')
+    .trim();
+}
+
 async function getChannels(force) {
   if (!force && cache.expires > Date.now() && cache.channels.length) return cache;
   if (loading) return loading;
 
-  loading = (async function () {
+  const pending = (async function () {
     const parsed = parseM3U(await getM3UText());
     const byId = new Map();
+    const byGroup = new Map();
+
     const channels = parsed.map(function (item, index) {
       const id = channelId(item.url, index);
-      const channel = Object.assign({}, item, { id: id, type: 'tv' });
+      const channel = Object.assign({}, item, {
+        id: id,
+        type: 'tv',
+        searchName: normalizeSearch(item.name)
+      });
+
       byId.set(id, channel);
+      if (!byGroup.has(channel.group)) byGroup.set(channel.group, []);
+      byGroup.get(channel.group).push(channel);
       return channel;
     });
 
-    const groups = Array.from(new Set(channels.map(function (c) { return c.group; })))
+    const groups = Array.from(byGroup.keys())
       .sort(function (a, b) { return a.localeCompare(b, 'es'); });
 
     cache = {
       expires: Date.now() + CACHE_MS,
       channels: channels,
       byId: byId,
+      byGroup: byGroup,
       groups: groups
     };
 
@@ -80,10 +111,11 @@ async function getChannels(force) {
     return cache;
   })();
 
+  loading = pending;
   try {
-    return await loading;
+    return await pending;
   } finally {
-    loading = null;
+    if (loading === pending) loading = null;
   }
 }
 
@@ -117,10 +149,159 @@ const DEFAULT_GROUPS = [
   '99 - SIN IDENTIFICAR'
 ];
 
+async function proxyHandler(req, res) {
+  if (activeProxyRequests >= PROXY_MAX_CONCURRENT) {
+    res.set('Retry-After', '2');
+    return res.status(503).send('Servidor ocupado. Intenta nuevamente en unos segundos.');
+  }
+
+  let upstream;
+  try {
+    upstream = codec.decode(req.params.token);
+  } catch (_error) {
+    return res.sendStatus(404);
+  }
+
+  activeProxyRequests++;
+  const controller = new AbortController();
+  let headerTimer;
+  let bodyTimer;
+
+  const abortForDisconnectedClient = function () {
+    if (!res.writableEnded && !controller.signal.aborted) {
+      controller.abort(new Error('El cliente cerró la conexión'));
+    }
+  };
+
+  req.on('aborted', abortForDisconnectedClient);
+  res.on('close', abortForDisconnectedClient);
+
+  try {
+    const headers = {
+      'user-agent': 'JinchonicAddons/1.1',
+      'accept': req.get('accept') || '*/*'
+    };
+    if (req.headers.range) headers.range = req.headers.range;
+    if (req.headers['if-range']) headers['if-range'] = req.headers['if-range'];
+
+    headerTimer = setTimeout(function () {
+      controller.abort(new Error('Tiempo de espera agotado al conectar con el proveedor'));
+    }, UPSTREAM_HEADER_TIMEOUT_MS);
+    if (headerTimer.unref) headerTimer.unref();
+
+    const upstreamResponse = await fetch(upstream, {
+      method: req.method === 'HEAD' ? 'HEAD' : 'GET',
+      headers: headers,
+      redirect: 'follow',
+      signal: controller.signal
+    });
+
+    clearTimeout(headerTimer);
+    headerTimer = null;
+
+    if (!upstreamResponse.ok && upstreamResponse.status !== 206) {
+      if (upstreamResponse.body) {
+        upstreamResponse.body.cancel().catch(function () {});
+      }
+      failedProxyRequests++;
+      return res.status(upstreamResponse.status).end();
+    }
+
+    const finalUrl = upstreamResponse.url || upstream;
+    const parsedFinal = new URL(finalUrl);
+    const contentType = upstreamResponse.headers.get('content-type') || '';
+    const isHls = /mpegurl/i.test(contentType) || /\.m3u8$/i.test(parsedFinal.pathname);
+
+    if (isHls && req.method !== 'HEAD') {
+      bodyTimer = setTimeout(function () {
+        controller.abort(new Error('Tiempo de espera agotado leyendo playlist HLS'));
+      }, HLS_BODY_TIMEOUT_MS);
+      if (bodyTimer.unref) bodyTimer.unref();
+
+      let playlist;
+      try {
+        playlist = await upstreamResponse.text();
+      } finally {
+        clearTimeout(bodyTimer);
+        bodyTimer = null;
+      }
+
+      function proxiedUrl(raw) {
+        const resolved = new URL(raw, finalUrl);
+        if (!['http:', 'https:'].includes(resolved.protocol)) {
+          throw new Error('URI HLS no permitida');
+        }
+        return BASE_URL + '/proxy/' + codec.encode(resolved.toString());
+      }
+
+      playlist = playlist.split(/\r?\n/).map(function (line) {
+        const trimmed = line.trim();
+        if (!trimmed) return line;
+        if (!trimmed.startsWith('#')) return proxiedUrl(trimmed);
+        return line.replace(/URI="([^"]+)"/g, function (_match, uri) {
+          return 'URI="' + proxiedUrl(uri) + '"';
+        });
+      }).join('\n');
+
+      completedProxyRequests++;
+      return res.status(upstreamResponse.status)
+        .set('content-type', 'application/vnd.apple.mpegurl')
+        .set('cache-control', 'no-store')
+        .send(playlist);
+    }
+
+    const headersToForward = [
+      'content-type',
+      'content-range',
+      'accept-ranges',
+      'cache-control',
+      'etag',
+      'last-modified',
+      'expires'
+    ];
+
+    headersToForward.forEach(function (name) {
+      const value = upstreamResponse.headers.get(name);
+      if (value) res.set(name, value);
+    });
+
+    res.status(upstreamResponse.status);
+    if (req.method === 'HEAD' || !upstreamResponse.body) {
+      completedProxyRequests++;
+      return res.end();
+    }
+
+    // pipeline() respects backpressure and tears down the upstream stream if the client disconnects.
+    await pipeline(Readable.fromWeb(upstreamResponse.body), res, {
+      signal: controller.signal
+    });
+    completedProxyRequests++;
+  } catch (error) {
+    failedProxyRequests++;
+    const clientClosed = res.destroyed || res.writableEnded || controller.signal.aborted;
+    if (!clientClosed && !res.headersSent) {
+      const status = error.name === 'TimeoutError' || /Tiempo de espera/.test(error.message) ? 504 : 502;
+      res.status(status).send('No se pudo obtener el contenido del proveedor.');
+    } else if (!clientClosed && res.headersSent) {
+      res.destroy(error);
+    }
+
+    if (!controller.signal.aborted) {
+      console.error('Proxy error:', error.message);
+    }
+  } finally {
+    if (headerTimer) clearTimeout(headerTimer);
+    if (bodyTimer) clearTimeout(bodyTimer);
+    req.off('aborted', abortForDisconnectedClient);
+    res.off('close', abortForDisconnectedClient);
+    activeProxyRequests = Math.max(0, activeProxyRequests - 1);
+  }
+}
+
 async function start() {
   let initial;
   try {
-    initial = await getChannels();
+    initial = await getChannels(false);
   } catch (error) {
     console.warn('M3U aún no configurada; el servidor iniciará y esperará el archivo secreto:', error.message);
     initial = { channels: [], groups: DEFAULT_GROUPS };
@@ -137,7 +318,7 @@ async function start() {
 
   const manifest = {
     id: 'ni.jinchonic.addons.gold',
-    version: '1.0.0',
+    version: '1.1.0',
     name: 'JINCHONIC ADDONS GOLD',
     description: 'Catálogo privado de televisión en directo organizado por categorías.',
     resources: ['catalog', 'meta', 'stream'],
@@ -151,23 +332,18 @@ async function start() {
 
   builder.defineCatalogHandler(async function (args) {
     const data = await getChannels(false);
-    const group = data.groups.find(function (g, index) {
-      return catalogId(g, index) === args.id;
+    const groupIndex = data.groups.findIndex(function (group, index) {
+      return catalogId(group, index) === args.id;
     });
+    if (groupIndex < 0) return { metas: [] };
 
-    if (!group) return { metas: [] };
+    const group = data.groups[groupIndex];
+    let channels = data.byGroup.get(group) || [];
 
-    let channels = data.channels.filter(function (channel) {
-      return channel.group === group;
-    });
-
-    const search = args.extra && args.extra.search
-      ? String(args.extra.search).trim().toLocaleLowerCase('es')
-      : '';
-
+    const search = normalizeSearch(args.extra && args.extra.search);
     if (search) {
       channels = channels.filter(function (channel) {
-        return channel.name.toLocaleLowerCase('es').includes(search);
+        return channel.searchName.includes(search);
       });
     }
 
@@ -196,22 +372,40 @@ async function start() {
   const app = express();
   app.disable('x-powered-by');
 
+  app.use('/proxy', function (req, res, next) {
+    res.set('Access-Control-Allow-Origin', '*');
+    res.set('Access-Control-Allow-Methods', 'GET, HEAD, OPTIONS');
+    res.set('Access-Control-Allow-Headers', 'Range, If-Range, Content-Type');
+    res.set('Access-Control-Expose-Headers', 'Accept-Ranges, Content-Range, Content-Type, ETag');
+    res.set('X-Content-Type-Options', 'nosniff');
+
+    if (req.method === 'OPTIONS') return res.sendStatus(204);
+    next();
+  });
+
   app.get('/health', async function (_req, res) {
     try {
       const data = await getChannels(false);
-      res.json({
+      res.set('cache-control', 'no-store').json({
         ok: true,
+        playlistReady: data.channels.length > 0,
         addon: manifest.name,
+        version: manifest.version,
         channels: data.channels.length,
-        categories: data.groups.length
+        categories: data.groups.length,
+        activeProxyRequests: activeProxyRequests,
+        maxProxyRequests: PROXY_MAX_CONCURRENT,
+        completedProxyRequests: completedProxyRequests,
+        failedProxyRequests: failedProxyRequests,
+        uptimeSeconds: Math.round(process.uptime())
       });
     } catch (_error) {
-      res.json({
-        ok: true,
+      res.status(503).set('cache-control', 'no-store').json({
+        ok: false,
         playlistReady: false,
         channels: 0,
         categories: 0,
-        message: 'Servidor activo; falta configurar el archivo M3U secreto.'
+        message: 'No se pudo cargar la lista M3U.'
       });
     }
   });
@@ -230,79 +424,32 @@ async function start() {
     }
   });
 
-  app.get('/proxy/:token', async function (req, res) {
-    let upstream;
-    try {
-      upstream = codec.decode(req.params.token);
-    } catch (_error) {
-      return res.sendStatus(404);
-    }
-
-    try {
-      const headers = { 'user-agent': 'JinchonicAddons/1.0' };
-      if (req.headers.range) headers.range = req.headers.range;
-
-      const upstreamResponse = await fetch(upstream, {
-        headers: headers,
-        redirect: 'follow',
-        signal: AbortSignal.timeout(25000)
-      });
-
-      if (!upstreamResponse.ok && upstreamResponse.status !== 206) {
-        return res.status(upstreamResponse.status).end();
-      }
-
-      const finalUrl = upstreamResponse.url || upstream;
-      const parsedFinal = new URL(finalUrl);
-      const contentType = upstreamResponse.headers.get('content-type') || '';
-      const isHls = /mpegurl/i.test(contentType) || /\.m3u8$/i.test(parsedFinal.pathname);
-
-      if (isHls) {
-        let playlist = await upstreamResponse.text();
-
-        function proxiedUrl(raw) {
-          const resolved = new URL(raw, finalUrl);
-          if (!['http:', 'https:'].includes(resolved.protocol)) {
-            throw new Error('URI HLS no permitida');
-          }
-          return BASE_URL + '/proxy/' + codec.encode(resolved.toString());
-        }
-
-        playlist = playlist.split(/\r?\n/).map(function (line) {
-          const trimmed = line.trim();
-          if (!trimmed) return line;
-          if (!trimmed.startsWith('#')) return proxiedUrl(trimmed);
-          return line.replace(/URI="([^"]+)"/g, function (_match, uri) {
-            return 'URI="' + proxiedUrl(uri) + '"';
-          });
-        }).join('\n');
-
-        return res.status(upstreamResponse.status)
-          .set('content-type', 'application/vnd.apple.mpegurl')
-          .set('cache-control', 'no-store')
-          .send(playlist);
-      }
-
-      ['content-type', 'content-length', 'content-range', 'accept-ranges', 'cache-control']
-        .forEach(function (name) {
-          const value = upstreamResponse.headers.get(name);
-          if (value) res.set(name, value);
-        });
-
-      res.status(upstreamResponse.status);
-      if (!upstreamResponse.body) return res.end();
-      Readable.fromWeb(upstreamResponse.body).pipe(res);
-    } catch (error) {
-      console.error('Proxy error:', error.message);
-      if (!res.headersSent) res.status(502).send('No se pudo reproducir este canal.');
-    }
-  });
+  app.get('/proxy/:token', proxyHandler);
+  app.head('/proxy/:token', proxyHandler);
 
   app.use(getRouter(builder.getInterface()));
 
-  app.listen(PORT, '0.0.0.0', function () {
-    console.log('JINCHONIC ADDONS GOLD escuchando en ' + BASE_URL);
+  const server = app.listen(PORT, '0.0.0.0', function () {
+    console.log('JINCHONIC ADDONS GOLD v1.1.0 escuchando en ' + BASE_URL);
+    console.log('Proxy concurrente máximo configurado: ' + PROXY_MAX_CONCURRENT);
   });
+
+  server.keepAliveTimeout = 65000;
+  server.headersTimeout = 66000;
+  server.requestTimeout = 30000;
+
+  function shutdown(signal) {
+    console.log(signal + ': cerrando servidor de forma ordenada...');
+    server.close(function () {
+      process.exit(0);
+    });
+    setTimeout(function () {
+      process.exit(1);
+    }, 10000).unref();
+  }
+
+  process.once('SIGTERM', function () { shutdown('SIGTERM'); });
+  process.once('SIGINT', function () { shutdown('SIGINT'); });
 }
 
 start().catch(function (error) {
