@@ -132,6 +132,7 @@ Solo después de revisar la configuración anterior se permite ejecutar k6 contr
 ```powershell
 $env:BASE_URL = "https://<addon-staging>.onrender.com"
 $env:ALLOW_REMOTE = "true"
+$env:SYNTHETIC_DATA_ONLY = "YES"
 k6 run test/load/catalog-200.js
 k6 run test/load/proxy-200.js
 ```
