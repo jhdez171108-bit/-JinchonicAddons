@@ -21,7 +21,7 @@ function boundedInteger(value, fallback, min, max) {
 const PORT = boundedInteger(process.env.PORT, 7000, 1, 65535);
 const BASE_URL = String(process.env.PUBLIC_BASE_URL || ('http://127.0.0.1:' + PORT)).replace(/\/$/, '');
 const CACHE_MS = boundedInteger(process.env.M3U_CACHE_SECONDS, 300, 30, 86400) * 1000;
-const PROXY_MAX_CONCURRENT = boundedInteger(process.env.PROXY_MAX_CONCURRENT, 60, 10, 250);
+const PROXY_MAX_CONCURRENT = boundedInteger(process.env.PROXY_MAX_CONCURRENT, 60, 10, 500);
 const UPSTREAM_HEADER_TIMEOUT_MS = boundedInteger(process.env.UPSTREAM_HEADER_TIMEOUT_MS, 15000, 5000, 120000);
 const HLS_BODY_TIMEOUT_MS = boundedInteger(process.env.HLS_BODY_TIMEOUT_MS, 15000, 5000, 120000);
 const codec = createProxyCodec(process.env.PROXY_SECRET || '');
