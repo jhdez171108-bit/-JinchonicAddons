@@ -103,8 +103,28 @@ function makeMeta(channel) {
   };
 }
 
+const DEFAULT_GROUPS = [
+  'Deportes',
+  'Infantiles',
+  'Noticias',
+  'Películas',
+  'Documentales y entretenimiento',
+  'Novelas y series',
+  'Música y radio',
+  'Religiosos',
+  'Nacionales y regionales',
+  'Variedades',
+  'Sin identificar'
+];
+
 async function start() {
-  const initial = await getChannels();
+  let initial;
+  try {
+    initial = await getChannels();
+  } catch (error) {
+    console.warn('M3U aún no configurada; el servidor iniciará y esperará el archivo secreto:', error.message);
+    initial = { channels: [], groups: DEFAULT_GROUPS };
+  }
 
   const catalogs = initial.groups.map(function (group, index) {
     return {
@@ -186,7 +206,13 @@ async function start() {
         categories: data.groups.length
       });
     } catch (_error) {
-      res.status(503).json({ ok: false, error: 'M3U no disponible' });
+      res.json({
+        ok: true,
+        playlistReady: false,
+        channels: 0,
+        categories: 0,
+        message: 'Servidor activo; falta configurar el archivo M3U secreto.'
+      });
     }
   });
 
