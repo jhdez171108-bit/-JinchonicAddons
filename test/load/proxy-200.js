@@ -22,7 +22,7 @@ export const options = {
   },
   thresholds: {
     http_req_failed: ['rate<0.01'],
-    'http_req_duration{kind:proxy}': ['p(95)<18000', 'p(99)<22000']
+    'http_req_duration{kind:segment}': ['p(95)<18000', 'p(99)<22000']
   }
 };
 
@@ -55,20 +55,42 @@ export function setup() {
 
   const streams = streamResponse.json().streams || [];
   if (!streams.length || !streams[0].url) fail('No se obtuvo URL de proxy.');
-  return { proxyUrl: streams[0].url };
+  return { playlistProxyUrl: streams[0].url };
 }
 
 export default function (data) {
-  // This test points only to test/fixtures/load-test.m3u and test/mock-origin.js.
-  // It must never be run against a production M3U/provider stream.
-  const response = http.get(data.proxyUrl, {
-    timeout: '35s',
-    tags: { kind: 'proxy' }
+  // This script requires test/fixtures/load-test.m3u and test/mock-origin.js.
+  // Never run it against production M3U entries or provider URLs.
+  const playlist = http.get(data.playlistProxyUrl, {
+    timeout: '10s',
+    tags: { kind: 'playlist' }
   });
 
-  check(response, {
-    'proxy responde HTTP 200': (r) => r.status === 200,
-    'proxy entrega bytes': (r) => r.body && r.body.length > 0
+  const playlistOk = check(playlist, {
+    'playlist proxy HTTP 200': (r) => r.status === 200,
+    'playlist points to this proxy': (r) => r.body && r.body.includes(BASE_URL + '/proxy/'),
+    'playlist hides synthetic origin URL': (r) => r.body && !r.body.includes('127.0.0.1:7801')
+  });
+  if (!playlistOk) {
+    sleep(1);
+    return;
+  }
+
+  const segmentUrl = playlist.body.split(/\r?\n/).map((line) => line.trim())
+    .find((line) => line.startsWith('http') && line.includes('/proxy/'));
+  if (!segmentUrl) {
+    check(false, { 'playlist contains rewritten segment URL': () => false });
+    sleep(1);
+    return;
+  }
+
+  const segment = http.get(segmentUrl, {
+    timeout: '35s',
+    tags: { kind: 'segment' }
+  });
+  check(segment, {
+    'segment proxy HTTP 200': (r) => r.status === 200,
+    'segment returns synthetic bytes': (r) => r.body && r.body.length > 0
   });
 
   sleep(1);
