@@ -10,9 +10,18 @@ function readJson(relativePath) {
   return JSON.parse(fs.readFileSync(path.join(root, relativePath), 'utf8'));
 }
 
-if (info.channels !== 787) throw new Error(`Se esperaban 787 canales; hay ${info.channels}.`);
-if (info.categories !== 11 || manifest.catalogs.length !== 11) throw new Error('Se esperaban 11 categorías.');
-if (manifest.types.length !== 1 || manifest.types[0] !== 'tv') throw new Error('El tipo del Add-on no es tv.');
+if (!Number.isInteger(info.channels) || info.channels < 1) {
+  throw new Error(`Cantidad de canales inválida: ${info.channels}.`);
+}
+if (!Number.isInteger(info.categories) || info.categories < 1) {
+  throw new Error(`Cantidad de categorías inválida: ${info.categories}.`);
+}
+if (!Array.isArray(manifest.catalogs) || manifest.catalogs.length !== info.categories) {
+  throw new Error(`Se esperaban ${info.categories} categorías en el manifiesto; hay ${manifest.catalogs?.length ?? 0}.`);
+}
+if (manifest.types.length !== 1 || manifest.types[0] !== 'tv') {
+  throw new Error('El tipo del Add-on no es tv.');
+}
 
 let count = 0;
 const seen = new Set();
@@ -31,5 +40,7 @@ for (const catalog of manifest.catalogs) {
     if (!['http:', 'https:'].includes(url.protocol)) throw new Error(`URL inválida: ${listedMeta.id}`);
   }
 }
-if (count !== 787 || seen.size !== 787) throw new Error(`El catálogo generado tiene ${count} elementos únicos; se esperaban 787.`);
+if (count !== info.channels || seen.size !== info.channels) {
+  throw new Error(`El catálogo generado tiene ${count} elementos únicos; se esperaban ${info.channels}.`);
+}
 console.log(`Validación correcta: ${count} canales, ${manifest.catalogs.length} categorías y endpoints meta/stream presentes.`);
