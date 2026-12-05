@@ -17,3 +17,9 @@ services:
         value: /etc/secrets/channels.m3u
       - key: M3U_CACHE_SECONDS
         value: "300"
+      - key: PROXY_MAX_CONCURRENT
+        value: "60"
+      - key: UPSTREAM_HEADER_TIMEOUT_MS
+        value: "15000"
+      - key: HLS_BODY_TIMEOUT_MS
+        value: "15000"
