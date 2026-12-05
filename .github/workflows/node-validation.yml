@@ -20,5 +20,7 @@ jobs:
         run: npm install
       - name: Check server syntax
         run: node --check src/server.js
+      - name: Check synthetic origin syntax
+        run: node --check test/mock-origin.js
       - name: Run unit tests
         run: npm test
