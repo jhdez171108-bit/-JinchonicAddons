@@ -1,0 +1,58 @@
+name: Build and deploy JINCHONIC ADDONS GOLD to GitHub Pages
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'site-data/static-addon-source.zip.b64'
+      - '.github/workflows/deploy-pages.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: github-pages
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Decode static add-on source bundle
+        run: |
+          mkdir -p addon-source
+          base64 --decode site-data/static-addon-source.zip.b64 > /tmp/jinchonic-static-source.zip
+          unzip -q /tmp/jinchonic-static-source.zip -d addon-source
+      - name: Generate static Stremio add-on
+        env:
+          M3U_PATH: ${{ github.workspace }}/addon-source/site-data/channels.m3u
+          STATIC_OUT_DIR: ${{ github.workspace }}/dist
+        run: node addon-source/scripts/build-static-addon.js
+      - name: Verify generated catalog
+        run: node addon-source/scripts/verify-static-addon.js dist
+      - name: Configure GitHub Pages
+        uses: actions/configure-pages@v5
+      - name: Upload Pages artifact
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: dist
+
+  deploy:
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    runs-on: ubuntu-latest
+    needs: build
+    steps:
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4

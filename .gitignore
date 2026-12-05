@@ -6,3 +6,7 @@ private/*
 !private/.gitkeep
 *.log
 .DS_Store
+dist/
+.build-input/
+.bundle-source/
+.bundle-test/
