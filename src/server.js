@@ -12,12 +12,18 @@ const { pipeline } = require('node:stream/promises');
 const { parseM3U } = require('./m3u');
 const { createProxyCodec } = require('./security');
 
-const PORT = Number(process.env.PORT || 7000);
+function boundedInteger(value, fallback, min, max) {
+  const parsed = Number.parseInt(value, 10);
+  if (!Number.isFinite(parsed)) return fallback;
+  return Math.min(max, Math.max(min, parsed));
+}
+
+const PORT = boundedInteger(process.env.PORT, 7000, 1, 65535);
 const BASE_URL = String(process.env.PUBLIC_BASE_URL || ('http://127.0.0.1:' + PORT)).replace(/\/$/, '');
-const CACHE_MS = Math.max(30, Number(process.env.M3U_CACHE_SECONDS || 300)) * 1000;
-const PROXY_MAX_CONCURRENT = Math.min(250, Math.max(10, Number(process.env.PROXY_MAX_CONCURRENT || 60)));
-const UPSTREAM_HEADER_TIMEOUT_MS = Math.max(5000, Number(process.env.UPSTREAM_HEADER_TIMEOUT_MS || 15000));
-const HLS_BODY_TIMEOUT_MS = Math.max(5000, Number(process.env.HLS_BODY_TIMEOUT_MS || 15000));
+const CACHE_MS = boundedInteger(process.env.M3U_CACHE_SECONDS, 300, 30, 86400) * 1000;
+const PROXY_MAX_CONCURRENT = boundedInteger(process.env.PROXY_MAX_CONCURRENT, 60, 10, 250);
+const UPSTREAM_HEADER_TIMEOUT_MS = boundedInteger(process.env.UPSTREAM_HEADER_TIMEOUT_MS, 15000, 5000, 120000);
+const HLS_BODY_TIMEOUT_MS = boundedInteger(process.env.HLS_BODY_TIMEOUT_MS, 15000, 5000, 120000);
 const codec = createProxyCodec(process.env.PROXY_SECRET || '');
 
 let cache = {
