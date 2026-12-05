@@ -17,5 +17,3 @@ services:
         value: /etc/secrets/channels.m3u
       - key: M3U_CACHE_SECONDS
         value: "300"
-      - key: ADMIN_TOKEN
-        sync: false
