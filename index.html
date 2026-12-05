@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>JINCHONIC ADDONS GOLD</title>
+  <style>
+    :root{color-scheme:dark;background:#090b10;color:#f7f1e3;font-family:Arial,sans-serif}
+    body{margin:0;min-height:100vh;display:grid;place-items:center;padding:24px;box-sizing:border-box}
+    main{max-width:680px;width:100%;border:1px solid #b58c35;border-radius:18px;padding:32px;box-sizing:border-box;background:#11141b}
+    h1{color:#e6bf62;margin-top:0}p{line-height:1.6;color:#d6d2c8}a{color:#f1cc70;overflow-wrap:anywhere}
+    .stat{display:inline-block;padding:9px 12px;margin:6px 6px 6px 0;border:1px solid #55431f;border-radius:10px}
+    code{background:#080a0f;padding:4px 6px;border-radius:5px;overflow-wrap:anywhere}
+  </style>
+</head>
+<body>
+  <main>
+    <h1>JINCHONIC ADDONS GOLD</h1>
+    <p>Add-on estático de televisión en directo para Stremio, publicado mediante GitHub Pages.</p>
+    <span class="stat">787 canales</span><span class="stat">11 categorías</span>
+    <p>Para instalarlo en Stremio, agrega esta dirección como URL de complemento:</p>
+    <p><code id="install-url">manifest.json</code></p>
+    <p><a href="manifest.json">Abrir manifest.json</a> · <a href="build-info.json">Ver resumen del catálogo</a></p>
+    <p><small>Esta modalidad entrega directamente las URL de reproducción; no utiliza proxy ni oculta las direcciones de origen.</small></p>
+  </main>
+  <script>document.getElementById('install-url').textContent = new URL('manifest.json', location.href).href;</script>
+</body>
+</html>

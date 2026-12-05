@@ -4,8 +4,13 @@ on:
   push:
     branches: [main]
     paths:
-      - 'site-data/static-addon-source.zip.b64'
+      - 'site-data/channels.m3u.gz.b64'
+      - 'scripts/build-static-addon.js'
+      - 'scripts/verify-static-addon.js'
+      - 'src/m3u.js'
+      - 'index.html'
       - '.github/workflows/deploy-pages.yml'
+      - 'package.json'
   workflow_dispatch:
 
 permissions:
@@ -27,18 +32,18 @@ jobs:
         uses: actions/setup-node@v4
         with:
           node-version: 22
-      - name: Decode static add-on source bundle
+      - name: Recover M3U source file
+        shell: bash
         run: |
-          mkdir -p addon-source
-          base64 --decode site-data/static-addon-source.zip.b64 > /tmp/jinchonic-static-source.zip
-          unzip -q /tmp/jinchonic-static-source.zip -d addon-source
+          mkdir -p .build-input
+          base64 --decode site-data/channels.m3u.gz.b64 | gzip --decompress > .build-input/channels.m3u
       - name: Generate static Stremio add-on
         env:
-          M3U_PATH: ${{ github.workspace }}/addon-source/site-data/channels.m3u
+          M3U_PATH: ${{ github.workspace }}/.build-input/channels.m3u
           STATIC_OUT_DIR: ${{ github.workspace }}/dist
-        run: node addon-source/scripts/build-static-addon.js
+        run: npm run build:static
       - name: Verify generated catalog
-        run: node addon-source/scripts/verify-static-addon.js dist
+        run: npm run verify:static
       - name: Configure GitHub Pages
         uses: actions/configure-pages@v5
       - name: Upload Pages artifact
