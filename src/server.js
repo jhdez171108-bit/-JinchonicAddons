@@ -104,17 +104,17 @@ function makeMeta(channel) {
 }
 
 const DEFAULT_GROUPS = [
-  'Deportes',
-  'Infantiles',
-  'Noticias',
-  'Películas',
-  'Documentales y entretenimiento',
-  'Novelas y series',
-  'Música y radio',
-  'Religiosos',
-  'Nacionales y regionales',
-  'Variedades',
-  'Sin identificar'
+  '01 - DEPORTES',
+  '02 - INFANTILES',
+  '03 - NOTICIAS',
+  '04 - PELÍCULAS',
+  '05 - DOCUMENTALES Y ENTRETENIMIENTO',
+  '06 - NOVELAS Y SERIES',
+  '07 - MÚSICA Y RADIO',
+  '08 - RELIGIOSOS',
+  '09 - CANALES NACIONALES Y REGIONALES',
+  '10 - VARIEDADES',
+  '99 - SIN IDENTIFICAR'
 ];
 
 async function start() {
