@@ -27,6 +27,10 @@ export const options = {
 };
 
 export function setup() {
+  const isLocal = /^http:\/\/(127\.0\.0\.1|localhost):7000$/.test(BASE_URL);
+  if (!isLocal && __ENV.ALLOW_REMOTE !== 'true') fail('Destino remoto bloqueado. Usa un servicio de staging con datos sintéticos y ALLOW_REMOTE=true.');
+  if (/jinchonicaddons\.onrender\.com/i.test(BASE_URL)) fail('No ejecutar pruebas de carga contra producción.');
+
   const response = http.get(BASE_URL + '/manifest.json', { tags: { kind: 'manifest' } });
   if (!check(response, {
     'manifest responde HTTP 200': (r) => r.status === 200,
