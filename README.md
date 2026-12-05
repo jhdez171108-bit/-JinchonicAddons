@@ -73,6 +73,6 @@ Instalar en Stremio la URL HTTPS pública terminada en `/manifest.json`. El SDK 
 
 Documentación: https://stremio.github.io/stremio-addon-sdk/
 
-## Pruebas de carga
+## Pruebas de carga para 200 sesiones
 
-El plan de carga para 200 sesiones está en [`LOAD_TEST_PLAN.md`](./LOAD_TEST_PLAN.md). Incluye scripts k6 para catálogo y streams HLS sintéticos. Ejecutarlos solo en local o staging con origen sintético; nunca contra la M3U de producción.
+Consulta [LOAD_TEST_PLAN.md](./LOAD_TEST_PLAN.md) y los scripts en `test/load/`. Las pruebas usan un origen HLS sintético. Los scripts bloquean el dominio de producción; para staging remoto exigen `ALLOW_REMOTE=true` y `SYNTHETIC_DATA_ONLY=YES`.
