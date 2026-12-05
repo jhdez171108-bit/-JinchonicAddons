@@ -1,6 +1,6 @@
 # JINCHONIC ADDONS GOLD
 
-Add-on de TV en directo para Stremio basado en una lista M3U privada. Agrupa canales por `group-title` y devuelve streams mediante un proxy HTTPS.
+Add-on de TV en directo para Stremio basado en una lista M3U privada. Agrupa canales por `group-title` y entrega streams mediante un proxy HTTPS. La versión 1.1 mejora los índices del catálogo, el control de conexiones y el flujo de video.
 
 ## Seguridad
 
@@ -51,11 +51,24 @@ Configurar `PUBLIC_BASE_URL` con la URL HTTPS asignada por Render y mantener `M3
 
 Instalar en Stremio la URL HTTPS pública terminada en `/manifest.json`. El SDK oficial gestiona el protocolo de catálogo, metadatos y streams.
 
+## Optimizaciones 1.1.0
+
+- Índice de canales por categoría para evitar filtrar toda la lista en cada consulta.
+- Índice de búsqueda normalizado para nombres con acentos.
+- Proxy de segmentos con `pipeline()` y backpressure para no acumular el video en memoria.
+- Cancelación de la solicitud al proveedor cuando el reproductor cierra la conexión.
+- Tiempo máximo separado para conectar con el proveedor y leer playlists HLS.
+- Límite configurable de solicitudes simultáneas del proxy (predeterminado: 60); si se alcanza, devuelve HTTP 503 y `Retry-After`.
+- Conserva temporalmente el último índice M3U válido si la fuente falla durante una actualización.
+- Endpoint `/health` muestra versión, uso del proxy y estado de la lista.
+
 ## Limitaciones de esta versión
 
 - Los 787 registros se procesaron en la M3U organizada, pero no se ha probado la reproducción de todos los canales.
 - Algunos proveedores con DRM, cookies, cabeceras especiales o restricciones anti-proxy pueden requerir ajustes.
 - No se incluye EPG/XMLTV.
 - Las direcciones de origen quedan ocultas tras el proxy, pero el proxy no equivale a protección DRM ni a autenticación individual.
+- El límite de solicitudes proxy no representa un número garantizado de usuarios: cada reproducción HLS puede generar varias solicitudes simultáneas.
+- Render Free tiene 0.1 CPU y 512 MB RAM, suspende servicios inactivos y no permite escalar a varias instancias. Es una configuración de prueba, no de producción continua.
 
 Documentación: https://stremio.github.io/stremio-addon-sdk/
