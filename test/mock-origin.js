@@ -14,7 +14,9 @@ const server = http.createServer(function (req, res) {
   }
 
   if (url.pathname === '/master.m3u8' && req.method === 'GET') {
-    const segmentUrl = new URL('/stream.ts?durationMs=15000&chunkBytes=16384&intervalMs=1000', 'http://127.0.0.1:' + PORT);
+    const mockChunkBytes = Math.min(262144, Math.max(1024, Number(process.env.MOCK_CHUNK_BYTES || 16384)));
+    const mockIntervalMs = Math.min(5000, Math.max(100, Number(process.env.MOCK_INTERVAL_MS || 1000)));
+    const segmentUrl = new URL('/stream.ts?durationMs=15000&chunkBytes=' + mockChunkBytes + '&intervalMs=' + mockIntervalMs, 'http://127.0.0.1:' + PORT);
     const playlist = [
       '#EXTM3U',
       '#EXT-X-VERSION:3',
