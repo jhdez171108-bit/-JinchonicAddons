@@ -274,7 +274,7 @@ async function start() {
 
   app.use(getRouter(builder.getInterface()));
 
-  app.listen(PORT, function () {
+  app.listen(PORT, '0.0.0.0', function () {
     console.log('JINCHONIC ADDONS GOLD escuchando en ' + BASE_URL);
   });
 }
