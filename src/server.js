@@ -114,6 +114,14 @@ async function getChannels(force) {
   loading = pending;
   try {
     return await pending;
+  } catch (error) {
+    // Preserve the last known-good playlist briefly if the upstream list is temporarily unavailable.
+    if (!force && cache.channels.length) {
+      cache.expires = Date.now() + Math.min(CACHE_MS, 30000);
+      console.warn('No se pudo actualizar la M3U; se conserva la última versión válida:', error.message);
+      return cache;
+    }
+    throw error;
   } finally {
     if (loading === pending) loading = null;
   }
