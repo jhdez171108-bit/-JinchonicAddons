@@ -75,36 +75,33 @@ const server = http.createServer(function (req, res) {
 
   const chunk = Buffer.alloc(chunkBytes, 0x47);
   const deadline = Date.now() + durationMs;
-  let timer;
+  let timer = null;
+
+  function scheduleNext() {
+    if (res.destroyed || res.writableEnded) return;
+    timer = setTimeout(sendChunk, intervalMs);
+    if (timer.unref) timer.unref();
+  }
 
   function sendChunk() {
-    if (res.destroyed || res.writableEnded) {
-      if (timer) clearInterval(timer);
+    if (res.destroyed || res.writableEnded) return;
+    if (Date.now() >= deadline) return res.end();
+
+    if (res.write(chunk)) {
+      scheduleNext();
       return;
     }
-    if (Date.now() >= deadline) {
-      if (timer) clearInterval(timer);
-      res.end();
-      return;
-    }
-    if (!res.write(chunk)) {
-      if (timer) clearInterval(timer);
-      res.once('drain', function () {
-        if (!res.destroyed && !res.writableEnded) {
-          timer = setInterval(sendChunk, intervalMs);
-          if (timer.unref) timer.unref();
-        }
-      });
-    }
+
+    // Respect backpressure: resume only after the socket drains.
+    res.once('drain', scheduleNext);
   }
 
   res.on('close', function () {
-    if (timer) clearInterval(timer);
+    if (timer) clearTimeout(timer);
+    res.removeAllListeners('drain');
   });
 
   sendChunk();
-  timer = setInterval(sendChunk, intervalMs);
-  if (timer.unref) timer.unref();
 });
 
 server.listen(PORT, HOST, function () {
