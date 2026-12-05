@@ -72,3 +72,7 @@ Instalar en Stremio la URL HTTPS pública terminada en `/manifest.json`. El SDK 
 - Render Free tiene 0.1 CPU y 512 MB RAM, suspende servicios inactivos y no permite escalar a varias instancias. Es una configuración de prueba, no de producción continua.
 
 Documentación: https://stremio.github.io/stremio-addon-sdk/
+
+## Pruebas de carga
+
+El plan de carga para 200 sesiones está en [`LOAD_TEST_PLAN.md`](./LOAD_TEST_PLAN.md). Incluye scripts k6 para catálogo y streams HLS sintéticos. Ejecutarlos solo en local o staging con origen sintético; nunca contra la M3U de producción.
