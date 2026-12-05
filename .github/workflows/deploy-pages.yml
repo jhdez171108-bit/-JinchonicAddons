@@ -63,3 +63,4 @@ jobs:
         uses: actions/deploy-pages@v4
 
 # Re-trigger after GitHub Pages source was enabled.
+# Retry deployment after stale workflow cancellation.
