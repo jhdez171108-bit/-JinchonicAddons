@@ -1,3 +1,3 @@
 #EXTM3U
 #EXTINF:-1 tvg-id="jinchonic-load-test" tvg-name="Synthetic Load Test" tvg-logo="" group-title="LOAD TEST",Synthetic Load Test Channel
-http://127.0.0.1:7801/stream.ts?durationMs=15000&chunkBytes=4096&intervalMs=1000
+http://127.0.0.1:7801/master.m3u8
