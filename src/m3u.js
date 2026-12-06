@@ -3,10 +3,11 @@
 function parseM3U(input) {
   const lines = String(input || '').replace(/^\uFEFF/, '').split(/\r?\n/);
   const channels = [];
+  const seenUrls = new Set();
   let pending = null;
 
   for (const raw of lines) {
-    const line = raw.trim();
+    const line = raw.trim().replace(/^\u200B+/, '');
     if (!line) continue;
 
     if (line.startsWith('#EXTINF:')) {
@@ -17,9 +18,17 @@ function parseM3U(input) {
       const attrRegex = /([\w-]+)="([^"]*)"/g;
       let match;
       while ((match = attrRegex.exec(attrsPart)) !== null) attrs[match[1]] = match[2];
+
+      const channelName = name || 'Canal sin nombre';
+      const originalGroup = (attrs['group-title'] || 'Sin categoría').trim();
+      const plutoSports = /^(Pluto TV (Competencias|Peleas|Velocidad))$/i.test(channelName);
+      const group = /deportes|sports/i.test(originalGroup) || plutoSports
+        ? '01 - DEPORTES'
+        : (originalGroup || 'Sin categoría');
+
       pending = {
-        name: name || 'Canal sin nombre',
-        group: attrs['group-title'] || 'Sin categoría',
+        name: channelName,
+        group,
         logo: attrs['tvg-logo'] || '',
         tvgId: attrs['tvg-id'] || '',
         tvgName: attrs['tvg-name'] || ''
@@ -28,10 +37,14 @@ function parseM3U(input) {
     }
 
     if (line.startsWith('#') || !pending) continue;
-    let url;
-    try { url = new URL(line); } catch { pending = null; continue; }
-    if (!['http:', 'https:'].includes(url.protocol)) { pending = null; continue; }
-    channels.push({ ...pending, url: url.toString() });
+    let parsedUrl;
+    try { parsedUrl = new URL(line); } catch { pending = null; continue; }
+    if (!['http:', 'https:'].includes(parsedUrl.protocol)) { pending = null; continue; }
+
+    // Compare the trimmed URL text exactly; different URLs remain separate options.
+    if (seenUrls.has(line)) { pending = null; continue; }
+    seenUrls.add(line);
+    channels.push({ ...pending, url: line });
     pending = null;
   }
 
