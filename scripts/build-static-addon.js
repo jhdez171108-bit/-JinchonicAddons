@@ -28,7 +28,11 @@ function build() {
   const channels = parseM3U(fs.readFileSync(inputPath, 'utf8'));
   if (!channels.length) throw new Error('La M3U no contiene canales HTTP/HTTPS válidos.');
 
-  const groups = [...new Set(channels.map(channel => channel.group))];
+  const discoveredGroups = [...new Set(channels.map(channel => channel.group))];
+  const eventGroup = '00 - EVENTOS DEPORTIVOS';
+  const groups = discoveredGroups.includes(eventGroup)
+    ? [eventGroup, ...discoveredGroups.filter(group => group !== eventGroup)]
+    : discoveredGroups;
   const byGroup = new Map(groups.map(group => [group, []]));
   const prepared = channels.map((channel, index) => {
     const digest = crypto.createHash('sha256')
