@@ -9,6 +9,7 @@ const inputPath = path.resolve(process.env.M3U_PATH || path.join(__dirname, '..'
 const outputPath = path.resolve(process.env.STATIC_OUT_DIR || process.argv[2] || path.join(__dirname, '..', 'dist'));
 const addonName = 'JINCHONIC ADDONS GOLD';
 const addonVersion = '2.0.0';
+// Deployment refresh: rebuild and republish the current daily events catalog.
 
 function slug(value) {
   return String(value || '')
