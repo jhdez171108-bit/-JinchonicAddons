@@ -5,6 +5,7 @@ on:
     branches: [main]
     paths:
       - 'site-data/channels.m3u.gz.b64'
+      - 'site-data/events.m3u.gz.b64'
       - 'scripts/build-static-addon.js'
       - 'scripts/verify-static-addon.js'
       - 'src/m3u.js'
@@ -37,6 +38,11 @@ jobs:
         run: |
           mkdir -p .build-input
           base64 --decode site-data/channels.m3u.gz.b64 | gzip --decompress > .build-input/channels.m3u
+          if [[ -s site-data/events.m3u.gz.b64 ]]; then
+            base64 --decode site-data/events.m3u.gz.b64 | gzip --decompress > .build-input/events.m3u
+            printf '\\n' >> .build-input/channels.m3u
+            cat .build-input/events.m3u >> .build-input/channels.m3u
+          fi
       - name: Generate static Stremio add-on
         env:
           M3U_PATH: ${{ github.workspace }}/.build-input/channels.m3u
