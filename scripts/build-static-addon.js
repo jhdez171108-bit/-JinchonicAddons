@@ -28,6 +28,7 @@ function build() {
   const channels = parseM3U(fs.readFileSync(inputPath, 'utf8'));
   if (!channels.length) throw new Error('La M3U no contiene canales HTTP/HTTPS válidos.');
 
+  // Keep the daily events catalog at the top of the Stremio catalog list.
   const discoveredGroups = [...new Set(channels.map(channel => channel.group))];
   const eventGroup = '00 - EVENTOS DEPORTIVOS';
   const groups = discoveredGroups.includes(eventGroup)
