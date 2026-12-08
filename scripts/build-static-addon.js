@@ -8,7 +8,7 @@ const { parseM3U } = require('../src/m3u');
 const inputPath = path.resolve(process.env.M3U_PATH || path.join(__dirname, '..', 'private', 'channels.m3u'));
 const outputPath = path.resolve(process.env.STATIC_OUT_DIR || process.argv[2] || path.join(__dirname, '..', 'dist'));
 const addonName = 'JINCHONIC ADDONS GOLD';
-const addonVersion = '2.0.1';
+const addonVersion = '2.0.2';
 // Deployment refresh: rebuild and republish the current daily events catalog.
 
 function slug(value) {
@@ -60,13 +60,15 @@ function build() {
     version: addonVersion,
     name: addonName,
     description: `Televisión en directo, con una sección de complementos de la comunidad. ${groups.length} categorías.`,
-    resources: ['catalog', 'meta', 'stream', { name: 'addon_catalog', types: ['tv', 'all'] }],
+    resources: ['catalog', 'meta', 'stream', { name: 'addon_catalog', types: ['all', 'movie', 'series', 'tv'] }],
     types: ['tv'],
     idPrefixes: ['jinchonic-'],
     catalogs,
     addonCatalogs: [
-      { type: 'tv', id: 'community', name: 'Complementos de la comunidad' },
-      { type: 'all', id: 'community', name: 'Complementos de la comunidad' }
+      { type: 'all', id: 'community', name: 'Complementos de la comunidad' },
+      { type: 'movie', id: 'community', name: 'Complementos de la comunidad' },
+      { type: 'series', id: 'community', name: 'Complementos de la comunidad' },
+      { type: 'tv', id: 'community', name: 'Complementos de la comunidad' }
     ],
     behaviorHints: { configurable: false, configurationRequired: false }
   };
@@ -75,7 +77,7 @@ function build() {
   fs.mkdirSync(outputPath, { recursive: true });
   writeJson('manifest.json', manifest);
 
-  // Keep the configured PenguPlay add-on first in both community shelves.
+  // Keep the configured PenguPlay add-on first in every community shelf.
   const communityAddons = {
     addons: [{
       transportName: 'http',
@@ -91,8 +93,9 @@ function build() {
       }
     }]
   };
-  writeJson('addon_catalog/tv/community.json', communityAddons);
-  writeJson('addon_catalog/all/community.json', communityAddons);
+  for (const type of ['all', 'movie', 'series', 'tv']) {
+    writeJson(`addon_catalog/${type}/community.json`, communityAddons);
+  }
 
   groups.forEach((group, index) => {
     writeJson(`catalog/tv/${catalogs[index].id}.json`, { metas: byGroup.get(group) });
