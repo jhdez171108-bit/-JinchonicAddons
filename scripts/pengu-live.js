@@ -4,6 +4,7 @@ const MAX_CHANNELS = Math.max(1, Number(process.env.PENGU_MAX_CHANNELS || 50));
 const STREAM_CONCURRENCY = Math.max(1, Number(process.env.PENGU_STREAM_CONCURRENCY || 1));
 const STREAM_REQUEST_DELAY_MS = Math.max(0, Number(process.env.PENGU_STREAM_DELAY_MS || 1200));
 const PAGE_SIZE = 100;
+const VERIFIED_FIXTURES = require('./verified-fixtures');
 
 const MEXICO_EVENT_RE = /\b(liga\s*mx|ligamx|liga\s*bbva\s*mx|bbva\s*liga\s*mx|mx\s*league|selecci[oó]n mexicana|el tri|club am[eé]rica|america|[áa]guilas|chivas|guadalajara|cruz azul|pumas|unam|tigres|monterrey|rayados|toluca|pachuca|le[oó]n|atlas|necaxa|quer[eé]taro|ju[aá]rez|mazatl[aá]n|atl[eé]tico san luis|santos laguna|puebla|tijuana|xolos)\b/i;
 const SPAIN_EVENT_RE = /\b(la\s*liga|laliga|primera\s*divisi[oó]n|spanish\s*la\s*liga|la\s*liga\s*ea\s*sports|real madrid|barcelona|bar[cç]a|real sociedad|levante|elche|atl[eé]tico de madrid|atletico madrid|athletic club|athletic bilbao|sevilla|valencia|villarreal|real betis|betis|girona|celta vigo|osasuna|mallorca|getafe|espanyol|rayo vallecano|alav[eé]s|alaves|las palmas|granada|legan[eé]s|leganes)\b/i;
@@ -130,6 +131,19 @@ function extractEventDate(meta) {
     if (dmy) return dmy[3] + '-' + dmy[2].padStart(2, '0') + '-' + dmy[1].padStart(2, '0');
   }
   return null;
+}
+
+function normalizeTeamText(value) {
+  return String(value || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '')
+    .toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim();
+}
+
+function findVerifiedFixture(meta, text, now = new Date()) {
+  const today = dateInUtc(now);
+  const haystack = normalizeTeamText([meta && meta.name, meta && meta.description, text].filter(Boolean).join(' '));
+  return VERIFIED_FIXTURES.find(fixture => fixture.date === today &&
+    fixture.home.some(alias => haystack.includes(normalizeTeamText(alias))) &&
+    fixture.away.some(alias => haystack.includes(normalizeTeamText(alias)))) || null;
 }
 
 function isTodayEvent(meta, now = new Date()) {
@@ -324,18 +338,21 @@ async function importPenguSports(manifestUrl) {
       for (const meta of metas) {
         if (!meta || !meta.id) continue;
         const text = eventText(meta, catalog);
-        const group = eventCompetition(text);
+        const verifiedFixture = findVerifiedFixture(meta, text);
+        const group = verifiedFixture ? verifiedFixture.competition : eventCompetition(text);
         if (!group) continue;
         diagnostics.competitionMatched += 1;
-        if (!isFootballEvent(meta, text)) continue;
+        if (!isFootballEvent(meta, text) && !verifiedFixture) continue;
         diagnostics.footballMatched += 1;
-        const eventDate = extractEventDate(meta);
+        const sourceEventDate = extractEventDate(meta);
+        const eventDate = sourceEventDate || (verifiedFixture && verifiedFixture.date) || null;
+        if (sourceEventDate && verifiedFixture && sourceEventDate !== verifiedFixture.date) continue;
         if (!eventDate) {
           diagnostics.missingDate += 1;
           continue;
         }
         // Only events with a confirmed date matching today's UTC calendar day are eligible.
-        if (!isTodayEvent(meta)) continue;
+        if (sourceEventDate ? !isTodayEvent(meta) : !verifiedFixture) continue;
         diagnostics.todayMatched += 1;
 
         if (!selected.has(meta.id)) {
@@ -344,7 +361,7 @@ async function importPenguSports(manifestUrl) {
             competition: group,
             group: '00 - EVENTOS DEPORTIVOS',
             eventDate,
-            priority: eventPriority(text),
+            priority: verifiedFixture ? 0 : eventPriority(text),
             catalogName: String(catalog.name || 'PenguPlay Live')
           });
         }
@@ -449,5 +466,6 @@ module.exports = {
   isFootballEvent,
   extractEventDate,
   isTodayEvent,
-  dateInUtc
+  dateInUtc,
+  findVerifiedFixture
 };
