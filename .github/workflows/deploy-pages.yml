@@ -7,7 +7,6 @@ on:
       - 'site-data/channels.m3u.gz.b64'
       - 'site-data/events.m3u.gz.b64'
       - 'scripts/build-static-addon.js'
-      - 'scripts/pengu-live.js'
       - 'scripts/verify-static-addon.js'
       - 'src/m3u.js'
       - 'src/security.js'
@@ -15,8 +14,6 @@ on:
       - '.github/workflows/deploy-pages.yml'
       - 'package.json'
   workflow_dispatch:
-  schedule:
-    - cron: '*/30 * * * *'
 
 permissions:
   contents: read
