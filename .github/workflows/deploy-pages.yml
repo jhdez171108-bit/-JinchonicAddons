@@ -7,6 +7,7 @@ on:
       - 'site-data/channels.m3u.gz.b64'
       - 'site-data/events.m3u.gz.b64'
       - 'scripts/build-static-addon.js'
+      - 'scripts/pengu-live.js'
       - 'scripts/verify-static-addon.js'
       - 'src/m3u.js'
       - 'index.html'
@@ -48,6 +49,8 @@ jobs:
         env:
           M3U_PATH: ${{ github.workspace }}/.build-input/channels.m3u
           STATIC_OUT_DIR: ${{ github.workspace }}/dist
+          PENGU_MAX_CHANNELS: '1500'
+          PENGU_MANIFEST_URL: 'https://pengu.uk/%7B%22auth_token%22%3A%22qP8Z8QeK2P5sMvovN-mSSeqMZ3_af3tpmwhdVkVOWN0%22%7D/manifest.json'
         run: npm run build:static
       - name: Verify generated catalog
         run: npm run verify:static
