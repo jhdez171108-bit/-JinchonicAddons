@@ -331,7 +331,7 @@ async function importPenguSports(manifestUrl) {
           selected.set(meta.id, {
             meta,
             competition: group,
-            group: '00 - EVENTOS - ' + (eventDate || 'FECHA POR CONFIRMAR'),
+            group: '00 - EVENTOS DEPORTIVOS',
             eventDate,
             priority: eventPriority(text),
             catalogName: String(catalog.name || 'PenguPlay Live')
