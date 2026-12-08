@@ -237,7 +237,8 @@ async function importPenguSports(manifestUrl) {
     : [];
 
   if (!catalogs.length) {
-    throw new Error('PenguPlay no publicó catálogos de eventos live para este perfil.');
+    console.warn('PenguPlay no publicó catálogos pp-live-* para este perfil. Activa TV en vivo y la fuente Live Sports en PenguPlay; se continuará publicando el catálogo M3U sin modificarlo.');
+    return { channels: [], candidates: 0, manifest };
   }
 
   const baseUrl = new URL('.', manifestUrl).href;
