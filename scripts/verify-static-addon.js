@@ -23,13 +23,22 @@ if (manifest.types.length !== 1 || manifest.types[0] !== 'tv') {
   throw new Error('El tipo del Add-on no es tv.');
 }
 
-if (!Array.isArray(manifest.addonCatalogs) ||
-    manifest.addonCatalogs[0]?.type !== 'all' ||
-    manifest.addonCatalogs[0]?.id !== 'community') {
-  throw new Error('Falta el catálogo de complementos de la comunidad o no está en primera posición.');
+const communityTypes = new Set(
+  (manifest.addonCatalogs || [])
+    .filter(item => item.id === 'community')
+    .map(item => item.type)
+);
+if (!communityTypes.has('tv') || !communityTypes.has('all')) {
+  throw new Error('Falta el catálogo comunitario para tv y/o all.');
 }
-if (!manifest.resources.includes('addon_catalog')) {
-  throw new Error('El manifiesto no declara el recurso addon_catalog.');
+const addonCatalogResource = manifest.resources.find(
+  item => typeof item === 'object' && item.name === 'addon_catalog'
+);
+if (!addonCatalogResource ||
+    !Array.isArray(addonCatalogResource.types) ||
+    !addonCatalogResource.types.includes('tv') ||
+    !addonCatalogResource.types.includes('all')) {
+  throw new Error('El recurso addon_catalog no está habilitado para tv y all.');
 }
 if (manifest.catalogs[0]?.name !== '00 - EVENTOS DEPORTIVOS') {
   throw new Error('La categoría EVENTOS DEPORTIVOS no está reservada en primera posición.');
@@ -38,12 +47,14 @@ const eventCatalog = readJson(`catalog/tv/${manifest.catalogs[0].id}.json`);
 if (!Array.isArray(eventCatalog.metas) || eventCatalog.metas.length !== 0) {
   throw new Error('La sección EVENTOS DEPORTIVOS debe quedar vacía hasta la próxima actualización.');
 }
-const communityCatalog = readJson('addon_catalog/all/community.json');
-const firstCommunityAddon = communityCatalog.addons?.[0];
-if (firstCommunityAddon?.manifest?.id !== 'com.penguplay' ||
-    !firstCommunityAddon.transportUrl?.includes('pengu.uk/') ||
-    firstCommunityAddon.transportName !== 'http') {
-  throw new Error('PenguPlay no está en primera posición en el catálogo de la comunidad.');
+for (const type of ['tv', 'all']) {
+  const communityCatalog = readJson(`addon_catalog/${type}/community.json`);
+  const firstCommunityAddon = communityCatalog.addons?.[0];
+  if (firstCommunityAddon?.manifest?.id !== 'com.penguplay' ||
+      !firstCommunityAddon.transportUrl?.includes('pengu.uk/') ||
+      firstCommunityAddon.transportName !== 'http') {
+    throw new Error(`PenguPlay no está en primera posición en el catálogo comunitario ${type}.`);
+  }
 }
 
 let count = 0;
