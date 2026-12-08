@@ -9,7 +9,7 @@ test('parsea metadatos M3U y conserva URLs con query string', () => {
   const result = parseM3U(input);
   assert.equal(result.length, 1);
   assert.equal(result[0].name, 'Canal Uno');
-  assert.equal(result[0].group, 'Deportes');
+  assert.equal(result[0].group, '01 - DEPORTES');
   assert.equal(result[0].logo, 'https://logo.example/a.png');
   assert.equal(new URL(result[0].url).searchParams.get('token'), 'abc');
 });
