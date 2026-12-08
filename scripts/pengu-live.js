@@ -406,7 +406,12 @@ async function importPenguSports(manifestUrl) {
     }
   });
 
-  const channels = resolved.filter(Boolean);
+  // Publicar únicamente eventos con al menos un enlace HTTP(S) reproducible.
+  // Los eventos sin stream, incluidos los que no se pudieron resolver por límites,
+  // quedan fuera del catálogo para no mostrar partidos sin señal.
+  const channels = resolved.filter(channel =>
+    channel && Array.isArray(channel.streams) && channel.streams.length > 0
+  );
   if (stopResolving) {
     console.warn('La importación se interrumpió por HTTP 429 después de ' +
       channels.length + ' eventos reproducibles.');
