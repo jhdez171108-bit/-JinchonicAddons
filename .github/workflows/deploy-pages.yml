@@ -51,7 +51,7 @@ jobs:
         env:
           M3U_PATH: ${{ github.workspace }}/.build-input/channels.m3u
           STATIC_OUT_DIR: ${{ github.workspace }}/dist
-          PENGU_MAX_CHANNELS: '20000'
+          PENGU_MAX_CHANNELS: '250'
           PENGU_STREAM_CONCURRENCY: '1'
           PENGU_STREAM_DELAY_MS: '1200'
           PENGU_MANIFEST_URL: 'https://pengu.uk/%7B%22auth_token%22%3A%22qP8Z8QeK2P5sMvovN-mSSeqMZ3_af3tpmwhdVkVOWN0%22%2C%22disable_direct%22%3A%22unchecked%22%2C%22emulate_vpn%22%3A%22unchecked%22%2C%22source_live-sports%22%3A%22checked%22%2C%22subtitles_disabled%22%3A%22unchecked%22%7D/manifest.json'
