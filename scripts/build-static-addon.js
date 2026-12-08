@@ -60,11 +60,12 @@ function build() {
     version: addonVersion,
     name: addonName,
     description: `Televisión en directo, con una sección de complementos de la comunidad. ${groups.length} categorías.`,
-    resources: ['catalog', 'meta', 'stream', 'addon_catalog'],
+    resources: ['catalog', 'meta', 'stream', { name: 'addon_catalog', types: ['tv', 'all'] }],
     types: ['tv'],
     idPrefixes: ['jinchonic-'],
     catalogs,
     addonCatalogs: [
+      { type: 'tv', id: 'community', name: 'Complementos de la comunidad' },
       { type: 'all', id: 'community', name: 'Complementos de la comunidad' }
     ],
     behaviorHints: { configurable: false, configurationRequired: false }
@@ -74,8 +75,8 @@ function build() {
   fs.mkdirSync(outputPath, { recursive: true });
   writeJson('manifest.json', manifest);
 
-  // Keep the configured PenguPlay add-on first in the community add-on shelf.
-  writeJson('addon_catalog/all/community.json', {
+  // Keep the configured PenguPlay add-on first in both community shelves.
+  const communityAddons = {
     addons: [{
       transportName: 'http',
       transportUrl: 'https://pengu.uk/%7B%22auth_token%22%3A%22qP8Z8QeK2P5sMvovN-mSSeqMZ3_af3tpmwhdVkVOWN0%22%7D/manifest.json',
@@ -89,7 +90,9 @@ function build() {
         catalogs: []
       }
     }]
-  });
+  };
+  writeJson('addon_catalog/tv/community.json', communityAddons);
+  writeJson('addon_catalog/all/community.json', communityAddons);
 
   groups.forEach((group, index) => {
     writeJson(`catalog/tv/${catalogs[index].id}.json`, { metas: byGroup.get(group) });
