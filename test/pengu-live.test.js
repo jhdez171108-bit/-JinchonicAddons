@@ -52,6 +52,7 @@ test('identifica Liga MX, clubes y selección de México', () => {
 test('excluye eventos de otras ligas y canales deportivos permanentes', () => {
   assert.equal(eventCompetition('Liverpool vs Arsenal - Premier League'), null);
   assert.equal(eventCompetition('Sportsnet PPV 33'), null);
+  assert.equal(eventCompetition('Liverpool vs Arsenal - Spanish commentary'), null);
 });
 
 test('conserva solo fuentes HTTP(S) reproducibles y elimina duplicados', () => {
