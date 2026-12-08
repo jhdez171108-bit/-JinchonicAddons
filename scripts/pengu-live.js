@@ -10,6 +10,7 @@ const SPAIN_EVENT_RE = /\b(la\s*liga|laliga|la\s*liga\s*ea\s*sports|real madrid|
 const CHAMPIONS_RE = /\b(uefa\s*)?champions?\s*league\b|\b(ucl)\b|\bliga\s*de\s*campeones\b/i;
 const NON_FOOTBALL_RE = /\b(movie|movies|film|films|series|serie|episode|episodes|season|seasons|documentary|documentales|pel[ií]cula|pel[ií]culas|cap[ií]tulo|cap[ií]tulos|temporada|temporadas)\b/i;
 const FOOTBALL_RE = /\b(football|soccer|f[uú]tbol|futbol|liga|league|match|partido|live match)\b/i;
+const OTHER_COMPETITION_RE = /\b(copa del rey|copa mx|friendly|amistoso|amical|fa cup|carabao cup|premier league|serie a|bundesliga|ligue 1|europa league|conference league)\b/i;
 const FIXTURE_RE = /\b(vs?\.?|versus)\b|\s[-–—]\s|\s@\s/i;
 
 function sleep(ms) {
@@ -42,9 +43,10 @@ function eventText(meta, catalog) {
 }
 
 function eventCompetition(text) {
-  // Deliberately classify by competition label, not by club names alone:
-  // a club may also appear in a cup, friendly, or a different tournament.
   if (CHAMPIONS_RE.test(text)) return 'UEFA CHAMPIONS LEAGUE';
+  // Avoid misclassifying the same clubs when they appear in domestic cups,
+  // friendlies, or other competitions.
+  if (OTHER_COMPETITION_RE.test(text)) return null;
   if (SPAIN_EVENT_RE.test(text)) return 'LA LIGA (ESPAÑA)';
   if (MEXICO_EVENT_RE.test(text)) return 'LIGA MX (MÉXICO)';
   return null;
