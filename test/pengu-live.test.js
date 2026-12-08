@@ -103,7 +103,7 @@ test('filtra por el día calendario UTC de 24 horas y no por idioma', () => {
   const today = new Date('2026-12-08T23:30:00Z');
   assert.equal(isTodayEvent({ startDate: '2026-12-08T23:59:00Z' }, today), true);
   assert.equal(isTodayEvent({ startDate: '2026-12-09T00:01:00Z' }, today), false);
-  assert.equal(isTodayEvent({ name: 'Real Madrid vs Barcelona - LaLiga' }, today), true);
+  assert.equal(isTodayEvent({ name: 'Real Madrid vs Barcelona - LaLiga' }, today), false);
   assert.equal(dateInUtc(today), '2026-12-08');
 });
 
@@ -113,11 +113,11 @@ test('reconoce metadatos de fútbol en distintos idiomas', () => {
 });
 
 
-test('no limita los eventos a la fecha actual y permite partidos sin fecha', () => {
+test('excluye eventos fuera del día UTC y eventos sin fecha verificable', () => {
   const tomorrow = { startDate: '2026-12-09T20:00:00Z', name: 'Real Madrid vs Barcelona' };
   assert.equal(isTodayEvent(tomorrow, new Date('2026-12-08T12:00:00Z')), false);
   assert.equal(extractEventDate(tomorrow), '2026-12-09');
-  assert.equal(isTodayEvent({ name: 'México vs Argentina - fútbol' }, new Date('2026-12-08T12:00:00-06:00')), true);
+  assert.equal(isTodayEvent({ name: 'México vs Argentina - fútbol' }, new Date('2026-12-08T12:00:00-06:00')), false);
 });
 
 test('conserva cabeceras HTTP autorizadas de los streams PenguPlay', () => {
