@@ -1,0 +1,38 @@
+name: Update independent sports events catalog
+on:
+  push:
+    branches: [main]
+    paths: ['site-data/events.m3u', 'scripts/update-events-only.js', '.github/workflows/update-events-only.yml']
+  workflow_dispatch:
+  schedule:
+    - cron: '*/15 * * * *'
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+concurrency:
+  group: jinchonic-events-pages
+  cancel-in-progress: false
+jobs:
+  update-events:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Update only the events catalog
+        id: update
+        env:
+          PAGES_BASE_URL: https://jhdez171108-bit.github.io/-JinchonicAddons/
+        run: |
+          if [[ "${{ github.event_name }}" == "schedule" ]]; then MODE=expire; else MODE=publish; fi
+          RESULT=$(node scripts/update-events-only.js "$MODE")
+          echo "$RESULT"
+          if [[ "$RESULT" == *"changed=true"* ]]; then echo "changed=true" >> "$GITHUB_OUTPUT"; fi
+      - uses: actions/upload-pages-artifact@v3
+        if: steps.update.outputs.changed == 'true'
+        with:
+          path: dist
+      - uses: actions/deploy-pages@v4
+        if: steps.update.outputs.changed == 'true'
