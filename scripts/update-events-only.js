@@ -5,6 +5,9 @@ const OUT=path.resolve('dist'), CAT='jinchonic-live-01-00-eventos-deportivos', G
 function save(p,v){const f=path.join(OUT,p);fs.mkdirSync(path.dirname(f),{recursive:true});fs.writeFileSync(f,typeof v==='string'?v:JSON.stringify(v)+'\n');}
 async function get(p){const r=await fetch(new URL(p,BASE),{signal:AbortSignal.timeout(20000)});if(!r.ok)throw Error(p+' HTTP '+r.status);const v=await r.json();save(p,v);return v;}
 async function main(){
+if(process.argv[2]==='expire'){
+  try { const probe=await fetch(new URL('events-state.json',BASE),{signal:AbortSignal.timeout(10000)}); if(!probe.ok){console.log('changed=false');return;} const s=await probe.json(); if(!s?.publishedAt||s.expired||Date.now()-Date.parse(s.publishedAt)<TTL){console.log('changed=false');return;} } catch { console.log('changed=false'); return; }
+}
 fs.rmSync(OUT,{recursive:true,force:true});fs.mkdirSync(OUT,{recursive:true});
 const manifest=await get('manifest.json');const ix=manifest.catalogs.findIndex(c=>c.id===CAT&&c.name===GROUP);if(ix<0)throw Error('No existe la categoría independiente en el manifiesto publicado.');
 const cats=await Promise.all(manifest.catalogs.map(c=>get('catalog/tv/'+c.id+'.json')));
