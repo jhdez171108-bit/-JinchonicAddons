@@ -70,12 +70,8 @@ for (const catalog of manifest.catalogs) {
     if (!Array.isArray(streams)) {
       throw new Error('Lista de streams inválida: ' + listedMeta.id);
     }
-    const isPenguEvent = manifest.catalogs.some(catalog =>
-      catalog.name.startsWith('00 - EVENTOS - ') &&
-      readJson('catalog/tv/' + catalog.id + '.json').metas.some(item => item.id === listedMeta.id)
-    );
-    if (!isPenguEvent && streams.length < 1) {
-      throw new Error('Canal M3U sin stream: ' + listedMeta.id);
+    if (streams.length < 1) {
+      throw new Error('Elemento publicado sin stream reproducible: ' + listedMeta.id);
     }
     for (const stream of streams) {
       const url = new URL(stream.url);
