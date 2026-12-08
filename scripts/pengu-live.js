@@ -4,6 +4,7 @@ const MAX_CHANNELS = Math.max(1, Number(process.env.PENGU_MAX_CHANNELS || 50));
 const STREAM_CONCURRENCY = Math.max(1, Number(process.env.PENGU_STREAM_CONCURRENCY || 1));
 const STREAM_REQUEST_DELAY_MS = Math.max(0, Number(process.env.PENGU_STREAM_DELAY_MS || 1200));
 const PAGE_SIZE = 100;
+const REQUEST_TIMEOUT_MS = Math.max(3000, Number(process.env.PENGU_REQUEST_TIMEOUT_MS || 10000));
 const VERIFIED_FIXTURES = require('./verified-fixtures');
 
 const MEXICO_EVENT_RE = /\b(liga\s*mx|ligamx|liga\s*bbva\s*mx|bbva\s*liga\s*mx|mx\s*league|selecci[oó]n mexicana|el tri|club am[eé]rica|america|[áa]guilas|chivas|guadalajara|cruz azul|pumas|unam|tigres|monterrey|rayados|toluca|pachuca|le[oó]n|atlas|necaxa|quer[eé]taro|ju[aá]rez|mazatl[aá]n|atl[eé]tico san luis|santos laguna|puebla|tijuana|xolos)\b/i;
@@ -161,13 +162,23 @@ function supportsSkip(catalog) {
 async function fetchJson(url, label) {
   const maxAttempts = 5;
   for (let attempt = 0; attempt < maxAttempts; attempt++) {
-    const response = await fetch(url, {
+    let response;
+    try {
+      response = await fetch(url, {
       headers: {
         accept: 'application/json',
         'user-agent': 'JINCHONIC-ADDONS-GOLD/2.2.0'
       },
-      signal: AbortSignal.timeout(25000)
-    });
+      signal: AbortSignal.timeout(REQUEST_TIMEOUT_MS)
+      });
+    } catch (error) {
+      if (error && (error.name === 'TimeoutError' || error.name === 'AbortError')) {
+        const timeout = new Error(label + ': tiempo de espera agotado (' + REQUEST_TIMEOUT_MS + ' ms).');
+        timeout.code = 'ETIMEDOUT';
+        throw timeout;
+      }
+      throw error;
+    }
 
     if (response.ok) {
       const raw = await response.text();
@@ -327,7 +338,13 @@ async function importPenguSports(manifestUrl) {
 
     for (let pageNumber = 0; pageNumber < 50; pageNumber++) {
       const pageUrl = buildCatalogUrl(baseUrl, catalog.id, skip);
-      const page = await fetchJson(pageUrl, 'Catálogo ' + String(catalog.name || catalog.id));
+      let page;
+      try {
+        page = await fetchJson(pageUrl, 'Catálogo ' + String(catalog.name || catalog.id));
+      } catch (error) {
+        console.warn('Se omite el catálogo que no respondió a tiempo: ' + String(catalog.name || catalog.id) + ' (' + error.message + ')');
+        break;
+      }
       const metas = Array.isArray(page && page.metas)
         ? page.metas
         : (Array.isArray(page && page.metasDetailed) ? page.metasDetailed : []);
