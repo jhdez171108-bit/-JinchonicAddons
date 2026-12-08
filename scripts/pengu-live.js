@@ -5,7 +5,7 @@ const STREAM_CONCURRENCY = Math.max(1, Number(process.env.PENGU_STREAM_CONCURREN
 const STREAM_REQUEST_DELAY_MS = Math.max(0, Number(process.env.PENGU_STREAM_DELAY_MS || 1200));
 const PAGE_SIZE = 100;
 
-const MEXICO_EVENT_RE = /\b(mexico|méxico|mexican|mexicana|selecci[oó]n mexicana|el tri|liga\s*mx|ligamx|bbva\s*mx|primera\s*divisi[oó]n\s*mexicana|copa\s*mx|america|américa|club america|águilas|chivas|guadalajara|cruz azul|pumas|unam|tigres|monterrey|rayados|toluca|pachuca|le[oó]n|atlas|necaxa|quer[eé]taro|ju[aá]rez|mazatl[aá]n|atl[eé]tico san luis|santos laguna|puebla|tijuana|xolos)\b/i;
+const MEXICO_EVENT_RE = /\b(mexico|méxico|mexican|mexicana|selecci[oó]n mexicana|el tri|liga\s*mx|ligamx|bbva\s*mx|primera\s*divisi[oó]n\s*mexicana|copa\s*mx|club\s*am[eé]rica|águilas|chivas|guadalajara|cruz azul|pumas|unam|tigres|monterrey|rayados|toluca|pachuca|le[oó]n|atlas|necaxa|quer[eé]taro|ju[aá]rez|mazatl[aá]n|atl[eé]tico san luis|santos laguna|puebla|tijuana|xolos)\b/i;
 const SPAIN_EVENT_RE = /\b(spain|españa|spanish|español|la\s*liga|laliga|primera\s*divisi[oó]n|copa del rey|supercopa de españa|real madrid|barcelona|bar[cç]a|atl[eé]tico de madrid|atletico madrid|athletic club|athletic bilbao|sevilla|valencia|villarreal|real betis|betis|girona|celta vigo|osasuna|mallorca|getafe|espanyol|rayo vallecano|alav[eé]s|alaves|las palmas|granada|legan[eé]s|leganes)\b/i;
 const CHAMPIONS_RE = /\b(uefa\s*)?champions?\s*league\b|\b(ucl)\b|\bliga\s*de\s*campeones\b/i;
 
@@ -90,7 +90,9 @@ async function fetchJson(url, label) {
       continue;
     }
 
-    throw new Error(label + ': PenguPlay respondió HTTP ' + response.status + '.');
+    const error = new Error(label + ': PenguPlay respondió HTTP ' + response.status + '.');
+    error.status = response.status;
+    throw error;
   }
   throw new Error(label + ': PenguPlay agotó los reintentos.');
 }
@@ -232,8 +234,11 @@ async function importPenguSports(manifestUrl) {
 
   const candidates = [...selected.values()].sort((a, b) => a.priority - b.priority);
   let lastRequestAt = 0;
+  let consecutiveRateLimitFailures = 0;
+  let stopResolving = false;
 
   const resolved = await mapWithConcurrency(candidates, STREAM_CONCURRENCY, async candidate => {
+    if (stopResolving) return null;
     const wait = STREAM_REQUEST_DELAY_MS - (Date.now() - lastRequestAt);
     if (wait > 0) await sleep(wait);
     lastRequestAt = Date.now();
@@ -243,6 +248,7 @@ async function importPenguSports(manifestUrl) {
         buildStreamUrl(baseUrl, candidate.meta.id),
         'Stream de ' + String(candidate.meta.name || candidate.meta.id)
       );
+      consecutiveRateLimitFailures = 0;
       const streams = directStreams(response);
       if (!streams.length) return null;
 
@@ -260,6 +266,15 @@ async function importPenguSports(manifestUrl) {
         priority: candidate.priority
       };
     } catch (error) {
+      if (error && error.status === 429) {
+        consecutiveRateLimitFailures += 1;
+        if (consecutiveRateLimitFailures >= 3) {
+          stopResolving = true;
+          console.warn('PenguPlay continúa limitando las solicitudes; se detiene la importación para respetar el límite del proveedor.');
+        }
+      } else {
+        consecutiveRateLimitFailures = 0;
+      }
       console.warn('Se omite evento PenguPlay sin respuesta reproducible: ' +
         String(candidate.meta.name || candidate.meta.id) + ' (' + error.message + ')');
       return null;
@@ -267,6 +282,10 @@ async function importPenguSports(manifestUrl) {
   });
 
   const channels = resolved.filter(Boolean);
+  if (stopResolving) {
+    console.warn('La importación se interrumpió por HTTP 429 después de ' +
+      channels.length + ' eventos reproducibles.');
+  }
   if (!channels.length) {
     throw new Error('PenguPlay detectó los eventos solicitados, pero no entregó URLs HTTP/HTTPS reproducibles.');
   }
