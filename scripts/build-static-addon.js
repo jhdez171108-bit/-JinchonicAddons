@@ -82,34 +82,16 @@ async function build() {
     name: addonName,
     description: 'Televisión en directo con M3U y eventos de México, LaLiga y Champions de PenguPlay. ' +
       allChannels.length + ' canales en ' + groups.length + ' categorías.',
-    resources: ['catalog', 'meta', 'stream', { name: 'addon_catalog', types: ['all', 'movie', 'series', 'tv'] }],
+    resources: ['catalog', 'meta', 'stream'],
     types: ['tv'],
     idPrefixes: ['jinchonic-'],
     catalogs,
-    addonCatalogs: [
-      { type: 'all', id: 'community', name: 'Complementos de la comunidad' },
-      { type: 'movie', id: 'community', name: 'Complementos de la comunidad' },
-      { type: 'series', id: 'community', name: 'Complementos de la comunidad' },
-      { type: 'tv', id: 'community', name: 'Complementos de la comunidad' }
-    ],
     behaviorHints: { configurable: false, configurationRequired: false }
   };
 
   fs.rmSync(outputPath, { recursive: true, force: true });
   fs.mkdirSync(outputPath, { recursive: true });
   writeJson('manifest.json', manifest);
-
-  // Preserve the configured PenguPlay add-on entry and its real TV manifest.
-  const communityAddons = {
-    addons: [{
-      transportName: 'http',
-      transportUrl: process.env.PENGU_MANIFEST_URL,
-      manifest: pengu.manifest
-    }]
-  };
-  for (const type of ['all', 'movie', 'series', 'tv']) {
-    writeJson('addon_catalog/' + type + '/community.json', communityAddons);
-  }
 
   groups.forEach((group, index) => {
     writeJson('catalog/tv/' + catalogs[index].id + '.json', { metas: byGroup.get(group) });
