@@ -51,6 +51,16 @@ Para actualizar la versión pública, comprime la nueva M3U y reemplaza `site-da
 - La disponibilidad y los límites de conexiones dependen del proveedor de cada stream; 787 registros no equivalen a 787 canales verificados ni garantizan 200 reproducciones simultáneas.
 - GitHub Pages sirve el catálogo, no el video. El tráfico de reproducción procede de los servidores de origen.
 
-## Backend Node.js anterior
+## Proxy de reproducción PenguPlay
 
-Se conservan `src/server.js`, el proxy y `render.yaml` como referencia de la modalidad anterior. La publicación de GitHub Pages utiliza el generador estático y el workflow indicados arriba; no requiere ejecutar ese servidor.
+Los streams de PenguPlay se publican con URL cifrada hacia el backend Node.js. El backend reenvía las cabeceras admitidas por el proveedor y reescribe las playlists HLS para que segmentos y sub-playlists también pasen por el proxy. Las URL de las listas M3U se mantienen intactas.
+
+### Despliegue
+1. Despliega el servicio con `render.yaml`.
+2. En Render configura `PUBLIC_BASE_URL` con la URL HTTPS pública y `PENGU_MANIFEST_URL` con el manifiesto privado de PenguPlay.
+3. Usa el mismo secreto aleatorio de al menos 32 caracteres para `PROXY_SECRET` en Render y GitHub Actions.
+4. En GitHub Actions > Settings > Secrets and variables > Actions crea `PENGU_PROXY_BASE_URL`, `PROXY_SECRET` y conserva `PENGU_MANIFEST_URL`.
+5. Ejecuta el workflow de Pages. Si hay eventos PenguPlay y faltan los secretos del proxy, el build falla deliberadamente en lugar de publicar enlaces directos.
+6. El catálogo M3U existente de Pages se conserva. El backend actual ofrece un addon Stremio independiente para las listas M3U configuradas mediante `M3U_URL` o archivo local.
+
+El proxy no elimina DRM ni sustituye sesiones expiradas del proveedor; solo admite fuentes HTTP(S) y cabeceras que PenguPlay entregue válidamente.
