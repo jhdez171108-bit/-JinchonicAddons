@@ -119,3 +119,20 @@ test('no limita los eventos a la fecha actual y permite partidos sin fecha', () 
   assert.equal(extractEventDate(tomorrow), '2026-12-09');
   assert.equal(isTodayEvent({ name: 'México vs Argentina - fútbol' }, new Date('2026-12-08T12:00:00-06:00')), true);
 });
+
+test('conserva cabeceras HTTP autorizadas de los streams PenguPlay', () => {
+  const result = directStreams({ streams: [{
+    title: 'Protected HLS',
+    url: 'https://media.example/live.m3u8',
+    headers: {
+      Authorization: 'Bearer token',
+      Referer: 'https://player.example/',
+      'X-Unsafe': 'must-not-forward'
+    }
+  }] });
+  assert.equal(result.length, 1);
+  assert.deepEqual(result[0].headers, {
+    authorization: 'Bearer token',
+    referer: 'https://player.example/'
+  });
+});
