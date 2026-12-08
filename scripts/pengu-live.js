@@ -49,7 +49,7 @@ async function fetchJson(url, label) {
 function buildCatalogUrl(baseUrl, catalogId, skip) {
   const base = new URL(baseUrl);
   const encodedId = encodeURIComponent(catalogId);
-  const suffix = skip > 0 ? '/' + encodeURIComponent('skip=' + skip) + '.json' : '.json';
+  const suffix = skip > 0 ? '/skip=' + skip + '.json' : '.json';
   return new URL('catalog/tv/' + encodedId + suffix, base).href;
 }
 
@@ -176,24 +176,30 @@ async function importPenguSports(manifestUrl) {
 
   const candidates = [...selected.values()];
   const resolved = await mapWithConcurrency(candidates, 6, async candidate => {
-    const response = await fetchJson(
-      buildStreamUrl(baseUrl, candidate.meta.id),
-      'Stream de ' + String(candidate.meta.name || candidate.meta.id)
-    );
-    const streams = directStreams(response);
-    if (!streams.length) return null;
+    try {
+      const response = await fetchJson(
+        buildStreamUrl(baseUrl, candidate.meta.id),
+        'Stream de ' + String(candidate.meta.name || candidate.meta.id)
+      );
+      const streams = directStreams(response);
+      if (!streams.length) return null;
 
-    const meta = candidate.meta;
-    return {
-      externalId: String(meta.id),
-      name: String(meta.name || meta.id),
-      group: 'PENGUPLAY - DEPORTES EN VIVO',
-      description: String(meta.description || candidate.catalogName),
-      logo: String(meta.logo || meta.poster || ''),
-      genres: Array.isArray(meta.genres) ? meta.genres : [],
-      streams,
-      origin: 'pengu'
-    };
+      const meta = candidate.meta;
+      return {
+        externalId: String(meta.id),
+        name: String(meta.name || meta.id),
+        group: 'PENGUPLAY - DEPORTES EN VIVO',
+        description: String(meta.description || candidate.catalogName),
+        logo: String(meta.logo || meta.poster || ''),
+        genres: Array.isArray(meta.genres) ? meta.genres : [],
+        streams,
+        origin: 'pengu'
+      };
+    } catch (error) {
+      console.warn('Se omite canal PenguPlay sin respuesta reproducible: ' +
+        String(candidate.meta.name || candidate.meta.id) + ' (' + error.message + ')');
+      return null;
+    }
   });
 
   const channels = resolved.filter(Boolean);
