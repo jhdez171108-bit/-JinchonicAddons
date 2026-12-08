@@ -5,7 +5,6 @@ const path = require('node:path');
 const crypto = require('node:crypto');
 const { parseM3U } = require('../src/m3u');
 const { importPenguSports } = require('./pengu-live');
-const { createProxyCodec } = require('../src/security');
 
 const inputPath = path.resolve(process.env.M3U_PATH || path.join(__dirname, '..', 'private', 'channels.m3u'));
 const outputPath = path.resolve(process.env.STATIC_OUT_DIR || process.argv[2] || path.join(__dirname, '..', 'dist'));
@@ -44,13 +43,6 @@ async function build() {
   const otherGroups = discoveredGroups.filter(group => group !== eventGroup)
     .sort((a, b) => a.localeCompare(b, 'es'));
   const groups = [eventGroup, ...otherGroups];
-
-  let penguProxyCodec = null;
-  const penguProxyBase = String(process.env.PENGU_PROXY_BASE_URL || '').replace(/\/$/, '');
-  if (pengu.channels.length) {
-    if (!penguProxyBase) throw new Error('Falta PENGU_PROXY_BASE_URL: configura la URL pública del backend proxy.');
-    penguProxyCodec = createProxyCodec(process.env.PROXY_SECRET || '');
-  }
 
   const byGroup = new Map(groups.map(group => [group, []]));
   const prepared = allChannels.map((channel, index) => {
@@ -120,9 +112,7 @@ async function build() {
     writeJson('stream/tv/' + item.id + '.json', {
       streams: streamList.map(stream => ({
         title: String(stream.title || addonName),
-        url: channel.origin === 'pengu'
-          ? penguProxyBase + '/proxy/' + penguProxyCodec.encode({ url: stream.url, headers: stream.headers || {} })
-          : stream.url
+        url: stream.url
       }))
     });
   }
@@ -142,7 +132,7 @@ async function build() {
     categories: groups.length,
     categoryNames: groups,
     generatedAt: new Date().toISOString(),
-    note: 'Las URL M3U permanecen intactas; los enlaces PenguPlay se cifran y pasan por el backend proxy.'
+    note: 'Las URL M3U y los enlaces originales HTTP(S) de PenguPlay se publican directamente, sin proxy.'
   };
   fs.writeFileSync(path.join(outputPath, 'build-info.json'), JSON.stringify(summary, null, 2) + '\n', 'utf8');
 
