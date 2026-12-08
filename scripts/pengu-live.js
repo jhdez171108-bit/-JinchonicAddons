@@ -1,49 +1,98 @@
 'use strict';
 
-const SPORTS_RE = /\b(sport|sports|deporte|deportes|espn|fox\s?sports|sky\s?sports|tnt\s?sports|dazn|bein\s?sport|eurosport|sport\s?tv|sportklub|supersport|eleven\s?sports|arena\s?sport|dsports|directv\s?sports|win\s?sports|tyc\s?sports|gol\s?tv|tudn|univision\s?deportes|fox\s?deportes|espn\s?deportes|sportsnet|tsn|nfl|nba|mlb|nhl|ufc|boxing|boxeo|formula\s?1|formula\s?one|motorsport|motor\s?sport|f1|tennis|tenis|golf|cricket|rugby|wrestling|lucha\s?libre|soccer|football|futbol|fútbol|premier\s?sports|match\s?tv|setanta|viaplay\s?sport|canal\+?\s?sport)\b/i;
-
-const MAX_CHANNELS = Math.max(1, Number(process.env.PENGU_MAX_CHANNELS || 1500));
+const MAX_CHANNELS = Math.max(1, Number(process.env.PENGU_MAX_CHANNELS || 20000));
+const STREAM_CONCURRENCY = Math.max(1, Number(process.env.PENGU_STREAM_CONCURRENCY || 1));
+const STREAM_REQUEST_DELAY_MS = Math.max(0, Number(process.env.PENGU_STREAM_DELAY_MS || 1200));
 const PAGE_SIZE = 100;
 
-function supportsSkip(catalog) {
-  return Array.isArray(catalog.extra) && catalog.extra.some(extra => extra?.name === 'skip');
+const MEXICO_EVENT_RE = /\b(mexico|méxico|mexican|mexicana|selecci[oó]n mexicana|el tri|liga\s*mx|ligamx|bbva\s*mx|primera\s*divisi[oó]n\s*mexicana|copa\s*mx|america|américa|club america|águilas|chivas|guadalajara|cruz azul|pumas|unam|tigres|monterrey|rayados|toluca|pachuca|le[oó]n|atlas|necaxa|quer[eé]taro|ju[aá]rez|mazatl[aá]n|atl[eé]tico san luis|santos laguna|puebla|tijuana|xolos)\b/i;
+const SPAIN_EVENT_RE = /\b(spain|españa|spanish|español|la\s*liga|laliga|primera\s*divisi[oó]n|copa del rey|supercopa de españa|real madrid|barcelona|bar[cç]a|atl[eé]tico de madrid|atletico madrid|athletic club|athletic bilbao|sevilla|valencia|villarreal|real betis|betis|girona|celta vigo|osasuna|mallorca|getafe|espanyol|rayo vallecano|alav[eé]s|alaves|las palmas|granada|legan[eé]s|leganes)\b/i;
+const CHAMPIONS_RE = /\b(uefa\s*)?champions?\s*league\b|\b(ucl)\b|\bliga\s*de\s*campeones\b/i;
+
+function sleep(ms) {
+  return new Promise(resolve => setTimeout(resolve, ms));
 }
 
-function isSportsChannel(meta, catalog) {
-  const catalogText = String((catalog && catalog.name) || '') + ' ' + String((catalog && catalog.id) || '');
-  if (SPORTS_RE.test(catalogText)) return true;
+function retryAfterMs(response, attempt) {
+  const header = response.headers.get('retry-after');
+  if (header) {
+    const seconds = Number(header);
+    if (Number.isFinite(seconds)) return Math.max(1000, Math.min(seconds * 1000, 120000));
+    const date = Date.parse(header);
+    if (Number.isFinite(date)) return Math.max(1000, Math.min(date - Date.now(), 120000));
+  }
+  return Math.min(2000 * (2 ** attempt), 30000);
+}
 
+function eventText(meta, catalog) {
   const genres = Array.isArray(meta && meta.genres) ? meta.genres.join(' ') : '';
-  const values = [
+  return [
+    catalog && catalog.name,
+    catalog && catalog.id,
     meta && meta.name,
     meta && meta.description,
     meta && meta.releaseInfo,
     meta && meta.country,
     meta && meta.network,
     genres
-  ];
-  return SPORTS_RE.test(values.filter(Boolean).join(' '));
+  ].filter(Boolean).join(' ');
+}
+
+function eventCompetition(text) {
+  if (CHAMPIONS_RE.test(text)) return 'UEFA CHAMPIONS LEAGUE';
+  if (/\b(la\s*liga|laliga|copa del rey|supercopa de españa)\b/i.test(text)) {
+    return 'LA LIGA (ESPAÑA)';
+  }
+  if (/\b(liga\s*mx|ligamx|bbva\s*mx|primera\s*divisi[oó]n\s*mexicana|copa\s*mx)\b/i.test(text)) {
+    return 'LIGA MX (MÉXICO)';
+  }
+  if (MEXICO_EVENT_RE.test(text)) return 'MÉXICO - EVENTOS DE SELECCIÓN Y CLUBES';
+  if (SPAIN_EVENT_RE.test(text)) return 'ESPAÑA - EVENTOS DE CLUBES Y SELECCIÓN';
+  return null;
+}
+
+function eventPriority(text) {
+  if (CHAMPIONS_RE.test(text)) return 0;
+  if (/\b(la\s*liga|laliga|copa del rey|supercopa de españa)\b/i.test(text)) return 1;
+  if (/\b(liga\s*mx|ligamx|bbva\s*mx|primera\s*divisi[oó]n\s*mexicana|copa\s*mx)\b/i.test(text)) return 2;
+  return 3;
+}
+
+function supportsSkip(catalog) {
+  return Array.isArray(catalog.extra) && catalog.extra.some(extra => extra && extra.name === 'skip');
 }
 
 async function fetchJson(url, label) {
-  const response = await fetch(url, {
-    headers: {
-      accept: 'application/json',
-      'user-agent': 'JINCHONIC-ADDONS-GOLD/2.1.0'
-    },
-    signal: AbortSignal.timeout(20000)
-  });
+  const maxAttempts = 5;
+  for (let attempt = 0; attempt < maxAttempts; attempt++) {
+    const response = await fetch(url, {
+      headers: {
+        accept: 'application/json',
+        'user-agent': 'JINCHONIC-ADDONS-GOLD/2.2.0'
+      },
+      signal: AbortSignal.timeout(25000)
+    });
 
-  if (!response.ok) {
+    if (response.ok) {
+      const raw = await response.text();
+      try {
+        return JSON.parse(raw);
+      } catch {
+        throw new Error(label + ': PenguPlay no devolvió JSON válido.');
+      }
+    }
+
+    if ([429, 500, 502, 503, 504].includes(response.status) && attempt < maxAttempts - 1) {
+      const wait = retryAfterMs(response, attempt);
+      console.warn(label + ': HTTP ' + response.status + '; reintento ' +
+        (attempt + 1) + '/' + (maxAttempts - 1) + ' en ' + wait + ' ms.');
+      await sleep(wait);
+      continue;
+    }
+
     throw new Error(label + ': PenguPlay respondió HTTP ' + response.status + '.');
   }
-
-  const raw = await response.text();
-  try {
-    return JSON.parse(raw);
-  } catch {
-    throw new Error(label + ': PenguPlay no devolvió JSON válido.');
-  }
+  throw new Error(label + ': PenguPlay agotó los reintentos.');
 }
 
 function buildCatalogUrl(baseUrl, catalogId, skip) {
@@ -85,19 +134,16 @@ function directStreams(response) {
 
   for (const stream of rawStreams) {
     if (!stream || typeof stream.url !== 'string') continue;
-
     let parsed;
     try {
       parsed = new URL(stream.url);
     } catch {
       continue;
     }
-
     if (!['http:', 'https:'].includes(parsed.protocol)) continue;
     if (/\.mpd(?:$|\?)/i.test(stream.url)) continue;
     if (stream.behaviorHints && stream.behaviorHints.notWebReady === true) continue;
     if (seen.has(stream.url)) continue;
-
     seen.add(stream.url);
     result.push({
       title: String(stream.title || stream.name || stream.description || 'PenguPlay'),
@@ -105,7 +151,6 @@ function directStreams(response) {
     });
     if (result.length >= 5) break;
   }
-
   return result;
 }
 
@@ -125,21 +170,21 @@ async function importPenguSports(manifestUrl) {
     : [];
 
   if (!types.includes('tv') || !resources.includes('catalog') || !resources.includes('stream')) {
-    throw new Error('El manifiesto configurado de PenguPlay no expone catálogo y reproducción de TV en vivo. Activa Live TV y sus filas de canales en pengu.uk y vuelve a copiar su enlace personalizado.');
+    throw new Error('El manifiesto configurado de PenguPlay no expone catálogo y reproducción de TV en vivo. Activa Live TV y la fuente Live Sports.');
   }
 
-  // PenguPlay's configured Live TV feeds use stable pp-live-* catalog IDs.
-  // The source_live-sports option is enabled in the config URL, so every
-  // entry in those catalogs belongs to this dedicated live/sports section.
+  // Live events are in pp-live-* catalogs. Exclude the dedicated 24/7
+  // channel shelf: the requested section is for matches and scheduled events.
   const catalogs = Array.isArray(manifest.catalogs)
     ? manifest.catalogs.filter(catalog =>
         catalog && catalog.type === 'tv' &&
         typeof catalog.id === 'string' &&
-        catalog.id.startsWith('pp-live-'))
+        catalog.id.startsWith('pp-live-') &&
+        catalog.id !== 'pp-live-channels')
     : [];
 
   if (!catalogs.length) {
-    throw new Error('PenguPlay no publicó catálogos de tipo tv para este perfil. Activa la fila Channels-TV o las filas deportivas en la configuración Live TV y vuelve a guardar el manifiesto.');
+    throw new Error('PenguPlay no publicó catálogos de eventos live para este perfil.');
   }
 
   const baseUrl = new URL('.', manifestUrl).href;
@@ -160,10 +205,16 @@ async function importPenguSports(manifestUrl) {
 
       for (const meta of metas) {
         if (!meta || !meta.id) continue;
+        const text = eventText(meta, catalog);
+        const group = eventCompetition(text);
+        if (!group) continue;
+
         if (!selected.has(meta.id)) {
           selected.set(meta.id, {
             meta,
-            catalogName: String(catalog.name || 'PenguPlay Deportes')
+            group,
+            priority: eventPriority(text),
+            catalogName: String(catalog.name || 'PenguPlay Live')
           });
         }
         if (selected.size >= MAX_CHANNELS) break;
@@ -172,16 +223,21 @@ async function importPenguSports(manifestUrl) {
       if (selected.size >= MAX_CHANNELS || !canPage || metas.length < PAGE_SIZE) break;
       skip += metas.length;
     }
-
     if (selected.size >= MAX_CHANNELS) break;
   }
 
   if (!selected.size) {
-    throw new Error('No se encontraron canales deportivos en los catálogos tv de PenguPlay. Comprueba que la configuración personalizada tenga activado Live TV y las filas de canales deportivos.');
+    throw new Error('No se encontraron eventos de México, LaLiga España o UEFA Champions League en los catálogos live de PenguPlay.');
   }
 
-  const candidates = [...selected.values()];
-  const resolved = await mapWithConcurrency(candidates, 6, async candidate => {
+  const candidates = [...selected.values()].sort((a, b) => a.priority - b.priority);
+  let lastRequestAt = 0;
+
+  const resolved = await mapWithConcurrency(candidates, STREAM_CONCURRENCY, async candidate => {
+    const wait = STREAM_REQUEST_DELAY_MS - (Date.now() - lastRequestAt);
+    if (wait > 0) await sleep(wait);
+    lastRequestAt = Date.now();
+
     try {
       const response = await fetchJson(
         buildStreamUrl(baseUrl, candidate.meta.id),
@@ -194,15 +250,17 @@ async function importPenguSports(manifestUrl) {
       return {
         externalId: String(meta.id),
         name: String(meta.name || meta.id),
-        group: 'PENGUPLAY - DEPORTES EN VIVO',
-        description: String(meta.description || candidate.catalogName),
+        group: 'PENGUPLAY - MÉXICO, LA LIGA Y CHAMPIONS',
+        description: String(meta.description || candidate.catalogName || candidate.group),
         logo: String(meta.logo || meta.poster || ''),
         genres: Array.isArray(meta.genres) ? meta.genres : [],
         streams,
-        origin: 'pengu'
+        origin: 'pengu',
+        competition: candidate.group,
+        priority: candidate.priority
       };
     } catch (error) {
-      console.warn('Se omite canal PenguPlay sin respuesta reproducible: ' +
+      console.warn('Se omite evento PenguPlay sin respuesta reproducible: ' +
         String(candidate.meta.name || candidate.meta.id) + ' (' + error.message + ')');
       return null;
     }
@@ -210,7 +268,7 @@ async function importPenguSports(manifestUrl) {
 
   const channels = resolved.filter(Boolean);
   if (!channels.length) {
-    throw new Error('PenguPlay devolvió canales deportivos, pero ninguno entregó una URL HTTP/HTTPS reproducible para la lista.');
+    throw new Error('PenguPlay detectó los eventos solicitados, pero no entregó URLs HTTP/HTTPS reproducibles.');
   }
 
   const publicManifest = {
@@ -225,11 +283,12 @@ async function importPenguSports(manifestUrl) {
     behaviorHints: manifest.behaviorHints
   };
 
-  return { manifest: publicManifest, channels };
+  return { manifest: publicManifest, channels, candidates: candidates.length };
 }
 
 module.exports = {
   importPenguSports,
-  isSportsChannel,
-  directStreams
+  directStreams,
+  eventCompetition,
+  eventPriority
 };
