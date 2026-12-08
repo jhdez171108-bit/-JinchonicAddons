@@ -123,7 +123,7 @@ async function build() {
   fs.writeFileSync(path.join(outputPath, 'build-info.json'), JSON.stringify(summary, null, 2) + '\n', 'utf8');
 
   console.log(addonName + ' ' + addonVersion + ': ' + allChannels.length +
-    ' elementos (' + channels.length + ' M3U, incluidos ' + summary.eventsM3uChannels + ' eventos diarios) / '
+    ' elementos (' + channels.length + ' M3U, incluidos ' + summary.eventsM3uChannels + ' eventos diarios) / ' +
     groups.length + ' categorías');
   groups.forEach(group => console.log('- ' + group + ': ' + byGroup.get(group).length));
   return {
