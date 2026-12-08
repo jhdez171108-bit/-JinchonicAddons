@@ -5,8 +5,8 @@ const STREAM_CONCURRENCY = Math.max(1, Number(process.env.PENGU_STREAM_CONCURREN
 const STREAM_REQUEST_DELAY_MS = Math.max(0, Number(process.env.PENGU_STREAM_DELAY_MS || 1200));
 const PAGE_SIZE = 100;
 
-const MEXICO_EVENT_RE = /\b(liga\s*mx|ligamx|liga\s*bbva\s*mx|bbva\s*liga\s*mx)\b/i;
-const SPAIN_EVENT_RE = /\b(la\s*liga|laliga|la\s*liga\s*ea\s*sports)\b/i;
+const MEXICO_EVENT_RE = /\b(liga\s*mx|ligamx|liga\s*bbva\s*mx|bbva\s*liga\s*mx|selecci[oó]n mexicana|el tri|club am[eé]rica|[áa]guilas|chivas|guadalajara|cruz azul|pumas|unam|tigres|monterrey|rayados|toluca|pachuca|le[oó]n|atlas|necaxa|quer[eé]taro|ju[aá]rez|mazatl[aá]n|atl[eé]tico san luis|santos laguna|puebla|tijuana|xolos)\b/i;
+const SPAIN_EVENT_RE = /\b(la\s*liga|laliga|la\s*liga\s*ea\s*sports|real madrid|barcelona|bar[cç]a|real sociedad|levante|elche|atl[eé]tico de madrid|atletico madrid|athletic club|athletic bilbao|sevilla|valencia|villarreal|real betis|betis|girona|celta vigo|osasuna|mallorca|getafe|espanyol|rayo vallecano|alav[eé]s|alaves|las palmas|granada|legan[eé]s|leganes)\b/i;
 const CHAMPIONS_RE = /\b(uefa\s*)?champions?\s*league\b|\b(ucl)\b|\bliga\s*de\s*campeones\b/i;
 const NON_FOOTBALL_RE = /\b(movie|movies|film|films|series|serie|episode|episodes|season|seasons|documentary|documentales|pel[ií]cula|pel[ií]culas|cap[ií]tulo|cap[ií]tulos|temporada|temporadas)\b/i;
 const FOOTBALL_RE = /\b(football|soccer|f[uú]tbol|futbol|liga|league|match|partido|live match)\b/i;
