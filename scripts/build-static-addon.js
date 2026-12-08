@@ -47,9 +47,10 @@ async function build() {
 
   const byGroup = new Map(groups.map(group => [group, []]));
   const prepared = allChannels.map((channel, index) => {
+    // Keep the established M3U IDs stable so existing favorites are preserved.
     const sourceKey = channel.externalId
       ? 'pengu|' + channel.externalId
-      : 'm3u|' + index + '|' + channel.group + '|' + channel.name + '|' + channel.url;
+      : index + '\0' + channel.group + '\0' + channel.name + '\0' + channel.url;
     const digest = crypto.createHash('sha256')
       .update(sourceKey)
       .digest('hex').slice(0, 20);
