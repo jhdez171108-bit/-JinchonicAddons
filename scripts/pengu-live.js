@@ -50,11 +50,12 @@ function eventText(meta, catalog) {
 
 function eventCompetition(text) {
   if (CHAMPIONS_RE.test(text)) return 'UEFA CHAMPIONS LEAGUE';
-  // Avoid misclassifying the same clubs when they appear in domestic cups,
-  // friendlies, or other competitions.
-  if (OTHER_COMPETITION_RE.test(text)) return null;
   if (SPAIN_EVENT_RE.test(text)) return 'LA LIGA (ESPAÑA)';
   if (MEXICO_EVENT_RE.test(text)) return 'LIGA MX (MÉXICO)';
+  // Keep other football competitions and friendlies instead of dropping them.
+  if (!NON_FOOTBALL_RE.test(text) && (FOOTBALL_RE.test(text) || FIXTURE_RE.test(text))) {
+    return 'OTRAS COMPETICIONES';
+  }
   return null;
 }
 
@@ -294,13 +295,15 @@ async function importPenguSports(manifestUrl) {
         if (!isFootballEvent(meta, text)) continue;
         diagnostics.footballMatched += 1;
         if (!extractEventDate(meta)) diagnostics.missingDate += 1;
-        if (!isTodayEvent(meta)) continue;
+        const eventDate = extractEventDate(meta);
         diagnostics.todayMatched += 1;
 
         if (!selected.has(meta.id)) {
           selected.set(meta.id, {
             meta,
-            group,
+            competition: group,
+            group: '00 - EVENTOS - ' + (eventDate || 'FECHA POR CONFIRMAR'),
+            eventDate,
             priority: eventPriority(text),
             catalogName: String(catalog.name || 'PenguPlay Live')
           });
@@ -313,7 +316,8 @@ async function importPenguSports(manifestUrl) {
   }
 
   if (!selected.size) {
-    throw new Error('No se encontraron eventos de México, LaLiga España o UEFA Champions League en los catálogos live de PenguPlay.');
+    console.warn('PenguPlay no publicó partidos de fútbol en los catálogos habilitados; se conservarán intactas las listas M3U.');
+    return { channels: [], candidates: 0, manifest };
   }
 
   // Prioritize the competitions requested by the user before applying the cap.
@@ -340,19 +344,23 @@ async function importPenguSports(manifestUrl) {
       );
       consecutiveRateLimitFailures = 0;
       const streams = directStreams(response);
-      if (!streams.length) return null;
-
       const meta = candidate.meta;
       return {
         externalId: String(meta.id),
         name: String(meta.name || meta.id),
-        group: 'PENGUPLAY - MÉXICO, LA LIGA Y CHAMPIONS',
-        description: String(meta.description || candidate.catalogName || candidate.group),
+        group: candidate.group,
+        description: [
+          candidate.competition,
+          candidate.eventDate ? 'Fecha: ' + candidate.eventDate : 'Fecha por confirmar',
+          String(meta.description || candidate.catalogName || '')
+        ].filter(Boolean).join(' | '),
         logo: String(meta.logo || meta.poster || ''),
         genres: Array.isArray(meta.genres) ? meta.genres : [],
         streams,
+        streamAvailable: streams.length > 0,
+        eventDate: candidate.eventDate,
         origin: 'pengu',
-        competition: candidate.group,
+        competition: candidate.competition,
         priority: candidate.priority
       };
     } catch (error) {
@@ -377,7 +385,7 @@ async function importPenguSports(manifestUrl) {
       channels.length + ' eventos reproducibles.');
   }
   if (!channels.length) {
-    console.warn('PenguPlay no entregó partidos de fútbol reproducibles para la fecha de hoy; se conservarán intactos los canales M3U.');
+    console.warn('PenguPlay no entregó metadatos de eventos; se conservarán intactas las listas M3U.');
   }
 
   const publicManifest = {
