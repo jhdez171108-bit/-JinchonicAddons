@@ -28,17 +28,18 @@ const communityTypes = new Set(
     .filter(item => item.id === 'community')
     .map(item => item.type)
 );
-if (!communityTypes.has('tv') || !communityTypes.has('all')) {
-  throw new Error('Falta el catálogo comunitario para tv y/o all.');
+for (const type of ['all', 'movie', 'series', 'tv']) {
+  if (!communityTypes.has(type)) {
+    throw new Error(`Falta el catálogo comunitario para ${type}.`);
+  }
 }
 const addonCatalogResource = manifest.resources.find(
   item => typeof item === 'object' && item.name === 'addon_catalog'
 );
 if (!addonCatalogResource ||
     !Array.isArray(addonCatalogResource.types) ||
-    !addonCatalogResource.types.includes('tv') ||
-    !addonCatalogResource.types.includes('all')) {
-  throw new Error('El recurso addon_catalog no está habilitado para tv y all.');
+    !['all', 'movie', 'series', 'tv'].every(type => addonCatalogResource.types.includes(type))) {
+  throw new Error('El recurso addon_catalog no está habilitado para todos los tipos de contenido.');
 }
 if (manifest.catalogs[0]?.name !== '00 - EVENTOS DEPORTIVOS') {
   throw new Error('La categoría EVENTOS DEPORTIVOS no está reservada en primera posición.');
@@ -47,7 +48,7 @@ const eventCatalog = readJson(`catalog/tv/${manifest.catalogs[0].id}.json`);
 if (!Array.isArray(eventCatalog.metas) || eventCatalog.metas.length !== 0) {
   throw new Error('La sección EVENTOS DEPORTIVOS debe quedar vacía hasta la próxima actualización.');
 }
-for (const type of ['tv', 'all']) {
+for (const type of ['all', 'movie', 'series', 'tv']) {
   const communityCatalog = readJson(`addon_catalog/${type}/community.json`);
   const firstCommunityAddon = communityCatalog.addons?.[0];
   if (firstCommunityAddon?.manifest?.id !== 'com.penguplay' ||
