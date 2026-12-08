@@ -50,6 +50,8 @@ function eventText(meta, catalog) {
 
 function eventCompetition(text) {
   if (CHAMPIONS_RE.test(text)) return 'UEFA CHAMPIONS LEAGUE';
+  // Explicit cup/friendly labels take precedence over club-name heuristics.
+  if (OTHER_COMPETITION_RE.test(text)) return 'OTRAS COMPETICIONES';
   if (SPAIN_EVENT_RE.test(text)) return 'LA LIGA (ESPAÑA)';
   if (MEXICO_EVENT_RE.test(text)) return 'LIGA MX (MÉXICO)';
   // Keep other football competitions and friendlies instead of dropping them.
