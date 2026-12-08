@@ -71,7 +71,7 @@ function isFootballEvent(meta, text) {
   // guard so unrelated video shelves cannot enter the football category.
   if (NON_FOOTBALL_RE.test(text)) return false;
   const name = String(meta && meta.name || '');
-  return FOOTBALL_RE.test(text) || FIXTURE_RE.test(name);
+  return FOOTBALL_RE.test(text) && FIXTURE_RE.test(name);
 }
 
 function dateInNicaragua(value) {
@@ -234,6 +234,28 @@ function directStreams(response) {
   return result;
 }
 
+function eventWithoutStreams(candidate) {
+  const meta = candidate.meta;
+  return {
+    externalId: String(meta.id),
+    name: String(meta.name || meta.id),
+    group: candidate.group,
+    description: [
+      candidate.competition,
+      candidate.eventDate ? 'Fecha: ' + candidate.eventDate : 'Fecha por confirmar',
+      String(meta.description || candidate.catalogName || '')
+    ].filter(Boolean).join(' | '),
+    logo: String(meta.logo || meta.poster || ''),
+    genres: Array.isArray(meta.genres) ? meta.genres : [],
+    streams: [],
+    streamAvailable: false,
+    eventDate: candidate.eventDate,
+    origin: 'pengu',
+    competition: candidate.competition,
+    priority: candidate.priority
+  };
+}
+
 async function importPenguSports(manifestUrl) {
   if (!manifestUrl) {
     throw new Error('Falta PENGU_MANIFEST_URL; configura el manifiesto personalizado de PenguPlay.');
@@ -332,7 +354,7 @@ async function importPenguSports(manifestUrl) {
   let stopResolving = false;
 
   const resolved = await mapWithConcurrency(candidates, STREAM_CONCURRENCY, async candidate => {
-    if (stopResolving) return null;
+    if (stopResolving) return eventWithoutStreams(candidate);
     const wait = STREAM_REQUEST_DELAY_MS - (Date.now() - lastRequestAt);
     if (wait > 0) await sleep(wait);
     lastRequestAt = Date.now();
@@ -373,9 +395,9 @@ async function importPenguSports(manifestUrl) {
       } else {
         consecutiveRateLimitFailures = 0;
       }
-      console.warn('Se omite evento PenguPlay sin respuesta reproducible: ' +
+      console.warn('Se conserva el evento PenguPlay sin enlace reproducible: ' +
         String(candidate.meta.name || candidate.meta.id) + ' (' + error.message + ')');
-      return null;
+      return eventWithoutStreams(candidate);
     }
   });
 
