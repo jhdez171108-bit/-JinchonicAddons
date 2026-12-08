@@ -29,7 +29,12 @@ async function build() {
   const channels = parseM3U(fs.readFileSync(inputPath, 'utf8'));
   if (!channels.length) throw new Error('La M3U no contiene canales HTTP/HTTPS válidos.');
 
-  const pengu = await importPenguSports(process.env.PENGU_MANIFEST_URL);
+  const pengu = process.env.PENGU_MANIFEST_URL
+    ? await importPenguSports(process.env.PENGU_MANIFEST_URL)
+    : { channels: [], candidates: 0, manifest: null };
+  if (!process.env.PENGU_MANIFEST_URL) {
+    console.warn('PENGU_MANIFEST_URL no está configurado; se publican los canales M3U sin modificar y se omite temporalmente PenguPlay.');
+  }
   const penguGroup = 'PENGUPLAY - MÉXICO, LA LIGA Y CHAMPIONS';
   const allChannels = channels.concat(pengu.channels);
 
