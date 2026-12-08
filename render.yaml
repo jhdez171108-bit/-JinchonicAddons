@@ -13,8 +13,8 @@ services:
         generateValue: true
       - key: PUBLIC_BASE_URL
         sync: false
-      - key: M3U_PATH
-        value: /etc/secrets/channels.m3u
+      - key: PENGU_MANIFEST_URL
+        sync: false
       - key: M3U_CACHE_SECONDS
         value: "300"
       - key: PROXY_MAX_CONCURRENT
