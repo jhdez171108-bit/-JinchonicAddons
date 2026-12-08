@@ -1,4 +1,5 @@
 name: Node validation
+# Re-run validation after fixing the static add-on builder.
 
 on:
   pull_request:

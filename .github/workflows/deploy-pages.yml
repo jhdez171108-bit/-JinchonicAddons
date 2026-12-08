@@ -42,20 +42,15 @@ jobs:
         run: |
           mkdir -p .build-input
           : > .build-input/channels.m3u
-          if [[ -s site-data/events.m3u.gz.b64 ]]; then
-            base64 --decode site-data/events.m3u.gz.b64 | gzip --decompress > .build-input/events.m3u
-            cat .build-input/events.m3u >> .build-input/channels.m3u
-            printf '\n' >> .build-input/channels.m3u
-          fi
           base64 --decode site-data/channels.m3u.gz.b64 | gzip --decompress >> .build-input/channels.m3u
+          if [[ -s site-data/events.m3u.gz.b64 ]]; then
+            printf '\n' >> .build-input/channels.m3u
+            base64 --decode site-data/events.m3u.gz.b64 | gzip --decompress >> .build-input/channels.m3u
+          fi
       - name: Generate static Stremio add-on
         env:
           M3U_PATH: ${{ github.workspace }}/.build-input/channels.m3u
           STATIC_OUT_DIR: ${{ github.workspace }}/dist
-          PENGU_MAX_CHANNELS: '250'
-          PENGU_STREAM_CONCURRENCY: '1'
-          PENGU_STREAM_DELAY_MS: '1200'
-          PENGU_MANIFEST_URL: ${{ secrets.PENGU_MANIFEST_URL }}
         run: npm run build:static
       - name: Verify generated catalog
         run: npm run verify:static

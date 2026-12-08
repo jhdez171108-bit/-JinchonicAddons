@@ -14,8 +14,8 @@ const expectedTotal = Number.isInteger(info.totalChannels) ? info.totalChannels 
 if (!Number.isInteger(info.channels) || info.channels < 1) {
   throw new Error('Cantidad de canales M3U inválida: ' + info.channels + '.');
 }
-if (!Number.isInteger(info.penguChannels) || info.penguChannels < 0) {
-  throw new Error('Cantidad de eventos de fútbol de PenguPlay inválida: ' + info.penguChannels + '.');
+if (!Number.isInteger(info.eventsM3uChannels) || info.eventsM3uChannels < 0) {
+  throw new Error('Cantidad de eventos M3U inválida: ' + info.eventsM3uChannels + '.');
 }
 if (!Number.isInteger(expectedTotal) || expectedTotal < 1) {
   throw new Error('Cantidad total de canales inválida: ' + expectedTotal + '.');
@@ -41,11 +41,11 @@ const eventCatalog = readJson('catalog/tv/' + manifest.catalogs[0].id + '.json')
 if (!Array.isArray(eventCatalog.metas)) {
   throw new Error('La categoría principal EVENTOS DEPORTIVOS no contiene una lista válida.');
 }
-// All PenguPlay matches are intentionally grouped in the single reserved events catalog.
-const penguCount = eventCatalog.metas.length;
-if (penguCount !== info.penguChannels) {
-  throw new Error('Los catálogos diarios contienen ' + penguCount +
-    ' eventos PenguPlay; se esperaban ' + info.penguChannels + '.');
+// All daily M3U events are intentionally grouped in the first reserved category.
+const eventsCount = eventCatalog.metas.length;
+if (eventsCount !== info.eventsM3uChannels) {
+  throw new Error('La categoría diaria contiene ' + eventsCount +
+    ' eventos M3U; se esperaban ' + info.eventsM3uChannels + '.');
 }
 
 let count = 0;
@@ -81,6 +81,6 @@ for (const catalog of manifest.catalogs) {
 if (count !== expectedTotal || seen.size !== expectedTotal) {
   throw new Error('El catálogo generado tiene ' + count + ' elementos únicos; se esperaban ' + expectedTotal + '.');
 }
-console.log('Validación correcta: ' + count + ' canales (' + info.channels + ' M3U + ' +
-  info.penguChannels + ' eventos de fútbol de PenguPlay), ' + manifest.catalogs.length +
+console.log('Validación correcta: ' + count + ' canales M3U (incluidos ' +
+  info.eventsM3uChannels + ' eventos diarios), ' + manifest.catalogs.length +
   ' categorías y endpoints meta/stream presentes.');
