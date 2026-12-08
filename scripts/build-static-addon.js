@@ -5,6 +5,7 @@ const path = require('node:path');
 const crypto = require('node:crypto');
 const { parseM3U } = require('../src/m3u');
 const { importPenguSports } = require('./pengu-live');
+const { createProxyCodec } = require('../src/security');
 
 const inputPath = path.resolve(process.env.M3U_PATH || path.join(__dirname, '..', 'private', 'channels.m3u'));
 const outputPath = path.resolve(process.env.STATIC_OUT_DIR || process.argv[2] || path.join(__dirname, '..', 'dist'));
@@ -37,16 +38,19 @@ async function build() {
   }
   const allChannels = channels.concat(pengu.channels);
 
-  // Keep a landing category first, then one catalog per event date.
+  // All PenguPlay matches share one category; original M3U groups are preserved.
   const discoveredGroups = [...new Set(allChannels.map(channel => channel.group))];
   const eventGroup = '00 - EVENTOS DEPORTIVOS';
-  const datedEventGroups = discoveredGroups
-    .filter(group => group.startsWith('00 - EVENTOS - '))
+  const otherGroups = discoveredGroups.filter(group => group !== eventGroup)
     .sort((a, b) => a.localeCompare(b, 'es'));
-  const otherGroups = discoveredGroups
-    .filter(group => group !== eventGroup && !group.startsWith('00 - EVENTOS - '))
-    .sort((a, b) => a.localeCompare(b, 'es'));
-  const groups = [eventGroup, ...datedEventGroups, ...otherGroups];
+  const groups = [eventGroup, ...otherGroups];
+
+  let penguProxyCodec = null;
+  const penguProxyBase = String(process.env.PENGU_PROXY_BASE_URL || '').replace(/\/$/, '');
+  if (pengu.channels.length) {
+    if (!penguProxyBase) throw new Error('Falta PENGU_PROXY_BASE_URL: configura la URL pública del backend proxy.');
+    penguProxyCodec = createProxyCodec(process.env.PROXY_SECRET || '');
+  }
 
   const byGroup = new Map(groups.map(group => [group, []]));
   const prepared = allChannels.map((channel, index) => {
@@ -116,7 +120,9 @@ async function build() {
     writeJson('stream/tv/' + item.id + '.json', {
       streams: streamList.map(stream => ({
         title: String(stream.title || addonName),
-        url: stream.url
+        url: channel.origin === 'pengu'
+          ? penguProxyBase + '/proxy/' + penguProxyCodec.encode({ url: stream.url, headers: stream.headers || {} })
+          : stream.url
       }))
     });
   }
@@ -136,7 +142,7 @@ async function build() {
     categories: groups.length,
     categoryNames: groups,
     generatedAt: new Date().toISOString(),
-    note: 'Las URL de reproducción M3U y los enlaces de eventos de PenguPlay se exponen en esta versión estática.'
+    note: 'Las URL M3U permanecen intactas; los enlaces PenguPlay se cifran y pasan por el backend proxy.'
   };
   fs.writeFileSync(path.join(outputPath, 'build-info.json'), JSON.stringify(summary, null, 2) + '\n', 'utf8');
 
