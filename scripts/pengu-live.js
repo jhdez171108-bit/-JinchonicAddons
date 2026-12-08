@@ -6,7 +6,7 @@ const STREAM_REQUEST_DELAY_MS = Math.max(0, Number(process.env.PENGU_STREAM_DELA
 const PAGE_SIZE = 100;
 
 const MEXICO_EVENT_RE = /\b(mexico|méxico|mexican|mexicana|selecci[oó]n mexicana|el tri|liga\s*mx|ligamx|bbva\s*mx|primera\s*divisi[oó]n\s*mexicana|copa\s*mx|club\s*am[eé]rica|águilas|chivas|guadalajara|cruz azul|pumas|unam|tigres|monterrey|rayados|toluca|pachuca|le[oó]n|atlas|necaxa|quer[eé]taro|ju[aá]rez|mazatl[aá]n|atl[eé]tico san luis|santos laguna|puebla|tijuana|xolos)\b/i;
-const SPAIN_EVENT_RE = /\b(spain|españa|spanish|español|la\s*liga|laliga|primera\s*divisi[oó]n|copa del rey|supercopa de españa|real madrid|barcelona|bar[cç]a|atl[eé]tico de madrid|atletico madrid|athletic club|athletic bilbao|sevilla|valencia|villarreal|real betis|betis|girona|celta vigo|osasuna|mallorca|getafe|espanyol|rayo vallecano|alav[eé]s|alaves|las palmas|granada|legan[eé]s|leganes)\b/i;
+const SPAIN_EVENT_RE = /\b(spain|españa|spanish|español|la\s*liga|laliga|primera\s*divisi[oó]n|copa del rey|supercopa de españa|real madrid|barcelona|bar[cç]a|real sociedad|real valladolid|levante|elche|almer[ií]a|c[aá]diz|atl[eé]tico de madrid|atletico madrid|athletic club|athletic bilbao|sevilla|valencia|villarreal|real betis|betis|girona|celta vigo|osasuna|mallorca|getafe|espanyol|rayo vallecano|alav[eé]s|alaves|las palmas|granada|legan[eé]s|leganes)\b/i;
 const CHAMPIONS_RE = /\b(uefa\s*)?champions?\s*league\b|\b(ucl)\b|\bliga\s*de\s*campeones\b/i;
 
 function sleep(ms) {
