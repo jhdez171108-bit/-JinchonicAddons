@@ -58,9 +58,9 @@ if (!Array.isArray(eventCatalog.metas) || eventCatalog.metas.length !== 0) {
   throw new Error('La sección EVENTOS DEPORTIVOS debe quedar vacía hasta la próxima actualización.');
 }
 
-const penguCatalog = manifest.catalogs.find(item => item.name === 'PENGUPLAY - DEPORTES EN VIVO');
+const penguCatalog = manifest.catalogs.find(item => item.name === 'PENGUPLAY - MÉXICO, LA LIGA Y CHAMPIONS');
 if (!penguCatalog) {
-  throw new Error('Falta la categoría PENGUPLAY - DEPORTES EN VIVO.');
+  throw new Error('Falta la categoría PENGUPLAY - MÉXICO, LA LIGA Y CHAMPIONS.');
 }
 const penguData = readJson('catalog/tv/' + penguCatalog.id + '.json');
 if (!Array.isArray(penguData.metas) || penguData.metas.length !== info.penguChannels) {
@@ -114,5 +114,5 @@ if (count !== expectedTotal || seen.size !== expectedTotal) {
   throw new Error('El catálogo generado tiene ' + count + ' elementos únicos; se esperaban ' + expectedTotal + '.');
 }
 console.log('Validación correcta: ' + count + ' canales (' + info.channels + ' M3U + ' +
-  info.penguChannels + ' PenguPlay), ' + manifest.catalogs.length +
+  info.penguChannels + ' eventos filtrados de PenguPlay), ' + manifest.catalogs.length +
   ' categorías y endpoints meta/stream presentes.');

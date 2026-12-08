@@ -9,7 +9,7 @@ const { importPenguSports } = require('./pengu-live');
 const inputPath = path.resolve(process.env.M3U_PATH || path.join(__dirname, '..', 'private', 'channels.m3u'));
 const outputPath = path.resolve(process.env.STATIC_OUT_DIR || process.argv[2] || path.join(__dirname, '..', 'dist'));
 const addonName = 'JINCHONIC ADDONS GOLD';
-const addonVersion = '2.1.0';
+const addonVersion = '2.2.0';
 
 function slug(value) {
   return String(value || '')
@@ -30,7 +30,7 @@ async function build() {
   if (!channels.length) throw new Error('La M3U no contiene canales HTTP/HTTPS válidos.');
 
   const pengu = await importPenguSports(process.env.PENGU_MANIFEST_URL);
-  const penguGroup = 'PENGUPLAY - DEPORTES EN VIVO';
+  const penguGroup = 'PENGUPLAY - MÉXICO, LA LIGA Y CHAMPIONS';
   const allChannels = channels.concat(pengu.channels);
 
   // Keep the daily events catalog first and place PenguPlay directly after
@@ -80,7 +80,7 @@ async function build() {
     id: 'ni.jinchonic.addons.gold',
     version: addonVersion,
     name: addonName,
-    description: 'Televisión en directo con M3U y PenguPlay Deportes. ' +
+    description: 'Televisión en directo con M3U y eventos de México, LaLiga y Champions de PenguPlay. ' +
       allChannels.length + ' canales en ' + groups.length + ' categorías.',
     resources: ['catalog', 'meta', 'stream', { name: 'addon_catalog', types: ['all', 'movie', 'series', 'tv'] }],
     types: ['tv'],
@@ -139,16 +139,17 @@ async function build() {
     version: addonVersion,
     channels: channels.length,
     penguChannels: pengu.channels.length,
+    penguCandidateEvents: pengu.candidates,
     totalChannels: allChannels.length,
     categories: groups.length,
     categoryNames: groups,
     generatedAt: new Date().toISOString(),
-    note: 'Las URL de reproducción M3U y PenguPlay se exponen en esta versión estática.'
+    note: 'Las URL de reproducción M3U y los enlaces de eventos de PenguPlay se exponen en esta versión estática.'
   };
   fs.writeFileSync(path.join(outputPath, 'build-info.json'), JSON.stringify(summary, null, 2) + '\n', 'utf8');
 
   console.log(addonName + ' ' + addonVersion + ': ' + allChannels.length +
-    ' canales (' + channels.length + ' M3U + ' + pengu.channels.length + ' PenguPlay) / ' +
+    ' canales (' + channels.length + ' M3U + ' + pengu.channels.length + ' eventos PenguPlay reproducibles de ' + pengu.candidates + ' detectados) / ' +
     groups.length + ' categorías');
   groups.forEach(group => console.log('- ' + group + ': ' + byGroup.get(group).length));
   return {
