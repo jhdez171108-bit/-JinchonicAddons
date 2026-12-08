@@ -342,7 +342,7 @@ async function importPenguSports(manifestUrl) {
         const group = verifiedFixture ? verifiedFixture.competition : eventCompetition(text);
         if (!group) continue;
         diagnostics.competitionMatched += 1;
-        if (!isFootballEvent(meta, text)) continue;
+        if (!isFootballEvent(meta, text) && !verifiedFixture) continue;
         diagnostics.footballMatched += 1;
         const sourceEventDate = extractEventDate(meta);
         const eventDate = sourceEventDate || (verifiedFixture && verifiedFixture.date) || null;
