@@ -30,6 +30,7 @@ function retryAfterMs(response, attempt) {
 
 function eventText(meta, catalog) {
   const genres = Array.isArray(meta && meta.genres) ? meta.genres.join(' ') : '';
+  const extra = Array.isArray(meta && meta.extra) ? meta.extra.map(item => item && (item.value || item.name)).filter(Boolean).join(' ') : '';
   return [
     catalog && catalog.name,
     catalog && catalog.id,
@@ -38,6 +39,11 @@ function eventText(meta, catalog) {
     meta && meta.releaseInfo,
     meta && meta.country,
     meta && meta.network,
+    meta && meta.genre,
+    meta && meta.competition,
+    meta && meta.league,
+    meta && meta.sport,
+    extra,
     genres
   ].filter(Boolean).join(' ');
 }
@@ -83,30 +89,50 @@ function dateInNicaragua(value) {
 function extractEventDate(meta) {
   const values = [
     meta && meta.startDate,
+    meta && meta.start_date,
+    meta && meta.startTime,
+    meta && meta.start_time,
+    meta && meta.scheduled,
+    meta && meta.timestamp,
     meta && meta.date,
     meta && meta.released,
     meta && meta.releaseDate,
     meta && meta.releaseInfo,
     meta && meta.name,
     meta && meta.description
-  ].filter(value => typeof value === 'string');
+  ].filter(value => value !== undefined && value !== null);
 
-  for (const value of values) {
-    const iso = value.match(/\b(20\d{2})[-/.](\d{1,2})[-/.](\d{1,2})\b/);
-    if (iso) return iso[1] + '-' + iso[2].padStart(2, '0') + '-' + iso[3].padStart(2, '0');
-    const dmy = value.match(/\b(\d{1,2})[/.](\d{1,2})[/.](20\d{2})\b/);
+  for (const raw of values) {
+    if (typeof raw === 'number' || (typeof raw === 'string' && /^\\d{10,13}$/.test(raw.trim()))) {
+      const numeric = Number(raw);
+      const millis = numeric < 100000000000 ? numeric * 1000 : numeric;
+      const local = dateInNicaragua(millis);
+      if (local) return local;
+    }
+    if (typeof raw !== 'string') continue;
+    const value = raw.trim();
+    const iso = value.match(/\\b(20\\d{2})[-/.](\\d{1,2})[-/.](\\d{1,2})(?:[T ]\\d{1,2}:\\d{2}(?::\\d{2})?(?:\\.\\d+)?(?:Z|[+-]\\d{2}:?\\d{2})?)?/i);
+    if (iso) {
+      // Date-only values are calendar dates; timestamps are converted to Nicaragua time.
+      if (/[T ]\\d{1,2}:\\d{2}/.test(value)) {
+        const local = dateInNicaragua(value);
+        if (local) return local;
+      }
+      return iso[1] + '-' + iso[2].padStart(2, '0') + '-' + iso[3].padStart(2, '0');
+    }
+    const dmy = value.match(/\\b(\\d{1,2})[/.](\\d{1,2})[/.](20\\d{2})\\b/);
     if (dmy) return dmy[3] + '-' + dmy[2].padStart(2, '0') + '-' + dmy[1].padStart(2, '0');
   }
   return null;
 }
 
-function isTodayEvent(meta) {
+function isTodayEvent(meta, now = new Date()) {
   const eventDate = extractEventDate(meta);
-  // Pengu's pp-live shelves are the provider's current live-event feed. If
-  // it does not publish a date field, retain the item from that live shelf;
-  // when a date is supplied, enforce today's date in Nicaragua.
+  // PenguPlay's pp-live feed may omit a date on its current live-event entries.
+  // Keep those feed entries, but strictly enforce Nicaragua's calendar date whenever
+  // the provider supplies a timestamp or date.
   if (!eventDate) return true;
-  const today = dateInNicaragua(new Date());
+  const today = dateInNicaragua(now);
   return eventDate === today;
 }
 function supportsSkip(catalog) {
@@ -243,6 +269,7 @@ async function importPenguSports(manifestUrl) {
 
   const baseUrl = new URL('.', manifestUrl).href;
   const selected = new Map();
+  const diagnostics = { catalogs: catalogs.length, metas: 0, competitionMatched: 0, footballMatched: 0, todayMatched: 0, missingDate: 0 };
 
   for (const catalog of catalogs) {
     const canPage = supportsSkip(catalog);
@@ -256,12 +283,19 @@ async function importPenguSports(manifestUrl) {
         : (Array.isArray(page && page.metasDetailed) ? page.metasDetailed : []);
 
       if (!metas.length) break;
+      diagnostics.metas += metas.length;
 
       for (const meta of metas) {
         if (!meta || !meta.id) continue;
         const text = eventText(meta, catalog);
         const group = eventCompetition(text);
-        if (!group || !isFootballEvent(meta, text) || !isTodayEvent(meta)) continue;
+        if (!group) continue;
+        diagnostics.competitionMatched += 1;
+        if (!isFootballEvent(meta, text)) continue;
+        diagnostics.footballMatched += 1;
+        if (!extractEventDate(meta)) diagnostics.missingDate += 1;
+        if (!isTodayEvent(meta)) continue;
+        diagnostics.todayMatched += 1;
 
         if (!selected.has(meta.id)) {
           selected.set(meta.id, {
@@ -286,8 +320,9 @@ async function importPenguSports(manifestUrl) {
   const candidates = [...selected.values()]
     .sort((a, b) => a.priority - b.priority)
     .slice(0, MAX_CHANNELS);
-  console.log('PenguPlay: ' + selected.size + ' eventos relevantes detectados; ' +
-    candidates.length + ' serán resueltos por prioridad.');
+  console.log('PenguPlay diagnóstico: ' + JSON.stringify(diagnostics));
+  console.log('PenguPlay: ' + selected.size + ' eventos de fútbol de hoy detectados en las tres competiciones; ' +
+    candidates.length + ' serán resueltos por prioridad, sin filtrar por idioma.');
   let lastRequestAt = 0;
   let consecutiveRateLimitFailures = 0;
   let stopResolving = false;
@@ -367,5 +402,6 @@ module.exports = {
   eventPriority,
   isFootballEvent,
   extractEventDate,
-  isTodayEvent
+  isTodayEvent,
+  dateInNicaragua
 };
