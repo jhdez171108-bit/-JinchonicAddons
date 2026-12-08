@@ -361,7 +361,7 @@ async function importPenguSports(manifestUrl) {
             competition: group,
             group: '00 - EVENTOS DEPORTIVOS',
             eventDate,
-            priority: eventPriority(text),
+            priority: verifiedFixture ? 0 : eventPriority(text),
             catalogName: String(catalog.name || 'PenguPlay Live')
           });
         }
