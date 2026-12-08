@@ -5,9 +5,13 @@ const STREAM_CONCURRENCY = Math.max(1, Number(process.env.PENGU_STREAM_CONCURREN
 const STREAM_REQUEST_DELAY_MS = Math.max(0, Number(process.env.PENGU_STREAM_DELAY_MS || 1200));
 const PAGE_SIZE = 100;
 
-const MEXICO_EVENT_RE = /\b(mexico|méxico|mexican|mexicana|selecci[oó]n mexicana|el tri|liga\s*mx|ligamx|bbva\s*mx|primera\s*divisi[oó]n\s*mexicana|copa\s*mx|club\s*am[eé]rica|águilas|chivas|guadalajara|cruz azul|pumas|unam|tigres|monterrey|rayados|toluca|pachuca|le[oó]n|atlas|necaxa|quer[eé]taro|ju[aá]rez|mazatl[aá]n|atl[eé]tico san luis|santos laguna|puebla|tijuana|xolos)\b/i;
-const SPAIN_EVENT_RE = /\b(spain|españa|la\s*liga|laliga|primera\s*divisi[oó]n|copa del rey|supercopa de españa|real madrid|barcelona|bar[cç]a|real sociedad|real valladolid|levante|elche|almer[ií]a|c[aá]diz|atl[eé]tico de madrid|atletico madrid|athletic club|athletic bilbao|sevilla|valencia|villarreal|real betis|betis|girona|celta vigo|osasuna|mallorca|getafe|espanyol|rayo vallecano|alav[eé]s|alaves|las palmas|granada|legan[eé]s|leganes)\b/i;
+const MEXICO_EVENT_RE = /\b(liga\s*mx|ligamx|liga\s*bbva\s*mx|bbva\s*liga\s*mx|selecci[oó]n mexicana|el tri|club am[eé]rica|[áa]guilas|chivas|guadalajara|cruz azul|pumas|unam|tigres|monterrey|rayados|toluca|pachuca|le[oó]n|atlas|necaxa|quer[eé]taro|ju[aá]rez|mazatl[aá]n|atl[eé]tico san luis|santos laguna|puebla|tijuana|xolos)\b/i;
+const SPAIN_EVENT_RE = /\b(la\s*liga|laliga|la\s*liga\s*ea\s*sports|real madrid|barcelona|bar[cç]a|real sociedad|levante|elche|atl[eé]tico de madrid|atletico madrid|athletic club|athletic bilbao|sevilla|valencia|villarreal|real betis|betis|girona|celta vigo|osasuna|mallorca|getafe|espanyol|rayo vallecano|alav[eé]s|alaves|las palmas|granada|legan[eé]s|leganes)\b/i;
 const CHAMPIONS_RE = /\b(uefa\s*)?champions?\s*league\b|\b(ucl)\b|\bliga\s*de\s*campeones\b/i;
+const NON_FOOTBALL_RE = /\b(movie|movies|film|films|series|serie|episode|episodes|season|seasons|documentary|documentales|pel[ií]cula|pel[ií]culas|cap[ií]tulo|cap[ií]tulos|temporada|temporadas)\b/i;
+const FOOTBALL_RE = /\b(football|soccer|f[uú]tbol|futbol|liga|league|match|partido|live match)\b/i;
+const OTHER_COMPETITION_RE = /\b(copa del rey|copa mx|friendly|amistoso|amical|fa cup|carabao cup|premier league|serie a|bundesliga|ligue 1|europa league|conference league)\b/i;
+const FIXTURE_RE = /\b(vs?\.?|versus)\b|\s[-–—]\s|\s@\s/i;
 
 function sleep(ms) {
   return new Promise(resolve => setTimeout(resolve, ms));
@@ -40,24 +44,71 @@ function eventText(meta, catalog) {
 
 function eventCompetition(text) {
   if (CHAMPIONS_RE.test(text)) return 'UEFA CHAMPIONS LEAGUE';
-  if (/\b(la\s*liga|laliga|copa del rey|supercopa de españa)\b/i.test(text)) {
-    return 'LA LIGA (ESPAÑA)';
-  }
-  if (/\b(liga\s*mx|ligamx|bbva\s*mx|primera\s*divisi[oó]n\s*mexicana|copa\s*mx)\b/i.test(text)) {
-    return 'LIGA MX (MÉXICO)';
-  }
-  if (MEXICO_EVENT_RE.test(text)) return 'MÉXICO - EVENTOS DE SELECCIÓN Y CLUBES';
-  if (SPAIN_EVENT_RE.test(text)) return 'ESPAÑA - EVENTOS DE CLUBES Y SELECCIÓN';
+  // Avoid misclassifying the same clubs when they appear in domestic cups,
+  // friendlies, or other competitions.
+  if (OTHER_COMPETITION_RE.test(text)) return null;
+  if (SPAIN_EVENT_RE.test(text)) return 'LA LIGA (ESPAÑA)';
+  if (MEXICO_EVENT_RE.test(text)) return 'LIGA MX (MÉXICO)';
   return null;
 }
 
 function eventPriority(text) {
   if (CHAMPIONS_RE.test(text)) return 0;
-  if (/\b(la\s*liga|laliga|copa del rey|supercopa de españa)\b/i.test(text)) return 1;
-  if (/\b(liga\s*mx|ligamx|bbva\s*mx|primera\s*divisi[oó]n\s*mexicana|copa\s*mx)\b/i.test(text)) return 2;
+  if (SPAIN_EVENT_RE.test(text)) return 1;
+  if (MEXICO_EVENT_RE.test(text)) return 2;
   return 3;
 }
 
+function isFootballEvent(meta, text) {
+  // Pengu's pp-live catalogs are TV event catalogs, but keep this explicit
+  // guard so unrelated video shelves cannot enter the football category.
+  if (NON_FOOTBALL_RE.test(text)) return false;
+  const name = String(meta && meta.name || '');
+  return FOOTBALL_RE.test(text) || FIXTURE_RE.test(name);
+}
+
+function dateInNicaragua(value) {
+  const date = new Date(value);
+  if (!Number.isFinite(date.getTime())) return null;
+  const parts = new Intl.DateTimeFormat('en-CA', {
+    timeZone: 'America/Managua',
+    year: 'numeric',
+    month: '2-digit',
+    day: '2-digit'
+  }).formatToParts(date);
+  const part = key => parts.find(item => item.type === key)?.value;
+  return part('year') + '-' + part('month') + '-' + part('day');
+}
+
+function extractEventDate(meta) {
+  const values = [
+    meta && meta.startDate,
+    meta && meta.date,
+    meta && meta.released,
+    meta && meta.releaseDate,
+    meta && meta.releaseInfo,
+    meta && meta.name,
+    meta && meta.description
+  ].filter(value => typeof value === 'string');
+
+  for (const value of values) {
+    const iso = value.match(/\b(20\d{2})[-/.](\d{1,2})[-/.](\d{1,2})\b/);
+    if (iso) return iso[1] + '-' + iso[2].padStart(2, '0') + '-' + iso[3].padStart(2, '0');
+    const dmy = value.match(/\b(\d{1,2})[/.](\d{1,2})[/.](20\d{2})\b/);
+    if (dmy) return dmy[3] + '-' + dmy[2].padStart(2, '0') + '-' + dmy[1].padStart(2, '0');
+  }
+  return null;
+}
+
+function isTodayEvent(meta) {
+  const eventDate = extractEventDate(meta);
+  // Pengu's pp-live shelves are the provider's current live-event feed. If
+  // it does not publish a date field, retain the item from that live shelf;
+  // when a date is supplied, enforce today's date in Nicaragua.
+  if (!eventDate) return true;
+  const today = dateInNicaragua(new Date());
+  return eventDate === today;
+}
 function supportsSkip(catalog) {
   return Array.isArray(catalog.extra) && catalog.extra.some(extra => extra && extra.name === 'skip');
 }
@@ -209,7 +260,7 @@ async function importPenguSports(manifestUrl) {
         if (!meta || !meta.id) continue;
         const text = eventText(meta, catalog);
         const group = eventCompetition(text);
-        if (!group) continue;
+        if (!group || !isFootballEvent(meta, text) || !isTodayEvent(meta)) continue;
 
         if (!selected.has(meta.id)) {
           selected.set(meta.id, {
@@ -290,7 +341,7 @@ async function importPenguSports(manifestUrl) {
       channels.length + ' eventos reproducibles.');
   }
   if (!channels.length) {
-    throw new Error('PenguPlay detectó los eventos solicitados, pero no entregó URLs HTTP/HTTPS reproducibles.');
+    console.warn('PenguPlay no entregó partidos de fútbol reproducibles para la fecha de hoy; se conservarán intactos los canales M3U.');
   }
 
   const publicManifest = {
@@ -312,5 +363,8 @@ module.exports = {
   importPenguSports,
   directStreams,
   eventCompetition,
-  eventPriority
+  eventPriority,
+  isFootballEvent,
+  extractEventDate,
+  isTodayEvent
 };

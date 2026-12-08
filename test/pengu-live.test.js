@@ -5,54 +5,68 @@ const assert = require('node:assert/strict');
 const {
   eventCompetition,
   eventPriority,
+  isFootballEvent,
+  extractEventDate,
   directStreams
 } = require('../scripts/pengu-live');
 
-test('prioriza UEFA Champions League sobre otros marcadores de equipos', () => {
+test('clasifica exclusivamente las tres competiciones de fútbol solicitadas', () => {
   assert.equal(
     eventCompetition('Real Madrid vs Bayern Munich - UEFA Champions League'),
     'UEFA CHAMPIONS LEAGUE'
   );
   assert.equal(
-    eventPriority('Real Madrid vs Bayern Munich - UEFA Champions League'),
-    0
-  );
-});
-
-test('identifica LaLiga y clubes españoles', () => {
-  assert.equal(
-    eventCompetition('Real Madrid vs Barcelona - LaLiga EA Sports'),
+    eventCompetition('Barcelona vs Girona - LaLiga EA Sports'),
     'LA LIGA (ESPAÑA)'
   );
-  assert.equal(
-    eventCompetition('Real Sociedad vs Athletic Club'),
-    'ESPAÑA - EVENTOS DE CLUBES Y SELECCIÓN'
-  );
-  assert.equal(
-    eventPriority('Barcelona vs Sevilla - LaLiga'),
-    1
-  );
-});
-
-test('identifica Liga MX, clubes y selección de México', () => {
   assert.equal(
     eventCompetition('Club América vs Tigres - Liga MX'),
     'LIGA MX (MÉXICO)'
   );
+});
+
+test('prioriza Champions, LaLiga y Liga MX en ese orden', () => {
+  assert.equal(eventPriority('UEFA Champions League'), 0);
+  assert.equal(eventPriority('LaLiga EA Sports'), 1);
+  assert.equal(eventPriority('Liga MX'), 2);
+});
+
+test('no clasifica clubes por su nombre si la competición no coincide', () => {
+  assert.equal(eventCompetition('Real Madrid vs Bayern Munich - Friendly'), null);
+  assert.equal(eventCompetition('Barcelona vs Sevilla - Copa del Rey'), null);
+  assert.equal(eventCompetition('México vs Estados Unidos - Amistoso'), null);
+  assert.equal(eventCompetition('Club América vs Chivas - Friendly'), null);
+});
+
+test('excluye películas, series y contenido que no sea un partido de fútbol', () => {
   assert.equal(
-    eventCompetition('México vs Estados Unidos - Amistoso internacional'),
-    'MÉXICO - EVENTOS DE SELECCIÓN Y CLUBES'
+    isFootballEvent({ name: 'Real Madrid vs Barcelona - LaLiga' }, 'Real Madrid vs Barcelona - LaLiga'),
+    true
   );
   assert.equal(
-    eventPriority('Cruz Azul vs Chivas - Liga MX'),
-    2
+    isFootballEvent({ name: 'LaLiga: resumen del partido' }, 'LaLiga series episode'),
+    false
+  );
+  assert.equal(
+    isFootballEvent({ name: 'Documental Champions' }, 'UEFA Champions League documentary'),
+    false
+  );
+  assert.equal(
+    isFootballEvent({ name: 'Sports channel 24/7' }, 'Sports channel 24/7'),
+    false
   );
 });
 
-test('excluye eventos de otras ligas y canales deportivos permanentes', () => {
-  assert.equal(eventCompetition('Liverpool vs Arsenal - Premier League'), null);
-  assert.equal(eventCompetition('Sportsnet PPV 33'), null);
-  assert.equal(eventCompetition('Liverpool vs Arsenal - Spanish commentary'), null);
+test('detecta fecha de evento en formato ISO o día/mes/año', () => {
+  assert.equal(
+    extractEventDate({ startDate: '2026-12-08T20:00:00Z' }),
+    '2026-12-08'
+  );
+  assert.equal(
+    extractEventDate({ description: 'Inicio: 08/12/2026 20:00' }),
+    '2026-12-08'
+  );
+  assert.equal(extractEventDate({ name: 'Real Madrid vs Bayern' }), null);
 });
 
 test('conserva solo fuentes HTTP(S) reproducibles y elimina duplicados', () => {

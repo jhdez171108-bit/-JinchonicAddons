@@ -29,7 +29,12 @@ async function build() {
   const channels = parseM3U(fs.readFileSync(inputPath, 'utf8'));
   if (!channels.length) throw new Error('La M3U no contiene canales HTTP/HTTPS válidos.');
 
-  const pengu = await importPenguSports(process.env.PENGU_MANIFEST_URL);
+  const pengu = process.env.PENGU_MANIFEST_URL
+    ? await importPenguSports(process.env.PENGU_MANIFEST_URL)
+    : { channels: [], candidates: 0, manifest: null };
+  if (!process.env.PENGU_MANIFEST_URL) {
+    console.warn('PENGU_MANIFEST_URL no está configurado; se publican los canales M3U sin modificar y se omite temporalmente PenguPlay.');
+  }
   const penguGroup = 'PENGUPLAY - MÉXICO, LA LIGA Y CHAMPIONS';
   const allChannels = channels.concat(pengu.channels);
 
@@ -82,34 +87,16 @@ async function build() {
     name: addonName,
     description: 'Televisión en directo con M3U y eventos de México, LaLiga y Champions de PenguPlay. ' +
       allChannels.length + ' canales en ' + groups.length + ' categorías.',
-    resources: ['catalog', 'meta', 'stream', { name: 'addon_catalog', types: ['all', 'movie', 'series', 'tv'] }],
+    resources: ['catalog', 'meta', 'stream'],
     types: ['tv'],
     idPrefixes: ['jinchonic-'],
     catalogs,
-    addonCatalogs: [
-      { type: 'all', id: 'community', name: 'Complementos de la comunidad' },
-      { type: 'movie', id: 'community', name: 'Complementos de la comunidad' },
-      { type: 'series', id: 'community', name: 'Complementos de la comunidad' },
-      { type: 'tv', id: 'community', name: 'Complementos de la comunidad' }
-    ],
     behaviorHints: { configurable: false, configurationRequired: false }
   };
 
   fs.rmSync(outputPath, { recursive: true, force: true });
   fs.mkdirSync(outputPath, { recursive: true });
   writeJson('manifest.json', manifest);
-
-  // Preserve the configured PenguPlay add-on entry and its real TV manifest.
-  const communityAddons = {
-    addons: [{
-      transportName: 'http',
-      transportUrl: process.env.PENGU_MANIFEST_URL,
-      manifest: pengu.manifest
-    }]
-  };
-  for (const type of ['all', 'movie', 'series', 'tv']) {
-    writeJson('addon_catalog/' + type + '/community.json', communityAddons);
-  }
 
   groups.forEach((group, index) => {
     writeJson('catalog/tv/' + catalogs[index].id + '.json', { metas: byGroup.get(group) });
