@@ -48,6 +48,32 @@ jobs:
             printf '\n' >> .build-input/channels.m3u
           fi
           base64 --decode site-data/channels.m3u.gz.b64 | gzip --decompress >> .build-input/channels.m3u
+      - name: Validate PenguPlay and proxy configuration
+        env:
+          PENGU_MANIFEST_URL: ${{ secrets.PENGU_MANIFEST_URL }}
+          PENGU_PROXY_BASE_URL: ${{ secrets.PENGU_PROXY_BASE_URL }}
+          PROXY_SECRET: ${{ secrets.PROXY_SECRET }}
+        shell: bash
+        run: |
+          missing=0
+          for name in PENGU_MANIFEST_URL PENGU_PROXY_BASE_URL PROXY_SECRET; do
+            if [[ -z "${!name}" ]]; then
+              echo "::error::Falta configurar el secreto obligatorio ${name} en GitHub Actions."
+              missing=1
+            fi
+          done
+          if [[ "$missing" -ne 0 ]]; then
+            echo "Configura los tres secretos en Settings > Secrets and variables > Actions y vuelve a ejecutar el workflow."
+            exit 1
+          fi
+          if [[ "${PENGU_PROXY_BASE_URL}" != https://* ]]; then
+            echo "::error::PENGU_PROXY_BASE_URL debe comenzar con https://"
+            exit 1
+          fi
+          if [[ "${#PROXY_SECRET}" -lt 32 ]]; then
+            echo "::error::PROXY_SECRET debe tener al menos 32 caracteres."
+            exit 1
+          fi
       - name: Generate static Stremio add-on
         env:
           M3U_PATH: ${{ github.workspace }}/.build-input/channels.m3u
