@@ -50,8 +50,8 @@ function eventText(meta, catalog) {
 
 function eventCompetition(text) {
   if (CHAMPIONS_RE.test(text)) return 'UEFA CHAMPIONS LEAGUE';
-  if (SPAIN_EVENT_RE.test(text)) return 'LA LIGA (ESPAÑA)';
-  if (MEXICO_EVENT_RE.test(text)) return 'LIGA MX (MÉXICO)';
+  if (/\\b(la\\s*liga|laliga|primera\\s*divisi[oó]n|spanish\\s*la\\s*liga|la\\s*liga\\s*ea\\s*sports)\\b/i.test(text)) return 'LA LIGA (ESPAÑA)';
+  if (/\\b(liga\\s*mx|ligamx|liga\\s*bbva\\s*mx|bbva\\s*liga\\s*mx|mx\\s*league)\\b/i.test(text)) return 'LIGA MX (MÉXICO)';
   // Keep other football competitions and friendlies instead of dropping them.
   if (!NON_FOOTBALL_RE.test(text) && (FOOTBALL_RE.test(text) || FIXTURE_RE.test(text))) {
     return 'OTRAS COMPETICIONES';
@@ -71,7 +71,9 @@ function isFootballEvent(meta, text) {
   // guard so unrelated video shelves cannot enter the football category.
   if (NON_FOOTBALL_RE.test(text)) return false;
   const name = String(meta && meta.name || '');
-  return FOOTBALL_RE.test(text) && FIXTURE_RE.test(name);
+  const footballCompetition = CHAMPIONS_RE.test(text) ||
+    /\\b(la\\s*liga|laliga|liga\\s*mx|ligamx|premier\\s*league|serie\\s*a|bundesliga|ligue\\s*1|europa\\s*league|conference\\s*league|copa|cup|friendly|amistoso|football|soccer|f[uú]tbol|futbol|futebol)\\b/i.test(text);
+  return footballCompetition && FIXTURE_RE.test(name);
 }
 
 function dateInNicaragua(value) {
