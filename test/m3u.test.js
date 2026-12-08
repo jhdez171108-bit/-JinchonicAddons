@@ -22,3 +22,14 @@ test('cifra y descifra URL sin mostrar la dirección en el token', () => {
   assert.equal(token.includes('origin.example'), false);
   assert.throws(() => codec.decode(token.slice(0, -2) + 'aa'));
 });
+
+test('cifra cabeceras privadas de PenguPlay dentro del token y las recupera', () => {
+  const codec = createProxyCodec('0123456789abcdef0123456789abcdef');
+  const target = {
+    url: 'https://origin.example/live/master.m3u8?session=secret',
+    headers: { authorization: 'Bearer private-token', referer: 'https://player.example/' }
+  };
+  const token = codec.encode(target);
+  assert.equal(token.includes('private-token'), false);
+  assert.deepEqual(codec.decode(token), target);
+});
