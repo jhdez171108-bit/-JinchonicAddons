@@ -8,7 +8,7 @@ const {
   isFootballEvent,
   extractEventDate,
   isTodayEvent,
-  dateInNicaragua,
+  dateInUtc,
   directStreams
 } = require('../scripts/pengu-live');
 
@@ -88,23 +88,23 @@ test('conserva solo fuentes HTTP(S) reproducibles y elimina duplicados', () => {
 });
 
 
-test('convierte las horas de los partidos a la fecha local de Nicaragua', () => {
+test('convierte timestamps a la fecha calendario UTC', () => {
   assert.equal(
     extractEventDate({ startDate: '2026-12-09T01:30:00Z' }),
-    '2026-12-08'
+    '2026-12-09'
   );
   assert.equal(
     extractEventDate({ startDate: '2026-12-08T23:30:00-06:00' }),
-    '2026-12-08'
+    '2026-12-09'
   );
 });
 
-test('filtra por la fecha del calendario de Nicaragua y no por idioma', () => {
-  const today = new Date('2026-12-08T18:00:00-06:00');
-  assert.equal(isTodayEvent({ startDate: '2026-12-09T01:00:00Z' }, today), true);
-  assert.equal(isTodayEvent({ startDate: '2026-12-09T18:00:00-06:00' }, today), false);
+test('filtra por el día calendario UTC de 24 horas y no por idioma', () => {
+  const today = new Date('2026-12-08T23:30:00Z');
+  assert.equal(isTodayEvent({ startDate: '2026-12-08T23:59:00Z' }, today), true);
+  assert.equal(isTodayEvent({ startDate: '2026-12-09T00:01:00Z' }, today), false);
   assert.equal(isTodayEvent({ name: 'Real Madrid vs Barcelona - LaLiga' }, today), true);
-  assert.equal(dateInNicaragua(today), '2026-12-08');
+  assert.equal(dateInUtc(today), '2026-12-08');
 });
 
 test('reconoce metadatos de fútbol en distintos idiomas', () => {
@@ -115,7 +115,7 @@ test('reconoce metadatos de fútbol en distintos idiomas', () => {
 
 test('no limita los eventos a la fecha actual y permite partidos sin fecha', () => {
   const tomorrow = { startDate: '2026-12-09T20:00:00Z', name: 'Real Madrid vs Barcelona' };
-  assert.equal(isTodayEvent(tomorrow, new Date('2026-12-08T12:00:00-06:00')), false);
+  assert.equal(isTodayEvent(tomorrow, new Date('2026-12-08T12:00:00Z')), false);
   assert.equal(extractEventDate(tomorrow), '2026-12-09');
   assert.equal(isTodayEvent({ name: 'México vs Argentina - fútbol' }, new Date('2026-12-08T12:00:00-06:00')), true);
 });

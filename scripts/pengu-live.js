@@ -79,11 +79,11 @@ function isFootballEvent(meta, text) {
   return footballCompetition && FIXTURE_RE.test(name);
 }
 
-function dateInNicaragua(value) {
+function dateInUtc(value) {
   const date = new Date(value);
   if (!Number.isFinite(date.getTime())) return null;
   const parts = new Intl.DateTimeFormat('en-CA', {
-    timeZone: 'America/Managua',
+    timeZone: 'UTC',
     year: 'numeric',
     month: '2-digit',
     day: '2-digit'
@@ -112,16 +112,16 @@ function extractEventDate(meta) {
     if (typeof raw === 'number' || (typeof raw === 'string' && /^\d{10,13}$/.test(raw.trim()))) {
       const numeric = Number(raw);
       const millis = numeric < 100000000000 ? numeric * 1000 : numeric;
-      const local = dateInNicaragua(millis);
+      const local = dateInUtc(millis);
       if (local) return local;
     }
     if (typeof raw !== 'string') continue;
     const value = raw.trim();
     const iso = value.match(/\b(20\d{2})[-/.](\d{1,2})[-/.](\d{1,2})(?:[T ]\d{1,2}:\d{2}(?::\d{2})?(?:\.\d+)?(?:Z|[+-]\d{2}:?\d{2})?)?/i);
     if (iso) {
-      // Date-only values are calendar dates; timestamps are converted to Nicaragua time.
+      // Date-only values are calendar dates; timestamps are converted to UTC.
       if (/[T ]\d{1,2}:\d{2}/.test(value)) {
-        const local = dateInNicaragua(value);
+        const local = dateInUtc(value);
         if (local) return local;
       }
       return iso[1] + '-' + iso[2].padStart(2, '0') + '-' + iso[3].padStart(2, '0');
@@ -134,11 +134,11 @@ function extractEventDate(meta) {
 
 function isTodayEvent(meta, now = new Date()) {
   const eventDate = extractEventDate(meta);
-  // PenguPlay's pp-live feed may omit a date on its current live-event entries.
-  // Keep those feed entries, but strictly enforce Nicaragua's calendar date whenever
-  // the provider supplies a timestamp or date.
+  // PenguPlay may omit a date on current live-event entries; keep those entries.
+  // When a date exists, compare against the UTC calendar day (00:00–23:59 UTC),
+  // independent of the viewer's country or the competition's local timezone.
   if (!eventDate) return true;
-  const today = dateInNicaragua(now);
+  const today = dateInUtc(now);
   return eventDate === today;
 }
 function supportsSkip(catalog) {
@@ -247,7 +247,7 @@ function eventWithoutStreams(candidate) {
     group: candidate.group,
     description: [
       candidate.competition,
-      candidate.eventDate ? 'Fecha: ' + candidate.eventDate : 'Fecha por confirmar',
+      candidate.eventDate ? 'Fecha UTC: ' + candidate.eventDate : 'Fecha por confirmar',
       String(meta.description || candidate.catalogName || '')
     ].filter(Boolean).join(' | '),
     logo: String(meta.logo || meta.poster || ''),
@@ -321,8 +321,10 @@ async function importPenguSports(manifestUrl) {
         diagnostics.competitionMatched += 1;
         if (!isFootballEvent(meta, text)) continue;
         diagnostics.footballMatched += 1;
-        if (!extractEventDate(meta)) diagnostics.missingDate += 1;
         const eventDate = extractEventDate(meta);
+        if (!eventDate) diagnostics.missingDate += 1;
+        // Exclude dated events outside the current UTC calendar day.
+        if (!isTodayEvent(meta)) continue;
         diagnostics.todayMatched += 1;
 
         if (!selected.has(meta.id)) {
@@ -352,7 +354,7 @@ async function importPenguSports(manifestUrl) {
     .sort((a, b) => a.priority - b.priority)
     .slice(0, MAX_CHANNELS);
   console.log('PenguPlay diagnóstico: ' + JSON.stringify(diagnostics));
-  console.log('PenguPlay: ' + selected.size + ' eventos de fútbol de hoy detectados en las tres competiciones; ' +
+  console.log('PenguPlay: ' + selected.size + ' eventos de fútbol del día UTC detectados en las competiciones; ' +
     candidates.length + ' serán resueltos por prioridad, sin filtrar por idioma.');
   let lastRequestAt = 0;
   let consecutiveRateLimitFailures = 0;
@@ -378,7 +380,7 @@ async function importPenguSports(manifestUrl) {
         group: candidate.group,
         description: [
           candidate.competition,
-          candidate.eventDate ? 'Fecha: ' + candidate.eventDate : 'Fecha por confirmar',
+          candidate.eventDate ? 'Fecha UTC: ' + candidate.eventDate : 'Fecha por confirmar',
           String(meta.description || candidate.catalogName || '')
         ].filter(Boolean).join(' | '),
         logo: String(meta.logo || meta.poster || ''),
@@ -443,5 +445,5 @@ module.exports = {
   isFootballEvent,
   extractEventDate,
   isTodayEvent,
-  dateInNicaragua
+  dateInUtc
 };
