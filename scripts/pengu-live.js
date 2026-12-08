@@ -119,7 +119,7 @@ function extractEventDate(meta) {
     const value = raw.trim();
     const iso = value.match(/\b(20\d{2})[-/.](\d{1,2})[-/.](\d{1,2})(?:[T ]\d{1,2}:\d{2}(?::\d{2})?(?:\.\d+)?(?:Z|[+-]\d{2}:?\d{2})?)?/i);
     if (iso) {
-      // Date-only values are calendar dates; timestamps are converted to Nicaragua time.
+      // Date-only values are calendar dates; timestamps are converted to UTC.
       if (/[T ]\d{1,2}:\d{2}/.test(value)) {
         const local = dateInUtc(value);
         if (local) return local;
@@ -321,8 +321,10 @@ async function importPenguSports(manifestUrl) {
         diagnostics.competitionMatched += 1;
         if (!isFootballEvent(meta, text)) continue;
         diagnostics.footballMatched += 1;
-        if (!extractEventDate(meta)) diagnostics.missingDate += 1;
         const eventDate = extractEventDate(meta);
+        if (!eventDate) diagnostics.missingDate += 1;
+        // Exclude dated events outside the current UTC calendar day.
+        if (!isTodayEvent(meta)) continue;
         diagnostics.todayMatched += 1;
 
         if (!selected.has(meta.id)) {
