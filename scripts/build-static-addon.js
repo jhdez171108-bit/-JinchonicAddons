@@ -8,7 +8,7 @@ const { parseM3U } = require('../src/m3u');
 const inputPath = path.resolve(process.env.M3U_PATH || path.join(__dirname, '..', 'private', 'channels.m3u'));
 const outputPath = path.resolve(process.env.STATIC_OUT_DIR || process.argv[2] || path.join(__dirname, '..', 'dist'));
 const addonName = 'JINCHONIC ADDONS GOLD';
-const addonVersion = '2.0.0';
+const addonVersion = '2.0.1';
 // Deployment refresh: rebuild and republish the current daily events catalog.
 
 function slug(value) {
@@ -32,9 +32,8 @@ function build() {
   // Keep the daily events catalog at the top of the Stremio catalog list.
   const discoveredGroups = [...new Set(channels.map(channel => channel.group))];
   const eventGroup = '00 - EVENTOS DEPORTIVOS';
-  const groups = discoveredGroups.includes(eventGroup)
-    ? [eventGroup, ...discoveredGroups.filter(group => group !== eventGroup)]
-    : discoveredGroups;
+  // Keep the events shelf reserved at the top, even when its playlist is empty.
+  const groups = [eventGroup, ...discoveredGroups.filter(group => group !== eventGroup)];
   const byGroup = new Map(groups.map(group => [group, []]));
   const prepared = channels.map((channel, index) => {
     const digest = crypto.createHash('sha256')
@@ -60,17 +59,37 @@ function build() {
     id: 'ni.jinchonic.addons.gold',
     version: addonVersion,
     name: addonName,
-    description: `Televisión en directo organizada en ${groups.length} categorías.`,
-    resources: ['catalog', 'meta', 'stream'],
+    description: `Televisión en directo, con una sección de complementos de la comunidad. ${groups.length} categorías.`,
+    resources: ['catalog', 'meta', 'stream', 'addon_catalog'],
     types: ['tv'],
     idPrefixes: ['jinchonic-'],
     catalogs,
+    addonCatalogs: [
+      { type: 'all', id: 'community', name: 'Complementos de la comunidad' }
+    ],
     behaviorHints: { configurable: false, configurationRequired: false }
   };
 
   fs.rmSync(outputPath, { recursive: true, force: true });
   fs.mkdirSync(outputPath, { recursive: true });
   writeJson('manifest.json', manifest);
+
+  // Keep the configured PenguPlay add-on first in the community add-on shelf.
+  writeJson('addon_catalog/all/community.json', {
+    addons: [{
+      transportName: 'http',
+      transportUrl: 'https://pengu.uk/%7B%22auth_token%22%3A%22qP8Z8QeK2P5sMvovN-mSSeqMZ3_af3tpmwhdVkVOWN0%22%7D/manifest.json',
+      manifest: {
+        id: 'com.penguplay',
+        version: '1.4.0',
+        name: 'PenguPlay',
+        description: 'Stream movies and series in Stremio with configurable provider and quality filters.',
+        resources: ['stream', 'subtitles'],
+        types: ['movie', 'series'],
+        catalogs: []
+      }
+    }]
+  });
 
   groups.forEach((group, index) => {
     writeJson(`catalog/tv/${catalogs[index].id}.json`, { metas: byGroup.get(group) });
