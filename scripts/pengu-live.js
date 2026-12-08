@@ -230,9 +230,18 @@ function directStreams(response) {
     if (stream.behaviorHints && stream.behaviorHints.notWebReady === true) continue;
     if (seen.has(stream.url)) continue;
     seen.add(stream.url);
+    const rawHeaders = stream.headers || stream.requestHeaders ||
+      (stream.behaviorHints && stream.behaviorHints.headers) || {};
+    const headers = {};
+    for (const [name, value] of Object.entries(rawHeaders)) {
+      const key = String(name).toLowerCase();
+      if (['authorization', 'cookie', 'referer', 'origin', 'user-agent'].includes(key) &&
+          typeof value === 'string' && value.length <= 4096) headers[key] = value;
+    }
     result.push({
       title: String(stream.title || stream.name || stream.description || 'PenguPlay'),
-      url: stream.url
+      url: stream.url,
+      headers
     });
     if (result.length >= 5) break;
   }
@@ -331,7 +340,7 @@ async function importPenguSports(manifestUrl) {
           selected.set(meta.id, {
             meta,
             competition: group,
-            group: '00 - EVENTOS - ' + (eventDate || 'FECHA POR CONFIRMAR'),
+            group: '00 - EVENTOS DEPORTIVOS',
             eventDate,
             priority: eventPriority(text),
             catalogName: String(catalog.name || 'PenguPlay Live')

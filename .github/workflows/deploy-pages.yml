@@ -10,6 +10,7 @@ on:
       - 'scripts/pengu-live.js'
       - 'scripts/verify-static-addon.js'
       - 'src/m3u.js'
+      - 'src/security.js'
       - 'index.html'
       - '.github/workflows/deploy-pages.yml'
       - 'package.json'
@@ -55,6 +56,8 @@ jobs:
           PENGU_STREAM_CONCURRENCY: '1'
           PENGU_STREAM_DELAY_MS: '1200'
           PENGU_MANIFEST_URL: ${{ secrets.PENGU_MANIFEST_URL }}
+          PENGU_PROXY_BASE_URL: ${{ secrets.PENGU_PROXY_BASE_URL }}
+          PROXY_SECRET: ${{ secrets.PROXY_SECRET }}
         run: npm run build:static
       - name: Verify generated catalog
         run: npm run verify:static

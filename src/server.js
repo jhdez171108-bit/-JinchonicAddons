@@ -169,12 +169,12 @@ async function proxyHandler(req, res) {
     return res.status(503).send('Servidor ocupado. Intenta nuevamente en unos segundos.');
   }
 
-  let upstream;
+  let target;
   try {
-    upstream = codec.decode(req.params.token);
-  } catch (_error) {
-    return res.sendStatus(404);
-  }
+    const decoded = codec.decode(req.params.token);
+    target = typeof decoded === 'string' ? { url: decoded, headers: {} } : decoded;
+  } catch (_error) { return res.sendStatus(404); }
+  const upstream = target.url;
 
   activeProxyRequests++;
   const controller = new AbortController();
@@ -195,9 +195,14 @@ async function proxyHandler(req, res) {
 
   try {
     const headers = {
-      'user-agent': 'JinchonicAddons/1.1',
+      'user-agent': 'JinchonicAddons/2.3.0',
       'accept': req.get('accept') || '*/*'
     };
+    for (const [name, value] of Object.entries(target.headers || {})) {
+      const key = String(name).toLowerCase();
+      if (['authorization', 'cookie', 'referer', 'origin', 'user-agent'].includes(key) &&
+          typeof value === 'string' && value.length <= 4096) headers[key] = value;
+    }
     if (req.headers.range) headers.range = req.headers.range;
     if (req.headers['if-range']) headers['if-range'] = req.headers['if-range'];
 
@@ -250,7 +255,7 @@ async function proxyHandler(req, res) {
         if (!['http:', 'https:'].includes(resolved.protocol)) {
           throw new Error('URI HLS no permitida');
         }
-        return BASE_URL + '/proxy/' + codec.encode(resolved.toString());
+        return BASE_URL + '/proxy/' + codec.encode({ url: resolved.toString(), headers: target.headers || {} });
       }
 
       playlist = playlist.split(/\r?\n/).map(function (line) {
