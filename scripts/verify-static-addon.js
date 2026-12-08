@@ -41,12 +41,8 @@ const eventCatalog = readJson('catalog/tv/' + manifest.catalogs[0].id + '.json')
 if (!Array.isArray(eventCatalog.metas)) {
   throw new Error('La categoría principal EVENTOS DEPORTIVOS no contiene una lista válida.');
 }
-const datedEventCatalogs = manifest.catalogs.filter(item => item.name.startsWith('00 - EVENTOS - '));
-const penguCount = datedEventCatalogs.reduce((total, catalog) => {
-  const data = readJson('catalog/tv/' + catalog.id + '.json');
-  if (!Array.isArray(data.metas)) throw new Error('Catálogo de eventos inválido: ' + catalog.id);
-  return total + data.metas.length;
-}, 0);
+// All PenguPlay matches are intentionally grouped in the single reserved events catalog.
+const penguCount = eventCatalog.metas.length;
 if (penguCount !== info.penguChannels) {
   throw new Error('Los catálogos diarios contienen ' + penguCount +
     ' eventos PenguPlay; se esperaban ' + info.penguChannels + '.');
