@@ -1,0 +1,3 @@
+#EXTM3U
+#EXTINF:-1 tvg-name="UNIMAS" group-title="CANALES DEPORTIVOS",UNIMAS
+http://4.30.180.36:8420/wfutdt/index.m3u8?token=test

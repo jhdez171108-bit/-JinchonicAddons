@@ -6,6 +6,7 @@ on:
     paths:
       - 'site-data/channels.m3u.gz.b64'
       - 'site-data/events.m3u.gz.b64'
+      - 'site-data/permanent-channels.m3u'
       - 'scripts/build-static-addon.js'
       - 'scripts/verify-static-addon.js'
       - 'src/m3u.js'
@@ -40,6 +41,10 @@ jobs:
           mkdir -p .build-input
           : > .build-input/channels.m3u
           base64 --decode site-data/channels.m3u.gz.b64 | gzip --decompress >> .build-input/channels.m3u
+          if [[ -s site-data/permanent-channels.m3u ]]; then
+            printf '\n' >> .build-input/channels.m3u
+            cat site-data/permanent-channels.m3u >> .build-input/channels.m3u
+          fi
           if [[ -s site-data/events.m3u.gz.b64 ]]; then
             printf '\n' >> .build-input/channels.m3u
             base64 --decode site-data/events.m3u.gz.b64 | gzip --decompress >> .build-input/channels.m3u
