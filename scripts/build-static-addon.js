@@ -37,16 +37,14 @@ async function build() {
   }
   const allChannels = channels.concat(pengu.channels);
 
-  // Keep a landing category first, then one catalog per event date.
+  // Publish all PenguPlay matches together in one dedicated category.
+  // Preserve every existing M3U category and its original group name.
   const discoveredGroups = [...new Set(allChannels.map(channel => channel.group))];
   const eventGroup = '00 - EVENTOS DEPORTIVOS';
-  const datedEventGroups = discoveredGroups
-    .filter(group => group.startsWith('00 - EVENTOS - '))
-    .sort((a, b) => a.localeCompare(b, 'es'));
   const otherGroups = discoveredGroups
-    .filter(group => group !== eventGroup && !group.startsWith('00 - EVENTOS - '))
+    .filter(group => group !== eventGroup)
     .sort((a, b) => a.localeCompare(b, 'es'));
-  const groups = [eventGroup, ...datedEventGroups, ...otherGroups];
+  const groups = [eventGroup, ...otherGroups];
 
   const byGroup = new Map(groups.map(group => [group, []]));
   const prepared = allChannels.map((channel, index) => {
