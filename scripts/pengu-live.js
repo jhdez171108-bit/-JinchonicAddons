@@ -1,6 +1,6 @@
 'use strict';
 
-const MAX_CHANNELS = Math.max(1, Number(process.env.PENGU_MAX_CHANNELS || 250));
+const MAX_CHANNELS = Math.max(1, Number(process.env.PENGU_MAX_CHANNELS || 50));
 const STREAM_CONCURRENCY = Math.max(1, Number(process.env.PENGU_STREAM_CONCURRENCY || 1));
 const STREAM_REQUEST_DELAY_MS = Math.max(0, Number(process.env.PENGU_STREAM_DELAY_MS || 1200));
 const PAGE_SIZE = 100;
@@ -134,10 +134,9 @@ function extractEventDate(meta) {
 
 function isTodayEvent(meta, now = new Date()) {
   const eventDate = extractEventDate(meta);
-  // PenguPlay may omit a date on current live-event entries; keep those entries.
-  // When a date exists, compare against the UTC calendar day (00:00–23:59 UTC),
-  // independent of the viewer's country or the competition's local timezone.
-  if (!eventDate) return true;
+  // Strict daily catalog: an event without a verifiable date cannot be labeled as today's match.
+  // When a date exists, compare against the UTC calendar day (00:00–23:59 UTC). 
+  if (!eventDate) return false;
   const today = dateInUtc(now);
   return eventDate === today;
 }
@@ -331,8 +330,11 @@ async function importPenguSports(manifestUrl) {
         if (!isFootballEvent(meta, text)) continue;
         diagnostics.footballMatched += 1;
         const eventDate = extractEventDate(meta);
-        if (!eventDate) diagnostics.missingDate += 1;
-        // Exclude dated events outside the current UTC calendar day.
+        if (!eventDate) {
+          diagnostics.missingDate += 1;
+          continue;
+        }
+        // Only events with a confirmed date matching today's UTC calendar day are eligible.
         if (!isTodayEvent(meta)) continue;
         diagnostics.todayMatched += 1;
 
@@ -366,7 +368,6 @@ async function importPenguSports(manifestUrl) {
   console.log('PenguPlay: ' + selected.size + ' eventos de fútbol del día UTC detectados en las competiciones; ' +
     candidates.length + ' serán resueltos por prioridad, sin filtrar por idioma.');
   let lastRequestAt = 0;
-  let consecutiveRateLimitFailures = 0;
   let stopResolving = false;
 
   const resolved = await mapWithConcurrency(candidates, STREAM_CONCURRENCY, async candidate => {
@@ -380,7 +381,6 @@ async function importPenguSports(manifestUrl) {
         buildStreamUrl(baseUrl, candidate.meta.id),
         'Stream de ' + String(candidate.meta.name || candidate.meta.id)
       );
-      consecutiveRateLimitFailures = 0;
       const streams = directStreams(response);
       const meta = candidate.meta;
       return {
@@ -403,13 +403,8 @@ async function importPenguSports(manifestUrl) {
       };
     } catch (error) {
       if (error && error.status === 429) {
-        consecutiveRateLimitFailures += 1;
-        if (consecutiveRateLimitFailures >= 3) {
-          stopResolving = true;
-          console.warn('PenguPlay continúa limitando las solicitudes; se detiene la importación para respetar el límite del proveedor.');
-        }
-      } else {
-        consecutiveRateLimitFailures = 0;
+        stopResolving = true;
+        console.warn('PenguPlay respondió HTTP 429; se detiene la resolución de streams para respetar el límite del proveedor. Los siguientes eventos prioritarios no se consultarán en esta compilación.');
       }
       console.warn('Se conserva el evento PenguPlay sin enlace reproducible: ' +
         String(candidate.meta.name || candidate.meta.id) + ' (' + error.message + ')');
