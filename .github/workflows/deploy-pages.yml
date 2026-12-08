@@ -9,8 +9,6 @@ on:
       - 'scripts/build-static-addon.js'
       - 'scripts/pengu-live.js'
       - 'scripts/verify-static-addon.js'
-      - 'scripts/pengu-live.js'
-      - 'scripts/verify-static-addon.js'
       - 'src/m3u.js'
       - 'index.html'
       - '.github/workflows/deploy-pages.yml'
