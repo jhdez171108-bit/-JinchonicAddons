@@ -42,7 +42,13 @@ async function build() {
   // the existing sports group when that group is present.
   const discoveredGroups = [...new Set(allChannels.map(channel => channel.group))];
   const eventGroup = '00 - EVENTOS DEPORTIVOS';
-  const groups = [eventGroup, ...discoveredGroups.filter(group => group !== eventGroup)];
+  // Keep the dedicated PenguPlay category visible even on days with no
+  // matching fixtures or when the provider secret is temporarily unavailable.
+  const groups = [
+    eventGroup,
+    ...discoveredGroups.filter(group => group !== eventGroup && group !== penguGroup),
+    penguGroup
+  ];
   const penguIndex = groups.indexOf(penguGroup);
   if (penguIndex > 0) {
     groups.splice(penguIndex, 1);
