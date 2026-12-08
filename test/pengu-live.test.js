@@ -7,6 +7,8 @@ const {
   eventPriority,
   isFootballEvent,
   extractEventDate,
+  isTodayEvent,
+  dateInNicaragua,
   directStreams
 } = require('../scripts/pengu-live');
 
@@ -83,4 +85,29 @@ test('conserva solo fuentes HTTP(S) reproducibles y elimina duplicados', () => {
 
   assert.equal(result.length, 2);
   assert.deepEqual(result.map(item => item.title), ['HLS', 'Second source']);
+});
+
+
+test('convierte las horas de los partidos a la fecha local de Nicaragua', () => {
+  assert.equal(
+    extractEventDate({ startDate: '2026-12-09T01:30:00Z' }),
+    '2026-12-08'
+  );
+  assert.equal(
+    extractEventDate({ startDate: '2026-12-08T23:30:00-06:00' }),
+    '2026-12-08'
+  );
+});
+
+test('filtra por la fecha del calendario de Nicaragua y no por idioma', () => {
+  const today = new Date('2026-12-08T18:00:00-06:00');
+  assert.equal(isTodayEvent({ startDate: '2026-12-09T01:00:00Z' }, today), true);
+  assert.equal(isTodayEvent({ startDate: '2026-12-09T18:00:00-06:00' }, today), false);
+  assert.equal(isTodayEvent({ name: 'Real Madrid vs Barcelona - LaLiga' }, today), true);
+  assert.equal(dateInNicaragua(today), '2026-12-08');
+});
+
+test('reconoce metadatos de fútbol en distintos idiomas', () => {
+  assert.equal(isFootballEvent({ name: 'Club América vs Tigres - Liga MX' }, 'Liga MX futebol'), true);
+  assert.equal(isFootballEvent({ name: 'Real Madrid vs Bayern' }, 'UEFA Champions League football'), true);
 });
