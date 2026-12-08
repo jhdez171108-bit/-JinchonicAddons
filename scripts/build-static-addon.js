@@ -35,26 +35,18 @@ async function build() {
   if (!process.env.PENGU_MANIFEST_URL) {
     console.warn('PENGU_MANIFEST_URL no está configurado; se publican los canales M3U sin modificar y se omite temporalmente PenguPlay.');
   }
-  const penguGroup = 'PENGUPLAY - MÉXICO, LA LIGA Y CHAMPIONS';
   const allChannels = channels.concat(pengu.channels);
 
-  // Keep the daily events catalog first and place PenguPlay directly after
-  // the existing sports group when that group is present.
+  // Keep a landing category first, then one catalog per event date.
   const discoveredGroups = [...new Set(allChannels.map(channel => channel.group))];
   const eventGroup = '00 - EVENTOS DEPORTIVOS';
-  // Keep the dedicated PenguPlay category visible even on days with no
-  // matching fixtures or when the provider secret is temporarily unavailable.
-  const groups = [
-    eventGroup,
-    ...discoveredGroups.filter(group => group !== eventGroup && group !== penguGroup),
-    penguGroup
-  ];
-  const penguIndex = groups.indexOf(penguGroup);
-  if (penguIndex > 0) {
-    groups.splice(penguIndex, 1);
-    const sportsIndex = groups.indexOf('01 - DEPORTES');
-    groups.splice(sportsIndex >= 0 ? sportsIndex + 1 : 1, 0, penguGroup);
-  }
+  const datedEventGroups = discoveredGroups
+    .filter(group => group.startsWith('00 - EVENTOS - '))
+    .sort((a, b) => a.localeCompare(b, 'es'));
+  const otherGroups = discoveredGroups
+    .filter(group => group !== eventGroup && !group.startsWith('00 - EVENTOS - '))
+    .sort((a, b) => a.localeCompare(b, 'es'));
+  const groups = [eventGroup, ...datedEventGroups, ...otherGroups];
 
   const byGroup = new Map(groups.map(group => [group, []]));
   const prepared = allChannels.map((channel, index) => {
@@ -76,7 +68,13 @@ async function build() {
       genres: [...new Set([channel.group, ...(Array.isArray(channel.genres) ? channel.genres : [])])]
     };
     if (channel.logo) meta.poster = channel.logo;
-    if (channel.origin === 'pengu') meta.behaviorHints = { isLive: true };
+    if (channel.origin === 'pengu') {
+      meta.behaviorHints = { isLive: true };
+      if (channel.eventDate) meta.releaseInfo = channel.eventDate;
+      if (channel.streamAvailable === false) {
+        meta.description += ' | Enlace de reproducción aún no disponible';
+      }
+    }
     byGroup.get(channel.group).push(meta);
     return { channel, id, meta };
   });
@@ -112,7 +110,7 @@ async function build() {
     const channel = item.channel;
     const streamList = Array.isArray(channel.streams)
       ? channel.streams
-      : [{ title: addonName, url: channel.url }];
+      : (channel.url ? [{ title: addonName, url: channel.url }] : []);
 
     writeJson('meta/tv/' + item.id + '.json', { meta: item.meta });
     writeJson('stream/tv/' + item.id + '.json', {
@@ -133,6 +131,7 @@ async function build() {
     channels: channels.length,
     penguChannels: pengu.channels.length,
     penguCandidateEvents: pengu.candidates,
+    penguEventsWithoutStream: pengu.channels.filter(channel => !channel.streams || !channel.streams.length).length,
     totalChannels: allChannels.length,
     categories: groups.length,
     categoryNames: groups,
@@ -142,7 +141,8 @@ async function build() {
   fs.writeFileSync(path.join(outputPath, 'build-info.json'), JSON.stringify(summary, null, 2) + '\n', 'utf8');
 
   console.log(addonName + ' ' + addonVersion + ': ' + allChannels.length +
-    ' canales (' + channels.length + ' M3U + ' + pengu.channels.length + ' eventos PenguPlay reproducibles de ' + pengu.candidates + ' detectados) / ' +
+    ' elementos (' + channels.length + ' M3U + ' + pengu.channels.length + ' eventos PenguPlay, ' +
+    summary.penguEventsWithoutStream + ' sin enlace de reproducción al generar) / ' +
     groups.length + ' categorías');
   groups.forEach(group => console.log('- ' + group + ': ' + byGroup.get(group).length));
   return {

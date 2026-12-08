@@ -33,11 +33,11 @@ test('prioriza Champions, LaLiga y Liga MX en ese orden', () => {
   assert.equal(eventPriority('Liga MX'), 2);
 });
 
-test('no clasifica clubes por su nombre si la competición no coincide', () => {
-  assert.equal(eventCompetition('Real Madrid vs Bayern Munich - Friendly'), null);
-  assert.equal(eventCompetition('Barcelona vs Sevilla - Copa del Rey'), null);
-  assert.equal(eventCompetition('México vs Estados Unidos - Amistoso'), null);
-  assert.equal(eventCompetition('Club América vs Chivas - Friendly'), null);
+test('conserva otras competiciones y amistosos de fútbol', () => {
+  assert.equal(eventCompetition('Real Madrid vs Bayern Munich - Friendly'), 'OTRAS COMPETICIONES');
+  assert.equal(eventCompetition('Barcelona vs Sevilla - Copa del Rey football'), 'OTRAS COMPETICIONES');
+  assert.equal(eventCompetition('México vs Estados Unidos - Amistoso fútbol'), 'OTRAS COMPETICIONES');
+  assert.equal(eventCompetition('Club América vs Chivas - Friendly'), 'OTRAS COMPETICIONES');
 });
 
 test('excluye películas, series y contenido que no sea un partido de fútbol', () => {
@@ -110,4 +110,12 @@ test('filtra por la fecha del calendario de Nicaragua y no por idioma', () => {
 test('reconoce metadatos de fútbol en distintos idiomas', () => {
   assert.equal(isFootballEvent({ name: 'Club América vs Tigres - Liga MX' }, 'Liga MX futebol'), true);
   assert.equal(isFootballEvent({ name: 'Real Madrid vs Bayern' }, 'UEFA Champions League football'), true);
+});
+
+
+test('no limita los eventos a la fecha actual y permite partidos sin fecha', () => {
+  const tomorrow = { startDate: '2026-12-09T20:00:00Z', name: 'Real Madrid vs Barcelona' };
+  assert.equal(isTodayEvent(tomorrow, new Date('2026-12-08T12:00:00-06:00')), false);
+  assert.equal(extractEventDate(tomorrow), '2026-12-09');
+  assert.equal(isTodayEvent({ name: 'México vs Argentina - fútbol' }, new Date('2026-12-08T12:00:00-06:00')), true);
 });
