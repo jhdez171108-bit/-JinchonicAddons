@@ -128,8 +128,14 @@ async function importPenguSports(manifestUrl) {
     throw new Error('El manifiesto configurado de PenguPlay no expone catálogo y reproducción de TV en vivo. Activa Live TV y sus filas de canales en pengu.uk y vuelve a copiar su enlace personalizado.');
   }
 
+  // PenguPlay's configured Live TV feeds use stable pp-live-* catalog IDs.
+  // The source_live-sports option is enabled in the config URL, so every
+  // entry in those catalogs belongs to this dedicated live/sports section.
   const catalogs = Array.isArray(manifest.catalogs)
-    ? manifest.catalogs.filter(catalog => catalog && catalog.type === 'tv' && catalog.id)
+    ? manifest.catalogs.filter(catalog =>
+        catalog && catalog.type === 'tv' &&
+        typeof catalog.id === 'string' &&
+        catalog.id.startsWith('pp-live-'))
     : [];
 
   if (!catalogs.length) {
@@ -153,7 +159,7 @@ async function importPenguSports(manifestUrl) {
       if (!metas.length) break;
 
       for (const meta of metas) {
-        if (!meta || !meta.id || !isSportsChannel(meta, catalog)) continue;
+        if (!meta || !meta.id) continue;
         if (!selected.has(meta.id)) {
           selected.set(meta.id, {
             meta,
