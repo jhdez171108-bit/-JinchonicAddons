@@ -9,7 +9,8 @@ const {
   extractEventDate,
   isTodayEvent,
   dateInUtc,
-  directStreams
+  directStreams,
+  findVerifiedFixture
 } = require('../scripts/pengu-live');
 
 test('clasifica exclusivamente las tres competiciones de fútbol solicitadas', () => {
@@ -135,4 +136,27 @@ test('conserva cabeceras HTTP autorizadas de los streams PenguPlay', () => {
     authorization: 'Bearer token',
     referer: 'https://player.example/'
   });
+});
+
+
+test('reconoce los nueve partidos UEFA verificados del 8 de diciembre aunque PenguPlay omita la fecha', () => {
+  const now = new Date('2026-12-08T12:00:00-06:00');
+  const fixture = findVerifiedFixture(
+    { name: 'Barcelona vs Manchester City' },
+    'pp-live football event',
+    now
+  );
+  assert.ok(fixture);
+  assert.equal(fixture.competition, 'UEFA CHAMPIONS LEAGUE');
+  assert.equal(fixture.date, '2026-12-08');
+  assert.equal(findVerifiedFixture(
+    { name: 'Barcelona vs Manchester City' },
+    'pp-live football event',
+    new Date('2026-12-09T12:00:00Z')
+  ), null);
+  assert.equal(findVerifiedFixture(
+    { name: 'Barcelona vs Real Madrid' },
+    'pp-live football event',
+    now
+  ), null);
 });
