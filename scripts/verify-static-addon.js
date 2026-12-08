@@ -38,18 +38,18 @@ if (manifest.catalogs[0]?.name !== '00 - EVENTOS DEPORTIVOS') {
   throw new Error('La categoría EVENTOS DEPORTIVOS no está reservada en primera posición.');
 }
 const eventCatalog = readJson('catalog/tv/' + manifest.catalogs[0].id + '.json');
-if (!Array.isArray(eventCatalog.metas) || eventCatalog.metas.length !== 0) {
-  throw new Error('La sección EVENTOS DEPORTIVOS debe quedar vacía hasta la próxima actualización.');
+if (!Array.isArray(eventCatalog.metas)) {
+  throw new Error('La categoría principal EVENTOS DEPORTIVOS no contiene una lista válida.');
 }
-
-const penguCatalog = manifest.catalogs.find(item => item.name === 'PENGUPLAY - MÉXICO, LA LIGA Y CHAMPIONS');
-if (!penguCatalog) {
-  throw new Error('Falta la categoría PENGUPLAY - MÉXICO, LA LIGA Y CHAMPIONS.');
-}
-const penguData = readJson('catalog/tv/' + penguCatalog.id + '.json');
-if (!Array.isArray(penguData.metas) || penguData.metas.length !== info.penguChannels) {
-  throw new Error('La categoría PenguPlay contiene ' + (penguData.metas?.length ?? 0) +
-    ' eventos; se esperaban ' + info.penguChannels + '.');
+const datedEventCatalogs = manifest.catalogs.filter(item => item.name.startsWith('00 - EVENTOS - '));
+const penguCount = datedEventCatalogs.reduce((total, catalog) => {
+  const data = readJson('catalog/tv/' + catalog.id + '.json');
+  if (!Array.isArray(data.metas)) throw new Error('Catálogo de eventos inválido: ' + catalog.id);
+  return total + data.metas.length;
+}, 0);
+if (penguCount !== info.penguChannels) {
+  throw new Error('Los catálogos diarios contienen ' + penguCount +
+    ' eventos PenguPlay; se esperaban ' + info.penguChannels + '.');
 }
 
 let count = 0;
@@ -67,8 +67,15 @@ for (const catalog of manifest.catalogs) {
     if (!meta || meta.id !== listedMeta.id || meta.type !== 'tv') {
       throw new Error('Meta inválida: ' + listedMeta.id);
     }
-    if (!Array.isArray(streams) || streams.length < 1) {
-      throw new Error('Stream inválido: ' + listedMeta.id);
+    if (!Array.isArray(streams)) {
+      throw new Error('Lista de streams inválida: ' + listedMeta.id);
+    }
+    const isPenguEvent = manifest.catalogs.some(catalog =>
+      catalog.name.startsWith('00 - EVENTOS - ') &&
+      readJson('catalog/tv/' + catalog.id + '.json').metas.some(item => item.id === listedMeta.id)
+    );
+    if (!isPenguEvent && streams.length < 1) {
+      throw new Error('Canal M3U sin stream: ' + listedMeta.id);
     }
     for (const stream of streams) {
       const url = new URL(stream.url);
