@@ -10,6 +10,7 @@ on:
       - 'scripts/pengu-live.js'
       - 'scripts/verify-static-addon.js'
       - 'src/m3u.js'
+      - 'src/security.js'
       - 'index.html'
       - '.github/workflows/deploy-pages.yml'
       - 'package.json'
