@@ -139,6 +139,7 @@ async function build() {
     version: addonVersion,
     channels: channels.length,
     penguChannels: pengu.channels.length,
+    penguCandidateEvents: pengu.candidates,
     totalChannels: allChannels.length,
     categories: groups.length,
     categoryNames: groups,
@@ -148,7 +149,7 @@ async function build() {
   fs.writeFileSync(path.join(outputPath, 'build-info.json'), JSON.stringify(summary, null, 2) + '\n', 'utf8');
 
   console.log(addonName + ' ' + addonVersion + ': ' + allChannels.length +
-    ' canales (' + channels.length + ' M3U + ' + pengu.channels.length + ' PenguPlay) / ' +
+    ' canales (' + channels.length + ' M3U + ' + pengu.channels.length + ' eventos PenguPlay reproducibles de ' + pengu.candidates + ' detectados) / ' +
     groups.length + ' categorías');
   groups.forEach(group => console.log('- ' + group + ': ' + byGroup.get(group).length));
   return {
