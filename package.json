@@ -7,7 +7,7 @@
   "scripts": {
     "start": "node src/server.js",
     "dev": "node --watch src/server.js",
-    "test": "node --test",
+    "test": "node --test test/m3u.test.js test/pengu-live.test.js",
     "build:static": "node scripts/build-static-addon.js",
     "verify:static": "node scripts/verify-static-addon.js dist"
   },
