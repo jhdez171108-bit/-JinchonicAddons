@@ -407,31 +407,22 @@ async function start() {
     next();
   });
 
-  app.get('/health', async function (_req, res) {
-    try {
-      const data = await getChannels(false);
-      res.set('cache-control', 'no-store').json({
-        ok: true,
-        playlistReady: data.channels.length > 0,
-        addon: manifest.name,
-        version: manifest.version,
-        channels: data.channels.length,
-        categories: data.groups.length,
-        activeProxyRequests: activeProxyRequests,
-        maxProxyRequests: PROXY_MAX_CONCURRENT,
-        completedProxyRequests: completedProxyRequests,
-        failedProxyRequests: failedProxyRequests,
-        uptimeSeconds: Math.round(process.uptime())
-      });
-    } catch (_error) {
-      res.status(503).set('cache-control', 'no-store').json({
-        ok: false,
-        playlistReady: false,
-        channels: 0,
-        categories: 0,
-        message: 'No se pudo cargar la lista M3U.'
-      });
-    }
+  app.get('/health', function (_req, res) {
+    // Proxy availability must not depend on an optional local M3U file.
+    res.set('cache-control', 'no-store').json({
+      ok: true,
+      proxyReady: true,
+      playlistReady: cache.channels.length > 0,
+      addon: manifest.name,
+      version: manifest.version,
+      channels: cache.channels.length,
+      categories: cache.groups.length,
+      activeProxyRequests: activeProxyRequests,
+      maxProxyRequests: PROXY_MAX_CONCURRENT,
+      completedProxyRequests: completedProxyRequests,
+      failedProxyRequests: failedProxyRequests,
+      uptimeSeconds: Math.round(process.uptime())
+    });
   });
 
   app.get('/admin/reload', async function (req, res) {
