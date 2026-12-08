@@ -5,12 +5,12 @@ const STREAM_CONCURRENCY = Math.max(1, Number(process.env.PENGU_STREAM_CONCURREN
 const STREAM_REQUEST_DELAY_MS = Math.max(0, Number(process.env.PENGU_STREAM_DELAY_MS || 1200));
 const PAGE_SIZE = 100;
 
-const MEXICO_EVENT_RE = /\b(liga\s*mx|ligamx|liga\s*bbva\s*mx|bbva\s*liga\s*mx|selecci[oó]n mexicana|el tri|club am[eé]rica|[áa]guilas|chivas|guadalajara|cruz azul|pumas|unam|tigres|monterrey|rayados|toluca|pachuca|le[oó]n|atlas|necaxa|quer[eé]taro|ju[aá]rez|mazatl[aá]n|atl[eé]tico san luis|santos laguna|puebla|tijuana|xolos)\b/i;
-const SPAIN_EVENT_RE = /\b(la\s*liga|laliga|la\s*liga\s*ea\s*sports|real madrid|barcelona|bar[cç]a|real sociedad|levante|elche|atl[eé]tico de madrid|atletico madrid|athletic club|athletic bilbao|sevilla|valencia|villarreal|real betis|betis|girona|celta vigo|osasuna|mallorca|getafe|espanyol|rayo vallecano|alav[eé]s|alaves|las palmas|granada|legan[eé]s|leganes)\b/i;
-const CHAMPIONS_RE = /\b(uefa\s*)?champions?\s*league\b|\b(ucl)\b|\bliga\s*de\s*campeones\b/i;
-const NON_FOOTBALL_RE = /\b(movie|movies|film|films|series|serie|episode|episodes|season|seasons|documentary|documentales|pel[ií]cula|pel[ií]culas|cap[ií]tulo|cap[ií]tulos|temporada|temporadas)\b/i;
-const FOOTBALL_RE = /\b(football|soccer|f[uú]tbol|futbol|liga|league|match|partido|live match)\b/i;
-const OTHER_COMPETITION_RE = /\b(copa del rey|copa mx|friendly|amistoso|amical|fa cup|carabao cup|premier league|serie a|bundesliga|ligue 1|europa league|conference league)\b/i;
+const MEXICO_EVENT_RE = /\b(liga\s*mx|ligamx|liga\s*bbva\s*mx|bbva\s*liga\s*mx|mx\s*league|selecci[oó]n mexicana|el tri|club am[eé]rica|america|[áa]guilas|chivas|guadalajara|cruz azul|pumas|unam|tigres|monterrey|rayados|toluca|pachuca|le[oó]n|atlas|necaxa|quer[eé]taro|ju[aá]rez|mazatl[aá]n|atl[eé]tico san luis|santos laguna|puebla|tijuana|xolos)\b/i;
+const SPAIN_EVENT_RE = /\b(la\s*liga|laliga|primera\s*divisi[oó]n|spanish\s*la\s*liga|la\s*liga\s*ea\s*sports|real madrid|barcelona|bar[cç]a|real sociedad|levante|elche|atl[eé]tico de madrid|atletico madrid|athletic club|athletic bilbao|sevilla|valencia|villarreal|real betis|betis|girona|celta vigo|osasuna|mallorca|getafe|espanyol|rayo vallecano|alav[eé]s|alaves|las palmas|granada|legan[eé]s|leganes)\b/i;
+const CHAMPIONS_RE = /\b(uefa\s*)?champions?\s*league\b|\b(ucl)\b|\bliga\s*de\s*campeones\b|\bchampions\b/i;
+const NON_FOOTBALL_RE = /\b(movie|movies|film|films|series|serie|episode|episodes|season|seasons|documentary|documentales|pel[ií]cula|pel[ií]culas|cap[ií]tulo|cap[ií]tulos|temporada|temporadas|reality\s*show)\b/i;
+const FOOTBALL_RE = /\b(football|soccer|f[uú]tbol|futbol|futebol|fußball|voetbal|liga|league|match|partido|jogo|fixture|live match)\b/i;
+const OTHER_COMPETITION_RE = /\b(copa del rey|copa mx|friendly|amistoso|amical|fa cup|carabao cup|premier league|serie a|bundesliga|ligue 1|europa league|conference league|copa libertadores|copa sudamericana)\b/i;
 const FIXTURE_RE = /\b(vs?\.?|versus)\b|\s[-–—]\s|\s@\s/i;
 
 function sleep(ms) {
@@ -103,7 +103,7 @@ function extractEventDate(meta) {
   ].filter(value => value !== undefined && value !== null);
 
   for (const raw of values) {
-    if (typeof raw === 'number' || (typeof raw === 'string' && /^\\d{10,13}$/.test(raw.trim()))) {
+    if (typeof raw === 'number' || (typeof raw === 'string' && /^\d{10,13}$/.test(raw.trim()))) {
       const numeric = Number(raw);
       const millis = numeric < 100000000000 ? numeric * 1000 : numeric;
       const local = dateInNicaragua(millis);
@@ -111,16 +111,16 @@ function extractEventDate(meta) {
     }
     if (typeof raw !== 'string') continue;
     const value = raw.trim();
-    const iso = value.match(/\\b(20\\d{2})[-/.](\\d{1,2})[-/.](\\d{1,2})(?:[T ]\\d{1,2}:\\d{2}(?::\\d{2})?(?:\\.\\d+)?(?:Z|[+-]\\d{2}:?\\d{2})?)?/i);
+    const iso = value.match(/\b(20\d{2})[-/.](\d{1,2})[-/.](\d{1,2})(?:[T ]\d{1,2}:\d{2}(?::\d{2})?(?:\.\d+)?(?:Z|[+-]\d{2}:?\d{2})?)?/i);
     if (iso) {
       // Date-only values are calendar dates; timestamps are converted to Nicaragua time.
-      if (/[T ]\\d{1,2}:\\d{2}/.test(value)) {
+      if (/[T ]\d{1,2}:\d{2}/.test(value)) {
         const local = dateInNicaragua(value);
         if (local) return local;
       }
       return iso[1] + '-' + iso[2].padStart(2, '0') + '-' + iso[3].padStart(2, '0');
     }
-    const dmy = value.match(/\\b(\\d{1,2})[/.](\\d{1,2})[/.](20\\d{2})\\b/);
+    const dmy = value.match(/\b(\d{1,2})[/.](\d{1,2})[/.](20\d{2})\b/);
     if (dmy) return dmy[3] + '-' + dmy[2].padStart(2, '0') + '-' + dmy[1].padStart(2, '0');
   }
   return null;
