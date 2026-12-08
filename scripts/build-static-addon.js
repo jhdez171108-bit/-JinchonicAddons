@@ -4,7 +4,6 @@ const fs = require('node:fs');
 const path = require('node:path');
 const crypto = require('node:crypto');
 const { parseM3U } = require('../src/m3u');
-const { importPenguSports } = require('./pengu-live');
 
 const inputPath = path.resolve(process.env.M3U_PATH || path.join(__dirname, '..', 'private', 'channels.m3u'));
 const outputPath = path.resolve(process.env.STATIC_OUT_DIR || process.argv[2] || path.join(__dirname, '..', 'dist'));
@@ -29,15 +28,11 @@ async function build() {
   const channels = parseM3U(fs.readFileSync(inputPath, 'utf8'));
   if (!channels.length) throw new Error('La M3U no contiene canales HTTP/HTTPS válidos.');
 
-  const pengu = process.env.PENGU_MANIFEST_URL
-    ? await importPenguSports(process.env.PENGU_MANIFEST_URL)
-    : { channels: [], candidates: 0, manifest: null };
-  if (!process.env.PENGU_MANIFEST_URL) {
-    console.warn('PENGU_MANIFEST_URL no está configurado; se publican los canales M3U sin modificar y se omite temporalmente PenguPlay.');
-  }
-  const allChannels = channels.concat(pengu.channels);
+  // Daily matches are supplied exclusively through the events M3U source.
+  // PenguPlay is intentionally disabled; existing channel order and IDs remain stable.
+  const allChannels = channels;
 
-  // All PenguPlay matches share one category; original M3U groups are preserved.
+  // Daily event M3U entries share one category; original M3U groups are preserved.
   const discoveredGroups = [...new Set(allChannels.map(channel => channel.group))];
   const eventGroup = '00 - EVENTOS DEPORTIVOS';
   const otherGroups = discoveredGroups.filter(group => group !== eventGroup)
@@ -64,13 +59,6 @@ async function build() {
       genres: [...new Set([channel.group, ...(Array.isArray(channel.genres) ? channel.genres : [])])]
     };
     if (channel.logo) meta.poster = channel.logo;
-    if (channel.origin === 'pengu') {
-      meta.behaviorHints = { isLive: true };
-      if (channel.eventDate) meta.releaseInfo = channel.eventDate;
-      if (channel.streamAvailable === false) {
-        meta.description += ' | Enlace de reproducción aún no disponible';
-      }
-    }
     byGroup.get(channel.group).push(meta);
     return { channel, id, meta };
   });
@@ -85,7 +73,7 @@ async function build() {
     id: 'ni.jinchonic.addons.gold',
     version: addonVersion,
     name: addonName,
-    description: 'Televisión en directo con M3U y eventos de México, LaLiga y Champions de PenguPlay. ' +
+    description: 'Televisión en directo con canales M3U y una categoría de eventos deportivos del día. ' +
       allChannels.length + ' canales en ' + groups.length + ' categorías.',
     resources: ['catalog', 'meta', 'stream'],
     types: ['tv'],
@@ -125,26 +113,22 @@ async function build() {
     addon: addonName,
     version: addonVersion,
     channels: channels.length,
-    penguChannels: pengu.channels.length,
-    penguCandidateEvents: pengu.candidates,
-    penguEventsWithoutStream: pengu.channels.filter(channel => !channel.streams || !channel.streams.length).length,
+    eventsM3uChannels: channels.filter(channel => channel.group === eventGroup).length,
     totalChannels: allChannels.length,
     categories: groups.length,
     categoryNames: groups,
     generatedAt: new Date().toISOString(),
-    note: 'Las URL M3U y los enlaces originales HTTP(S) de PenguPlay se publican directamente, sin proxy.'
+    note: 'Los eventos deportivos se cargan desde la lista M3U diaria; PenguPlay está desactivado.'
   };
   fs.writeFileSync(path.join(outputPath, 'build-info.json'), JSON.stringify(summary, null, 2) + '\n', 'utf8');
 
   console.log(addonName + ' ' + addonVersion + ': ' + allChannels.length +
-    ' elementos (' + channels.length + ' M3U + ' + pengu.channels.length + ' eventos PenguPlay, ' +
-    summary.penguEventsWithoutStream + ' sin enlace de reproducción al generar) / ' +
+    ' elementos (' + channels.length + ' M3U, incluidos ' + summary.eventsM3uChannels + ' eventos diarios) / '
     groups.length + ' categorías');
   groups.forEach(group => console.log('- ' + group + ': ' + byGroup.get(group).length));
   return {
     channels: allChannels.length,
     m3uChannels: channels.length,
-    penguChannels: pengu.channels.length,
     groups: groups.length,
     catalogs: catalogs.length
   };
