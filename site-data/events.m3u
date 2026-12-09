@@ -1,9 +1,9 @@
 #EXTM3U
-#EXTINF:-1 group-title="00 - EVENTOS DEPORTIVOS",Al Gharafa vs Al Nassr
-https://7.ftlly.com/espn2_nl/mono.m3u8?token=6d3512659a81c47ce5af6c987b0f710bfbde884c-c4-1796762762-1796744762
-#EXTINF:-1 group-title="00 - EVENTOS DEPORTIVOS",UEFA Villarreal vs Sabah
-https://4.ftlly.com/espn/mono.m3u8?token=ebe249308653e29fb5ddf7cb14ff69fa907f1a4c-9a-1796762633-1796744633
-#EXTINF:-1 group-title="00 - EVENTOS DEPORTIVOS",Barcelona vs Manchester City
-https://9.ftlly.com/unimas/mono.m3u8?token=aa967f4fa3087ed16d47e268fba6393d0fbc376b-67-1796762830-1796744830
-#EXTINF:-1 group-title="00 - EVENTOS DEPORTIVOS",Manchester United vs RB Leipzig
-https://9.ftlly.com/espn7/mono.m3u8?token=c4d00136e4d5c33c23508382fa00e21613e16bb2-45-1796763037-1796745037
+#EXTINF:-1 group-title="00 - EVENTOS DEPORTIVOS",Guadalajara vs Monterrey 1
+https://14.ftlly.com/universo/mono.m3u8?token=305190993f6af2f56853c331a7d7c7138d015bf6-8d-1796868664-1796850664
+#EXTINF:-1 group-title="00 - EVENTOS DEPORTIVOS",Guadalajara vs Monterrey 2
+https://3.ftlly.com/universo/mono.m3u8?token=f0beea49d823d4880d7cf04d6b2ae7d98d85c3e8-c0-1796868694-1796850694
+#EXTINF:-1 group-title="00 - EVENTOS DEPORTIVOS",Alajuelense vs Deportivo Saprissa
+https://8.ftlly.com/futv/mono.m3u8?token=7e8f7dee485371476697667d098693c24abbeff3-fe-1796868774-1796850774
+#EXTINF:-1 group-title="00 - EVENTOS DEPORTIVOS",Amistoso: Perú vs Panamá
+https://9.ftlly.com/bicolortv/mono.m3u8?token=8a4b500b4f056a30c0a49c445d494627ea6a9b4b-1a-1796868843-1796850843
