@@ -3,15 +3,15 @@ const fs=require('node:fs'), path=require('node:path'), crypto=require('node:cry
 const BASE=(process.env.PAGES_BASE_URL||'https://jhdez171108-bit.github.io/-JinchonicAddons/').replace(/\/?$/,'/');
 const OUT=path.resolve('dist'), CAT='jinchonic-live-01-00-eventos-deportivos', GROUP='00 - EVENTOS DEPORTIVOS', TTL=86400000;
 function save(p,v){const f=path.join(OUT,p);fs.mkdirSync(path.dirname(f),{recursive:true});fs.writeFileSync(f,typeof v==='string'?v:JSON.stringify(v)+'\n');}
-async function get(p){const r=await fetch(new URL(p,BASE),{signal:AbortSignal.timeout(20000)});if(!r.ok)throw Error(p+' HTTP '+r.status);const v=await r.json();save(p,v);return v;}
+async function get(p){let last;for(let attempt=0;attempt<6;attempt++){try{const r=await fetch(new URL(p,BASE),{signal:AbortSignal.timeout(30000)});if(r.ok){const v=await r.json();save(p,v);return v;}last=Error(p+' HTTP '+r.status);if(r.status!==429&&r.status<500)throw last;}catch(e){last=e;if(!/HTTP 429|HTTP 5\d\d|fetch failed|timed out|abort/i.test(String(e)))throw e;}if(attempt<5)await new Promise(resolve=>setTimeout(resolve,1000*Math.pow(2,attempt)));}throw last;}
 async function main(){
 if(process.argv[2]==='expire'){
   try { const probe=await fetch(new URL('events-state.json',BASE),{signal:AbortSignal.timeout(10000)}); if(!probe.ok){console.log('changed=false');return;} const s=await probe.json(); if(!s?.publishedAt||s.expired||Date.now()-Date.parse(s.publishedAt)<TTL){console.log('changed=false');return;} } catch { console.log('changed=false'); return; }
 }
 fs.rmSync(OUT,{recursive:true,force:true});fs.mkdirSync(OUT,{recursive:true});
 const manifest=await get('manifest.json');const ix=manifest.catalogs.findIndex(c=>c.id===CAT&&c.name===GROUP);if(ix<0)throw Error('No existe la categoría independiente en el manifiesto publicado.');
-const cats=await Promise.all(manifest.catalogs.map(c=>get('catalog/tv/'+c.id+'.json')));
-const metas=cats.flatMap(c=>c.metas||[]);let cursor=0;const workers=Array.from({length:20},async()=>{while(cursor<metas.length){const m=metas[cursor++];await Promise.all([get('meta/tv/'+m.id+'.json'),get('stream/tv/'+m.id+'.json')]);}});await Promise.all(workers);
+const cats=[];for(const c of manifest.catalogs)cats.push(await get('catalog/tv/'+c.id+'.json'));
+const metas=cats.flatMap(c=>c.metas||[]);let cursor=0;const workers=Array.from({length:2},async()=>{while(cursor<metas.length){const m=metas[cursor++];await Promise.all([get('meta/tv/'+m.id+'.json'),get('stream/tv/'+m.id+'.json')]);}});await Promise.all(workers);
 for(const p of ['index.html','.nojekyll','build-info.json','events-state.json']){try{const r=await fetch(new URL(p,BASE));if(r.ok)save(p,await r.text());}catch{}}
 let state=null;try{state=JSON.parse(fs.readFileSync(path.join(OUT,'events-state.json'),'utf8'));}catch{}
 if(process.argv[2]==='expire'){if(!state?.publishedAt||Date.now()-Date.parse(state.publishedAt)<TTL||state.expired){console.log('changed=false');return;}cats[ix].metas=[];save('catalog/tv/'+CAT+'.json',cats[ix]);save('events-state.json',{...state,expired:true,expiredAt:new Date().toISOString()});console.log('changed=true');return;}
