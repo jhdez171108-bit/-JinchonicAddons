@@ -16,6 +16,8 @@ concurrency:
 jobs:
   update-events:
     runs-on: ubuntu-latest
+    environment:
+      name: github-pages
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -34,5 +36,7 @@ jobs:
         if: steps.update.outputs.changed == 'true'
         with:
           path: dist
-      - uses: actions/deploy-pages@v4
+      - name: Deploy to GitHub Pages
+        id: deployment
         if: steps.update.outputs.changed == 'true'
+        uses: actions/deploy-pages@v4
