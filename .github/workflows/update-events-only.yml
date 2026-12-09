@@ -8,16 +8,14 @@ on:
     - cron: '*/15 * * * *'
 permissions:
   contents: read
-  pages: write
-  id-token: write
 concurrency:
   group: jinchonic-events-pages
   cancel-in-progress: false
 jobs:
-  update-events:
+  build-events:
     runs-on: ubuntu-latest
-    environment:
-      name: github-pages
+    outputs:
+      changed: ${{ steps.update.outputs.changed }}
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -36,7 +34,16 @@ jobs:
         if: steps.update.outputs.changed == 'true'
         with:
           path: dist
+  deploy-events:
+    needs: build-events
+    if: needs.build-events.outputs.changed == 'true'
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+    permissions:
+      pages: write
+      id-token: write
+    steps:
       - name: Deploy to GitHub Pages
         id: deployment
-        if: steps.update.outputs.changed == 'true'
         uses: actions/deploy-pages@v4
