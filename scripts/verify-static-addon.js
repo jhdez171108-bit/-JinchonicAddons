@@ -10,7 +10,10 @@ function readJson(relativePath) {
   return JSON.parse(fs.readFileSync(path.join(root, relativePath), 'utf8'));
 }
 
-const expectedTotal = Number.isInteger(info.totalChannels) ? info.totalChannels : info.channels;
+const sourceTotal = Number.isInteger(info.totalChannels) ? info.totalChannels : info.channels;
+const expectedTotal = info.dailyEventsVisible === false
+  ? sourceTotal - info.eventsM3uChannels
+  : sourceTotal;
 if (!Number.isInteger(info.channels) || info.channels < 1) {
   throw new Error('Cantidad de canales M3U inválida: ' + info.channels + '.');
 }
