@@ -45,8 +45,8 @@ function parseM3U(input, options = {}) {
     try { parsedUrl = new URL(line); } catch { pending = null; continue; }
     if (!['http:', 'https:'].includes(parsedUrl.protocol)) { pending = null; continue; }
 
-    // Keep only the first occurrence of an exact URL across the complete source.
-    if (seenUrls.has(line)) { pending = null; continue; }
+    // Default behavior deduplicates; static builds can preserve every source entry.
+    if (!preserveDuplicateUrls && seenUrls.has(line)) { pending = null; continue; }
     seenUrls.add(line);
     channels.push({ ...pending, url: line });
     pending = null;
