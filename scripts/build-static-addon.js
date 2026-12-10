@@ -37,7 +37,9 @@ async function build() {
   const eventGroup = '00 - EVENTOS DEPORTIVOS';
   const otherGroups = discoveredGroups.filter(group => group !== eventGroup)
     .sort((a, b) => a.localeCompare(b, 'es'));
-  const groups = [eventGroup, ...otherGroups];
+  // Temporal visibility switch: keep event entries in the source M3U, but hide their catalog until manually re-enabled.
+  const SHOW_DAILY_EVENTS = false;
+  const groups = SHOW_DAILY_EVENTS ? [eventGroup, ...otherGroups] : otherGroups;
 
   const byGroup = new Map(groups.map(group => [group, []]));
   const prepared = allChannels.map((channel, index) => {
@@ -59,7 +61,7 @@ async function build() {
       genres: [...new Set([channel.group, ...(Array.isArray(channel.genres) ? channel.genres : [])])]
     };
     if (channel.logo) meta.poster = channel.logo;
-    byGroup.get(channel.group).push(meta);
+    if (byGroup.has(channel.group)) byGroup.get(channel.group).push(meta);
     return { channel, id, meta };
   });
 
@@ -118,7 +120,8 @@ async function build() {
     categories: groups.length,
     categoryNames: groups,
     generatedAt: new Date().toISOString(),
-    note: 'Los eventos deportivos se cargan desde la lista M3U diaria; PenguPlay está desactivado.'
+    dailyEventsVisible: SHOW_DAILY_EVENTS,
+    note: 'Los eventos deportivos se conservan en la fuente M3U, pero su categoría está temporalmente oculta; PenguPlay está desactivado.'
   };
   fs.writeFileSync(path.join(outputPath, 'build-info.json'), JSON.stringify(summary, null, 2) + '\n', 'utf8');
 
