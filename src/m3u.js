@@ -1,6 +1,7 @@
 'use strict';
 
-function parseM3U(input, options = {}) {\n  const preserveDuplicateUrls = options.preserveDuplicateUrls === true;
+function parseM3U(input, options = {}) {
+  const preserveDuplicateUrls = options.preserveDuplicateUrls === true;
   const lines = String(input || '').replace(/^\uFEFF/, '').split(/\r?\n/);
   const channels = [];
   const seenUrls = new Set();
