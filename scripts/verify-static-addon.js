@@ -34,18 +34,24 @@ if (manifest.resources.includes('addon_catalog') ||
   throw new Error('El manifiesto no debe publicar catálogos de películas o series.');
 }
 
-if (manifest.catalogs[0]?.name !== '00 - EVENTOS DEPORTIVOS') {
-  throw new Error('La categoría EVENTOS DEPORTIVOS no está reservada en primera posición.');
-}
-const eventCatalog = readJson('catalog/tv/' + manifest.catalogs[0].id + '.json');
-if (!Array.isArray(eventCatalog.metas)) {
-  throw new Error('La categoría principal EVENTOS DEPORTIVOS no contiene una lista válida.');
-}
-// All daily M3U events are intentionally grouped in the first reserved category.
-const eventsCount = eventCatalog.metas.length;
-if (eventsCount !== info.eventsM3uChannels) {
-  throw new Error('La categoría diaria contiene ' + eventsCount +
-    ' eventos M3U; se esperaban ' + info.eventsM3uChannels + '.');
+const eventCatalogIndex = manifest.catalogs.findIndex(item => item.name === '00 - EVENTOS DEPORTIVOS');
+if (info.dailyEventsVisible === false) {
+  if (eventCatalogIndex !== -1) {
+    throw new Error('La categoría EVENTOS DEPORTIVOS debe permanecer oculta.');
+  }
+} else {
+  if (eventCatalogIndex !== 0) {
+    throw new Error('La categoría EVENTOS DEPORTIVOS no está reservada en primera posición.');
+  }
+  const eventCatalog = readJson('catalog/tv/' + manifest.catalogs[eventCatalogIndex].id + '.json');
+  if (!Array.isArray(eventCatalog.metas)) {
+    throw new Error('La categoría principal EVENTOS DEPORTIVOS no contiene una lista válida.');
+  }
+  const eventsCount = eventCatalog.metas.length;
+  if (eventsCount !== info.eventsM3uChannels) {
+    throw new Error('La categoría diaria contiene ' + eventsCount +
+      ' eventos M3U; se esperaban ' + info.eventsM3uChannels + '.');
+  }
 }
 
 let count = 0;
