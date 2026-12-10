@@ -25,7 +25,7 @@ function writeJson(relativePath, value) {
 
 async function build() {
   if (!fs.existsSync(inputPath)) throw new Error('No se encontró la M3U de origen: ' + inputPath);
-  const channels = parseM3U(fs.readFileSync(inputPath, 'utf8'));
+  const channels = parseM3U(fs.readFileSync(inputPath, 'utf8'), { preserveDuplicateUrls: true });
   if (!channels.length) throw new Error('La M3U no contiene canales HTTP/HTTPS válidos.');
 
   // Daily matches are supplied exclusively through the events M3U source.
