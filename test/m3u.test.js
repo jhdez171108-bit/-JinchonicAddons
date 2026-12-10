@@ -34,13 +34,14 @@ test('cifra cabeceras privadas de PenguPlay dentro del token y las recupera', ()
   assert.deepEqual(codec.decode(token), target);
 });
 
-\ntest('el analizador conserva por defecto la primera URL exacta', () => {
-  const input = '#EXTM3U\\n#EXTINF:-1,Canal A\\nhttps://stream.example/live.m3u8\\n#EXTINF:-1,Canal B\\nhttps://stream.example/live.m3u8';
+
+test('el analizador conserva por defecto la primera URL exacta', () => {
+  const input = '#EXTM3U\n#EXTINF:-1,Canal A\nhttps://stream.example/live.m3u8\n#EXTINF:-1,Canal B\nhttps://stream.example/live.m3u8';
   assert.equal(parseM3U(input).length, 1);
 });
 
 test('el modo de compilación conserva entradas distintas aunque repitan URL', () => {
-  const input = '#EXTM3U\\n#EXTINF:-1,Canal A\\nhttps://stream.example/live.m3u8\\n#EXTINF:-1,Canal B\\nhttps://stream.example/live.m3u8';
+  const input = '#EXTM3U\n#EXTINF:-1,Canal A\nhttps://stream.example/live.m3u8\n#EXTINF:-1,Canal B\nhttps://stream.example/live.m3u8';
   const result = parseM3U(input, { preserveDuplicateUrls: true });
   assert.equal(result.length, 2);
   assert.equal(result[0].name, 'Canal A');
