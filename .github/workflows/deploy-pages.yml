@@ -4,7 +4,7 @@ on:
   push:
     branches: [main]
     paths:
-      - 'site-data/channels.m3u.gz.b64'
+      - 'site-data/channels.m3u'\n      - 'site-data/channels.m3u.gz.b64'
       - 'site-data/events.m3u.gz.b64'
       - 'site-data/permanent-channels.m3u'
       - 'scripts/build-static-addon.js'
