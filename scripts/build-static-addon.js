@@ -121,7 +121,7 @@ async function build() {
     categoryNames: groups,
     generatedAt: new Date().toISOString(),
     dailyEventsVisible: SHOW_DAILY_EVENTS,
-    note: 'Los eventos deportivos se conservan en la fuente M3U, pero su categoría está temporalmente oculta; PenguPlay está desactivado.'
+    note: 'La categoría 00 - EVENTOS DEPORTIVOS contiene únicamente los cuatro enlaces OPP definidos en site-data/events.m3u.gz.b64; PenguPlay está desactivado.'
   };
   fs.writeFileSync(path.join(outputPath, 'build-info.json'), JSON.stringify(summary, null, 2) + '\n', 'utf8');
 
