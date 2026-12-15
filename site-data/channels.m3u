@@ -4167,5 +4167,3 @@ http://181.224.255.210:8001/play/a0q7/index.m3u8?hls
 http://190.102.120.20:8000/play/a010/index.m3u8?hls
 #EXTINF:-1 tvg-id="addonlatam-canal-canal-enlace-juvenil-sv" tvg-name="Enlace Juvenil" tvg-logo="https://raw.githubusercontent.com/Droydr13/Addon-Latam-TV/main/logos/addonlatam-canal-canal-enlace-juvenil-sv.png?v=6b94453e" group-title="27 - INT-RELIGIOSOS",Enlace Juvenil
 http://190.102.120.20:8000/play/a02c/index.m3u8?hls
-#EXTINF:-1 group-title="01 - DEPORTES",Chivas TV
-https://streamamg-chiva01.akamaized.net/hls/live/20001788/0_s84bgyha/hdntl=exp=1797299962~acl=%2f*~id=5e90ae80-db92-4dcc-97a4-4650ca5c0315~data=hdntl~hmac=ee387f64741efbe32ed339b613e0e2f35c94b09afbca8f488265e43134382f19/index_1.m3u8
