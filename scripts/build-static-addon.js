@@ -38,7 +38,7 @@ async function build() {
   const otherGroups = discoveredGroups.filter(group => group !== eventGroup)
     .sort((a, b) => a.localeCompare(b, 'es'));
   // Temporal visibility switch: keep event entries in the source M3U, but hide their catalog until manually re-enabled.
-  const SHOW_DAILY_EVENTS = false;
+  const SHOW_DAILY_EVENTS = true;
   const groups = SHOW_DAILY_EVENTS ? [eventGroup, ...otherGroups] : otherGroups;
 
   const byGroup = new Map(groups.map(group => [group, []]));
