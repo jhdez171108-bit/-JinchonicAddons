@@ -1,9 +1,9 @@
 #EXTM3U
-#EXTINF:-1 group-title="00 - EVENTOS DEPORTIVOS",Guadalajara vs Monterrey 1
-https://14.ftlly.com/universo/mono.m3u8?token=305190993f6af2f56853c331a7d7c7138d015bf6-8d-1796868664-1796850664
-#EXTINF:-1 group-title="00 - EVENTOS DEPORTIVOS",Guadalajara vs Monterrey 2
-https://3.ftlly.com/universo/mono.m3u8?token=f0beea49d823d4880d7cf04d6b2ae7d98d85c3e8-c0-1796868694-1796850694
-#EXTINF:-1 group-title="00 - EVENTOS DEPORTIVOS",Alajuelense vs Deportivo Saprissa
-https://8.ftlly.com/futv/mono.m3u8?token=7e8f7dee485371476697667d098693c24abbeff3-fe-1796868774-1796850774
-#EXTINF:-1 group-title="00 - EVENTOS DEPORTIVOS",Amistoso: Perú vs Panamá
-https://9.ftlly.com/bicolortv/mono.m3u8?token=8a4b500b4f056a30c0a49c445d494627ea6a9b4b-1a-1796868843-1796850843
+#EXTINF:-1 group-title="00 - EVENTOS DEPORTIVOS",OPP1
+http://190.123.76.22:8002/play/a092/index.m3u8
+#EXTINF:-1 group-title="00 - EVENTOS DEPORTIVOS",OPP2
+http://138.59.177.78:9999/play/a07z/index.m3u8
+#EXTINF:-1 group-title="00 - EVENTOS DEPORTIVOS",OPP3
+http://179.1.199.50:9000/play/a05t/index.m3u8
+#EXTINF:-1 group-title="00 - EVENTOS DEPORTIVOS",OPP4
+http://138.59.177.78:9999/play/a08i/index.m3u8
