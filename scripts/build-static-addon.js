@@ -145,3 +145,5 @@ if (require.main === module) {
 }
 
 module.exports = { build, slug };
+
+// Rebuild trigger: validate the corrected four-entry 00 - EVENTOS DEPORTIVOS M3U source.
