@@ -7,3 +7,5 @@ http://138.59.177.78:9999/play/a07z/index.m3u8
 http://179.1.199.50:9000/play/a05t/index.m3u8
 #EXTINF:-1 group-title="00 - EVENTOS DEPORTIVOS",OPP4
 http://138.59.177.78:9999/play/a08i/index.m3u8
+#EXTINF:-1 group-title="00 - EVENTOS DEPORTIVOS",OPP5
+http://45.5.117.57:8900/play/a058/index.m3u8
