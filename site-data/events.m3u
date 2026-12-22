@@ -9,3 +9,12 @@ http://179.1.199.50:9000/play/a05t/index.m3u8
 http://138.59.177.78:9999/play/a08i/index.m3u8
 #EXTINF:-1 group-title="00 - EVENTOS DEPORTIVOS",OPP5
 http://45.5.117.57:8900/play/a058/index.m3u8
+#EXTINF:-1 group-title="00 - EVENTOS DEPORTIVOS",OPP6
+https://xumo-xumoent-vc-122-sjv70.fast.nbcuni.com/live/master.m3u8
+#EXTINF:-1 group-title="00 - EVENTOS DEPORTIVOS",OPP7
+#EXTVLCOPT:http-referrer=https://spinoff.link/coleccion/canal.php
+https://amg26268-amg26268c14-freelivesports-emea-10267.playouts.now.amagi.tv/ts-us-e2-n2/playlist/amg26268-sportsstudio-tycsports-freelivesportsemea/cb7d3e167b716f8ccecc3f6cd1f741a0d1546688013ad6616fa25ec677951653d4bea3c0e719ef600fbd89ef1c552708013b9a06db6201d7c606f10f71341c64ebc6e63986c04619b3de043a28b07b1f569c7f13d8524350cce0160cca1f852b245dba5c3e0062d8f359ae774cb483019b386f92bdac2179210f38ca0f26bce441a6fce64346de7cb9ca642ce85359f7de1b92810cccd58700c15a9610a456decbafd5cc149c868110f115ed390c177328c0ce29dd910ce38ed43869cb3105491c5ceaa6d3cd4f3a87554a13adac9cf136a9518adc26853566bf56ce028235db3ce758f6e71fedf4e98d110c6df2c65e3474f7b2f3dbfd6701860c8fca4d58cf1de3943a5105a043d1212a2a91fade15f6bb7ff49802f579ed805abafc6b948fa68baf91804f8e2cc9c68ef877221c266c06f73f7eff1fafb69458d1b8888ad2e41b983a1faba7d45b226b4c87cf73d51d1abece8ab9056f510c013655f269d5570423997a3c3cad01f0942974d2662b8b312ff45131c013aae36ca7f48ab4510994889f65bf4dfabc06d6b920993f1d1750e6a27a0f10022d83bf282c63228352f29a8ac067190ce9c0c8fceb5a2c486c440542d8b4a738b0a6f404315a815f2f6b7150309307dd6696407f053cda17dca24620cb56610eeeb530505f23c79de8cfd7989215e02b9d9ead6e6f165661b43f00665dd2b08c4bf4771e2d2d13d359162ed7607b4cee87c6ec9df20c9fca1eca32014533951076e5f498ca0551597815d5b5f1f69144b646c2171a8a/100/1280x720_4077093/index.m3u8
+#EXTINF:-1 group-title="00 - EVENTOS DEPORTIVOS",OPP8
+https://d1jzu95oc8fgt3.cloudfront.net/FOX_Sports.m3u8
+#EXTINF:-1 group-title="00 - EVENTOS DEPORTIVOS",WWE Superstar Central by A&E
+https://dpv6ceilvhyrw.cloudfront.net/playlist.m3u8
