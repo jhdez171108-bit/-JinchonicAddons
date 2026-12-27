@@ -1,4 +1,6 @@
 #EXTM3U
+#EXTINF:-1 group-title="00 - EVENTOS DEPORTIVOS",OPP0
+http://181.225.96.98:8000/play/a06g/index.m3u8
 #EXTINF:-1 group-title="00 - EVENTOS DEPORTIVOS",OPP1
 http://190.123.76.22:8002/play/a092/index.m3u8
 #EXTINF:-1 group-title="00 - EVENTOS DEPORTIVOS",OPP2
@@ -7,8 +9,10 @@ http://138.59.177.78:9999/play/a07z/index.m3u8
 http://179.1.199.50:9000/play/a05t/index.m3u8
 #EXTINF:-1 group-title="00 - EVENTOS DEPORTIVOS",OPP4
 http://138.59.177.78:9999/play/a08i/index.m3u8
-#EXTINF:-1 group-title="00 - EVENTOS DEPORTIVOS",OPP5
-http://45.5.117.57:8900/play/a058/index.m3u8
+EXTINF:-1 tvg-name="Telemundo Deportes Ahora" tvg-logo="https://i.postimg.cc/vHXxNfTY/telemundo-deportes-ahora-horizontal-33e33301.png" group-title="00 - EVENTOS DEPORTIVOS",Telemundo Deportes Ahora
+https://d1rqgw5gocwo9i.cloudfront.net/manifest/3fec3e5cac39a52b2132f9c66c83dae043dc17d4/prod_default_xumo-nbcu-stitched/6a4c908e-7980-4fcb-93e3-584472a5f9a3/3.m3u8
+#EXTINF:-1 tvg-name="Telemundo Deportes Ahora" tvg-logo="https://i.postimg.cc/vHXxNfTY/telemundo-deportes-ahora-horizontal-33e33301.png" group-title="00 - EVENTOS DEPORTIVOS",Telemundo Deportes Ahora
+https://d1rqgw5gocwo9i.cloudfront.net/10009/99951459/hls/master.m3u8?ads.xumo_channelId=99951459
 #EXTINF:-1 group-title="00 - EVENTOS DEPORTIVOS",OPP6
 https://xumo-xumoent-vc-122-sjv70.fast.nbcuni.com/live/master.m3u8
 #EXTINF:-1 group-title="00 - EVENTOS DEPORTIVOS",OPP7
@@ -18,3 +22,17 @@ https://amg26268-amg26268c14-freelivesports-emea-10267.playouts.now.amagi.tv/ts-
 https://d1jzu95oc8fgt3.cloudfront.net/FOX_Sports.m3u8
 #EXTINF:-1 group-title="00 - EVENTOS DEPORTIVOS",WWE Superstar Central by A&E
 https://dpv6ceilvhyrw.cloudfront.net/playlist.m3u8
+#EXTINF:-1 tvg-name="Telemundo Deportes Ahora" tvg-logo="https://i.postimg.cc/vHXxNfTY/telemundo-deportes-ahora-horizontal-33e33301.png" group-title="00 - EVENTOS DEPORTIVOS",Telemundo Deportes Ahora
+https://d1rqgw5gocwo9i.cloudfront.net/manifest/3fec3e5cac39a52b2132f9c66c83dae043dc17d4/prod_default_xumo-nbcu-stitched/6a4c908e-7980-4fcb-93e3-584472a5f9a3/4.m3u8
+#EXTINF:-1 tvg-name="Telemundo Deportes Ahora" tvg-logo="https://i.postimg.cc/vHXxNfTY/telemundo-deportes-ahora-horizontal-33e33301.png" group-title="00 - EVENTOS DEPORTIVOS",Telemundo Deportes Ahora
+https://d1rqgw5gocwo9i.cloudfront.net/manifest/3fec3e5cac39a52b2132f9c66c83dae043dc17d4/prod_default_xumo-nbcu-stitched/6a4c908e-7980-4fcb-93e3-584472a5f9a3/3.m3u8
+#EXTINF:-1 tvg-name="Telemundo Deportes Ahora" tvg-logo="https://i.postimg.cc/vHXxNfTY/telemundo-deportes-ahora-horizontal-33e33301.png" group-title="00 - EVENTOS DEPORTIVOS",Telemundo Deportes Ahora
+https://d1rqgw5gocwo9i.cloudfront.net/10009/99951459/hls/master.m3u8?ads.xumo_channelId=99951459
+#EXTINF:-1 tvg-name="DAZN La Liga" tvg-logo="https://i.postimg.cc/qRkxSrkG/768px-DAZN-La-Liga-logo-svg.png" group-title="Deportes",DAZN La Liga
+http://200.115.120.1:8000/play/ca081/index.m3u8
+#EXTINF:-1 tvg-name="DAZN" tvg-logo="https://i.postimg.cc/qRkxSrkG/768px-DAZN-La-Liga-logo-svg.png" group-title="00 - EVENTOS DEPORTIVOS",DAZN
+http://200.50.155.180:8010/play/DAZN/index.m3u8
+#EXTINF:-1 tvg-name="DAZN F1" tvg-logo="https://i.imgur.com/yFCr5XX.png" group-title="00 - EVENTOS DEPORTIVOS",DAZN F1
+http://166.1.69.254:8000/play/a0p3/index.m3u8
+#EXTINF:-1 tvg-name="UFC" tvg-logo="https://i.ibb.co/jkxk9Bxr/ufc-PNG64.png" group-title="00 - EVENTOS DEPORTIVOS",UFC
+http://45.185.163.75:8000/play/a0hs/index.m3u8
