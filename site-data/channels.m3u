@@ -32,7 +32,7 @@ https://d1rqgw5gocwo9i.cloudfront.net/10009/99951459/hls/master.m3u8?ads.xumo_ch
 #EXTINF:-1 tvg-name="DAZN La Liga" tvg-logo="https://i.postimg.cc/qRkxSrkG/768px-DAZN-La-Liga-logo-svg.png" group-title="Deportes",DAZN La Liga
 http://200.115.120.1:8000/play/ca081/index.m3u8
 #EXTINF:-1 tvg-name="DAZN" tvg-logo="https://i.postimg.cc/qRkxSrkG/768px-DAZN-La-Liga-logo-svg.png" group-title="00 - EVENTOS DEPORTIVOS",DAZN
-http://200.50.155.180:8010/play/DAZN/index.m3u8
+http://200.115.120.1:8000/play/ca081/index.m3u8
 #EXTINF:-1 tvg-name="DAZN F1" tvg-logo="https://i.imgur.com/yFCr5XX.png" group-title="00 - EVENTOS DEPORTIVOS",DAZN F1
 http://166.1.69.254:8000/play/a0p3/index.m3u8
 #EXTINF:-1 tvg-name="UFC" tvg-logo="https://i.ibb.co/jkxk9Bxr/ufc-PNG64.png" group-title="00 - EVENTOS DEPORTIVOS",UFC
