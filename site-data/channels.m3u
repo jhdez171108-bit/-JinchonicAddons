@@ -25,10 +25,8 @@ https://d1jzu95oc8fgt3.cloudfront.net/FOX_Sports.m3u8
 https://dpv6ceilvhyrw.cloudfront.net/playlist.m3u8
 #EXTINF:-1 tvg-id="" tvg-name="Leeds United vs Everton - Universo" tvg-logo="http://108.175.13.7/logo/d2739a21d67a525e30c3cab6.png" group-title=""00 - EVENTOS DEPORTIVOS", Universo
 http://108.175.13.7/live/8cc3580e-7f08-460b-949b-d9044f41d581/0f5b73cbab1d1ead/index.m3u8
-#EXTINF:-1 tvg-id="" tvg-name="Universo" tvg-logo="http://108.175.13.7/logo/d2739a21d67a525e30c3cab6.png"00 - EVENTOS DEPORTIVOS",Universo
+#EXTINF:-1 tvg-id="" tvg-name="Universo" tvg-logo="http://108.175.13.7/logo/d2739a21d67a525e30c3cab6.png" group-title="00 - EVENTOS DEPORTIVOS",Universo
 http://108.175.13.7/live/8cc3580e-7f08-460b-949b-d9044f41d581/0f5b73cbab1d1ead/index.m3u8
-#EXTINF:-1 tvg-id="" tvg-name="Telemundo Miami" tvg-logo="http://108.175.13.7/logo/c6c364930b3a99b79417fdea.png" group-title="00 - EVENTOS DEPORTIVOS",🟢 P3 - Telemundo Miami
-http://108.175.13.7/live/8cc3580e-7f08-460b-949b-d9044f41d581/7e27b2d35c953a7c/index.m3u8
 #EXTINF:-1 tvg-name="Telemundo Deportes Ahora" tvg-logo="https://i.postimg.cc/vHXxNfTY/telemundo-deportes-ahora-horizontal-33e33301.png" group-title="00 - EVENTOS DEPORTIVOS",Telemundo Deportes Ahora
 https://d1rqgw5gocwo9i.cloudfront.net/manifest/3fec3e5cac39a52b2132f9c66c83dae043dc17d4/prod_default_xumo-nbcu-stitched/6a4c908e-7980-4fcb-93e3-584472a5f9a3/4.m3u8
 #EXTINF:-1 tvg-name="Telemundo Deportes Ahora" tvg-logo="https://i.postimg.cc/vHXxNfTY/telemundo-deportes-ahora-horizontal-33e33301.png" group-title="00 - EVENTOS DEPORTIVOS",Telemundo Deportes Ahora
@@ -5107,5 +5105,3 @@ http://108.175.13.7/live/8cc3580e-7f08-460b-949b-d9044f41d581/3ea18479cc867c07/i
 http://108.175.13.7/live/8cc3580e-7f08-460b-949b-d9044f41d581/4a346c0e7e2031b2/index.m3u8
 #EXTINF:-1 tvg-id="" tvg-name="Leeds United vs Everton - ESPN AR" tvg-logo="http://108.175.13.7/logo/d2739a21d67a525e30c3cab6.png" group-title="Fútbol · Premier League",🟢 P6 - Leeds United vs Everton - ESPN AR
 http://108.175.13.7/live/8cc3580e-7f08-460b-949b-d9044f41d581/355a59509fc6b909/index.m3u8
-#EXTINF:-1 tvg-id="" tvg-name="Leeds United vs Everton - Universo" tvg-logo="http://108.175.13.7/logo/d2739a21d67a525e30c3cab6.png" group-title="Fútbol · Premier League",🟢 P6 - Leeds United vs Everton - Universo
-http://108.175.13.7/live/8cc3580e-7f08-460b-949b-d9044f41d581/0f5b73cbab1d1ead/index.m3u8
