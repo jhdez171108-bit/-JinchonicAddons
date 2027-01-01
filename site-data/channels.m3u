@@ -23,6 +23,8 @@ https://amg26268-amg26268c14-freelivesports-emea-10267.playouts.now.amagi.tv/ts-
 https://d1jzu95oc8fgt3.cloudfront.net/FOX_Sports.m3u8
 #EXTINF:-1 group-title="00 - EVENTOS DEPORTIVOS",WWE Superstar Central by A&E
 https://dpv6ceilvhyrw.cloudfront.net/playlist.m3u8
+#EXTINF:-1 tvg-id="" tvg-name="Leeds United vs Everton - Universo" tvg-logo="http://108.175.13.7/logo/d2739a21d67a525e30c3cab6.png" group-title=""00 - EVENTOS DEPORTIVOS",🟢 P6 - Leeds United vs Everton - Universo
+http://108.175.13.7/live/8cc3580e-7f08-460b-949b-d9044f41d581/0f5b73cbab1d1ead/index.m3u8
 #EXTINF:-1 tvg-id="" tvg-name="Leeds United vs Everton - Universo" tvg-logo="http://108.175.13.7/logo/d2739a21d67a525e30c3cab6.png"00 - EVENTOS DEPORTIVOS", Premier League",🟢 P6 - Leeds United vs Everton - Universo
 http://108.175.13.7/live/8cc3580e-7f08-460b-949b-d9044f41d581/0f5b73cbab1d1ead/index.m3u8
 #EXTINF:-1 tvg-id="" tvg-name="Telemundo Miami" tvg-logo="http://108.175.13.7/logo/c6c364930b3a99b79417fdea.png" group-title="00 - EVENTOS DEPORTIVOS",🟢 P3 - Telemundo Miami
