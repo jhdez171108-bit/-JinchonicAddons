@@ -4146,963 +4146,963 @@ http://108.175.13.7/live/8cc3580e-7f08-460b-949b-d9044f41d581/3efede5b07adc931/i
 https://nbculocallive.akamaized.net/hls/live/2037499/puertorico/stream1/master.m3u8
 #EXTINF:-1 tvg-logo="https://i.imgur.com/T9vWjeB.png" group-title="27 - PUERTO RICO", Tiva TV (Puerto Rico)
 https://link.frontlayer.com/services/hls2/fl496518/index.m3u8
-#EXTINF:-1 tvg-logo="https://i.imgur.com/gm1m8hW.png" group-title="29 - VENEZUELA", VenevisiÃ³n [V2](Venezuela)
+#EXTINF:-1 tvg-logo="https://i.imgur.com/gm1m8hW.png" group-title="28 - VENEZUELA", VenevisiÃ³n [V2](Venezuela)
 http://181.78.8.199:8000/play/a0if/index.m3u8
-#EXTINF:-1 tvg-logo="https://i.imgur.com/gm1m8hW.png" group-title="29 - VENEZUELA", VenevisiÃ³n [V3](Venezuela)
+#EXTINF:-1 tvg-logo="https://i.imgur.com/gm1m8hW.png" group-title="28 - VENEZUELA", VenevisiÃ³n [V3](Venezuela)
 https://jmp2.uk/rok-cc04d77fd589a818cd036c850b6be867.m3u8
-#EXTINF:-1 tvg-logo="https://i.imgur.com/gm1m8hW.png" group-title="29 - VENEZUELA", VenevisiÃ³n Internacional (Venezuela)
+#EXTINF:-1 tvg-logo="https://i.imgur.com/gm1m8hW.png" group-title="28 - VENEZUELA", VenevisiÃ³n Internacional (Venezuela)
 https://vod2live.univtec.com/manifest/4c41c0d8-e2e4-43cc-bd43-79afe715e1b3.m3u8
-#EXTINF:-1 tvg-logo="https://i.imgur.com/uc3zqcP.png" group-title="29 - VENEZUELA", VE Plus (Venezuela)
+#EXTINF:-1 tvg-logo="https://i.imgur.com/uc3zqcP.png" group-title="28 - VENEZUELA", VE Plus (Venezuela)
 https://veplus-ioriver-cdn.encoders.immergo.tv/master.m3u8
-#EXTINF:-1 tvg-logo="https://i.ibb.co/cSzWbj75/Grande-TV.png" group-title="29 - VENEZUELA",Canal Grande Television [No 24/7] (Venezuela)
+#EXTINF:-1 tvg-logo="https://i.ibb.co/cSzWbj75/Grande-TV.png" group-title="28 - VENEZUELA",Canal Grande Television [No 24/7] (Venezuela)
 https://vs20.live.opencaster.com/grande41_0b593479/index.m3u8
-#EXTINF:-1 telecolor.com/wp-content/uploads/2023/10/LOGO-TELECOLOR_Mesa-de-trabajo-1-copia-909x1024.png" group-title="29 - VENEZUELA",Telecolor [No 24/7] (Venezuela)
+#EXTINF:-1 telecolor.com/wp-content/uploads/2023/10/LOGO-TELECOLOR_Mesa-de-trabajo-1-copia-909x1024.png" group-title="28 - VENEZUELA",Telecolor [No 24/7] (Venezuela)
 https://cloud.livescast.com:19360/telecolor/telecolor.m3u8
-#EXTINF:-1 tvg-logo="https://i.imgur.com/vZHtxQb.png" group-title="30 - INFANTILES INTERNACIONALES",Moonbug Kids (Latam) [EN]
+#EXTINF:-1 tvg-logo="https://i.imgur.com/vZHtxQb.png" group-title="29 - INFANTILES INTERNACIONALES",Moonbug Kids (Latam) [EN]
 https://moonbug-rokuus.amagi.tv/playlist.m3u8
-#EXTINF:-1 tvg-logo="https://i.ibb.co/B83GMPt/e164c1f449172affe344cb1f7420adce.png" group-title="30 - INFANTILES INTERNACIONALES",Toon Goggles en EspaÃ±ol (Latam)
+#EXTINF:-1 tvg-logo="https://i.ibb.co/B83GMPt/e164c1f449172affe344cb1f7420adce.png" group-title="29 - INFANTILES INTERNACIONALES",Toon Goggles en EspaÃ±ol (Latam)
 https://stream.ads.ottera.tv/playlist.m3u8?network_id=514
-#EXTINF:-1 tvg-logo="https://i.imgur.com/GnZicVH.png" group-title="30 - INFANTILES INTERNACIONALES", Dios Te Ve Kids (Latam)
+#EXTINF:-1 tvg-logo="https://i.imgur.com/GnZicVH.png" group-title="29 - INFANTILES INTERNACIONALES", Dios Te Ve Kids (Latam)
 https://s.emisoras.tv:8081/diostevekids/index.m3u8
-#EXTINF:-1 tvg-logo="https://i.imgur.com/Kr3U3Ub.png" group-title="30 - INFANTILES INTERNACIONALES", Logos TV Kids (Latam)
+#EXTINF:-1 tvg-logo="https://i.imgur.com/Kr3U3Ub.png" group-title="29 - INFANTILES INTERNACIONALES", Logos TV Kids (Latam)
 https://streamer1.streamhost.org/salive/logoskidsH/playlist.m3u8
-#EXTINF:-1 tvg-id="addonlatam-canal-canal-nickmusic-sv" tvg-name="Nick Music" tvg-logo="https://raw.githubusercontent.com/Droydr13/Addon-Latam-TV/main/logos/addonlatam-canal-canal-nickmusic-sv.png?v=6b94453e" group-title="30 - INFANTILES INTERNACIONALES",Nick Music
+#EXTINF:-1 tvg-id="addonlatam-canal-canal-nickmusic-sv" tvg-name="Nick Music" tvg-logo="https://raw.githubusercontent.com/Droydr13/Addon-Latam-TV/main/logos/addonlatam-canal-canal-nickmusic-sv.png?v=6b94453e" group-title="29 - INFANTILES INTERNACIONALES",Nick Music
 http://181.224.255.210:8001/play/a0qj/index.m3u8?hls
-#EXTINF:-1 tvg-id="" tvg-name="Cartoon Network" tvg-logo="http://108.175.13.7/logo/99f642ed061c55e983835fe7.png" group-title="30 - INFANTILES INTERNACIONALES",🟢 P3 - Cartoon Network
+#EXTINF:-1 tvg-id="" tvg-name="Cartoon Network" tvg-logo="http://108.175.13.7/logo/99f642ed061c55e983835fe7.png" group-title="29 - INFANTILES INTERNACIONALES",🟢 P3 - Cartoon Network
 http://108.175.13.7/live/8cc3580e-7f08-460b-949b-d9044f41d581/100b06cb63ad82f2/index.m3u8
-#EXTINF:-1 tvg-id="addonlatam-canal-canal-e-entertainment-television-sv" tvg-name="E! Entertainment" tvg-logo="https://raw.githubusercontent.com/Droydr13/Addon-Latam-TV/main/logos/addonlatam-canal-canal-e-entertainment-television-sv.png?v=6b94453e" group-title="31 - ENTRETENIMIENTO INTERNACIONAL",E! Entertainment
+#EXTINF:-1 tvg-id="addonlatam-canal-canal-e-entertainment-television-sv" tvg-name="E! Entertainment" tvg-logo="https://raw.githubusercontent.com/Droydr13/Addon-Latam-TV/main/logos/addonlatam-canal-canal-e-entertainment-television-sv.png?v=6b94453e" group-title="30 - ENTRETENIMIENTO INTERNACIONAL",E! Entertainment
 http://181.224.255.210:8001/play/a0q3/index.m3u8?hls
-#EXTINF:-1 tvg-id="addonlatam-canal-canal-e-entertainment-television-sv" tvg-name="E! Entertainment OP3" tvg-logo="https://raw.githubusercontent.com/Droydr13/Addon-Latam-TV/main/logos/addonlatam-canal-canal-e-entertainment-television-sv.png?v=6b94453e" group-title="31 - ENTRETENIMIENTO INTERNACIONAL",E! Entertainment OP3
+#EXTINF:-1 tvg-id="addonlatam-canal-canal-e-entertainment-television-sv" tvg-name="E! Entertainment OP3" tvg-logo="https://raw.githubusercontent.com/Droydr13/Addon-Latam-TV/main/logos/addonlatam-canal-canal-e-entertainment-television-sv.png?v=6b94453e" group-title="30 - ENTRETENIMIENTO INTERNACIONAL",E! Entertainment OP3
 http://190.60.45.197:2222/play/a01x/index.m3u8?hls
-#EXTINF:-1 tvg-id="addonlatam-canal-clic-fast" tvg-name="Clic Fast" tvg-logo="https://raw.githubusercontent.com/Droydr13/Addon-Latam-TV/main/logos/addonlatam-canal-clic-fast.png?v=6b94453e" group-title="31 - ENTRETENIMIENTO INTERNACIONAL",Clic Fast
+#EXTINF:-1 tvg-id="addonlatam-canal-clic-fast" tvg-name="Clic Fast" tvg-logo="https://raw.githubusercontent.com/Droydr13/Addon-Latam-TV/main/logos/addonlatam-canal-clic-fast.png?v=6b94453e" group-title="30 - ENTRETENIMIENTO INTERNACIONAL",Clic Fast
 https://stream.ads.ottera.tv/playlist.m3u8?network_id=4827
-#EXTINF:-1 tvg-logo="https://i.ibb.co/gLXM64Zm/Mundo-series.png" group-title="31 - ENTRETENIMIENTO INTERNACIONAL", Mundo Series
+#EXTINF:-1 tvg-logo="https://i.ibb.co/gLXM64Zm/Mundo-series.png" group-title="30 - ENTRETENIMIENTO INTERNACIONAL", Mundo Series
 https://streams2.sofast.tv/v1/master/611d79b11b77e2f571934fd80ca1413453772ac7/e3189902-0967-48a7-9d32-9401e34471c6/manifest.m3u8
-#EXTINF:-1 tvg-logo="https://images-0.rakuten.tv/storage/global-live-channel/translation/artwork/81260d9f-23aa-4dd7-86c1-a898cab5379f.jpeg" group-title="31 - ENTRETENIMIENTO INTERNACIONAL",Rakuten VIKI (SUB)
+#EXTINF:-1 tvg-logo="https://images-0.rakuten.tv/storage/global-live-channel/translation/artwork/81260d9f-23aa-4dd7-86c1-a898cab5379f.jpeg" group-title="30 - ENTRETENIMIENTO INTERNACIONAL",Rakuten VIKI (SUB)
 https://b8ee598f.wurl.com/master/f36d25e7e52f1ba8d7e56eb859c636563214f541/UmFrdXRlblRWLWVzX1Jha3V0ZW5WaWtpX0hMUw/manifest.m3u8
-#EXTINF:-1 tvg-logo="" group-title="31 - ENTRETENIMIENTO INTERNACIONAL",Navez Mix TV
+#EXTINF:-1 tvg-logo="" group-title="30 - ENTRETENIMIENTO INTERNACIONAL",Navez Mix TV
 https://livefta.malimarcdn.com/ftaedge00/ohmuanglao.stream/chunklist.m3u8
-#EXTINF:-1 tvg-logo="https://upload.wikimedia.org/wikipedia/commons/thumb/9/9c/Logo_Lifetime_2020.svg/960px-Logo_Lifetime_2020.svg.png" group-title="31 - ENTRETENIMIENTO INTERNACIONAL",Lifetime
+#EXTINF:-1 tvg-logo="https://upload.wikimedia.org/wikipedia/commons/thumb/9/9c/Logo_Lifetime_2020.svg/960px-Logo_Lifetime_2020.svg.png" group-title="30 - ENTRETENIMIENTO INTERNACIONAL",Lifetime
 http://181.225.96.99:8000/play/a05w/index.m3u8
-#EXTINF:-1 tvg-logo="https://upload.wikimedia.org/wikipedia/commons/thumb/9/9c/Logo_Lifetime_2020.svg/960px-Logo_Lifetime_2020.svg.png" group-title="31 - ENTRETENIMIENTO INTERNACIONAL",Lifetime
+#EXTINF:-1 tvg-logo="https://upload.wikimedia.org/wikipedia/commons/thumb/9/9c/Logo_Lifetime_2020.svg/960px-Logo_Lifetime_2020.svg.png" group-title="30 - ENTRETENIMIENTO INTERNACIONAL",Lifetime
 http://181.225.96.100:8000/play/a05w/index.m3u8
-#EXTINF:-1 tvg-logo="https://upload.wikimedia.org/wikipedia/commons/thumb/9/9c/Logo_Lifetime_2020.svg/960px-Logo_Lifetime_2020.svg.png" group-title="31 - ENTRETENIMIENTO INTERNACIONAL",Lifetime
+#EXTINF:-1 tvg-logo="https://upload.wikimedia.org/wikipedia/commons/thumb/9/9c/Logo_Lifetime_2020.svg/960px-Logo_Lifetime_2020.svg.png" group-title="30 - ENTRETENIMIENTO INTERNACIONAL",Lifetime
 http://181.225.96.98:8000/play/a05w/index.m3u8
-#EXTINF:-1 tvg-logo="https://upload.wikimedia.org/wikipedia/commons/thumb/9/9c/Logo_Lifetime_2020.svg/960px-Logo_Lifetime_2020.svg.png" group-title="31 - ENTRETENIMIENTO INTERNACIONAL",Lifetime
+#EXTINF:-1 tvg-logo="https://upload.wikimedia.org/wikipedia/commons/thumb/9/9c/Logo_Lifetime_2020.svg/960px-Logo_Lifetime_2020.svg.png" group-title="30 - ENTRETENIMIENTO INTERNACIONAL",Lifetime
 http://181.225.96.101:8000/play/a05w/index.m3u8
-#EXTINF:-1 tvg-logo="https://upload.wikimedia.org/wikipedia/commons/thumb/9/9c/Logo_Lifetime_2020.svg/960px-Logo_Lifetime_2020.svg.png" group-title="31 - ENTRETENIMIENTO INTERNACIONAL",Lifetime
+#EXTINF:-1 tvg-logo="https://upload.wikimedia.org/wikipedia/commons/thumb/9/9c/Logo_Lifetime_2020.svg/960px-Logo_Lifetime_2020.svg.png" group-title="30 - ENTRETENIMIENTO INTERNACIONAL",Lifetime
 http://181.225.96.102:8000/play/a05w/index.m3u8
-#EXTINF:-1 tvg-logo="https://upload.wikimedia.org/wikipedia/commons/thumb/9/9c/Logo_Lifetime_2020.svg/960px-Logo_Lifetime_2020.svg.png" group-title="31 - ENTRETENIMIENTO INTERNACIONAL",LIFETIME
+#EXTINF:-1 tvg-logo="https://upload.wikimedia.org/wikipedia/commons/thumb/9/9c/Logo_Lifetime_2020.svg/960px-Logo_Lifetime_2020.svg.png" group-title="30 - ENTRETENIMIENTO INTERNACIONAL",LIFETIME
 http://181.225.190.242:8000/play/a029
-#EXTINF:-1 tvg-logo="https://upload.wikimedia.org/wikipedia/commons/thumb/9/9c/Logo_Lifetime_2020.svg/960px-Logo_Lifetime_2020.svg.png" group-title="31 - ENTRETENIMIENTO INTERNACIONAL", Lifetime [Opc.3]
+#EXTINF:-1 tvg-logo="https://upload.wikimedia.org/wikipedia/commons/thumb/9/9c/Logo_Lifetime_2020.svg/960px-Logo_Lifetime_2020.svg.png" group-title="30 - ENTRETENIMIENTO INTERNACIONAL", Lifetime [Opc.3]
 http://45.167.1.139:8000/play/a01a
-#EXTINF:-1 tvg-id="" tvg-name="TNT Series" tvg-logo="http://108.175.13.7/logo/27d6973821b3e9b9811efe35.png" group-title="31 - ENTRETENIMIENTO INTERNACIONAL",🟢 P3 - TNT Series
+#EXTINF:-1 tvg-id="" tvg-name="TNT Series" tvg-logo="http://108.175.13.7/logo/27d6973821b3e9b9811efe35.png" group-title="30 - ENTRETENIMIENTO INTERNACIONAL",🟢 P3 - TNT Series
 http://108.175.13.7/live/8cc3580e-7f08-460b-949b-d9044f41d581/52d5c2bfff5eb8dc/index.m3u8
-#EXTINF:-1 tvg-logo="https://upload.wikimedia.org/wikipedia/commons/thumb/f/f1/2019_Discovery_logo.svg/960px-2019_Discovery_logo.svg.png" group-title="32 - DOCUMENTALES Y CIENCIA",Discovery Channel HD
+#EXTINF:-1 tvg-logo="https://upload.wikimedia.org/wikipedia/commons/thumb/f/f1/2019_Discovery_logo.svg/960px-2019_Discovery_logo.svg.png" group-title="31 - DOCUMENTALES Y CIENCIA",Discovery Channel HD
 http://181.225.96.99:8000/play/a06u/index.m3u8
-#EXTINF:-1 tvg-logo="https://upload.wikimedia.org/wikipedia/commons/thumb/f/f1/2019_Discovery_logo.svg/960px-2019_Discovery_logo.svg.png" group-title="32 - DOCUMENTALES Y CIENCIA",Discovery Channel HD
+#EXTINF:-1 tvg-logo="https://upload.wikimedia.org/wikipedia/commons/thumb/f/f1/2019_Discovery_logo.svg/960px-2019_Discovery_logo.svg.png" group-title="31 - DOCUMENTALES Y CIENCIA",Discovery Channel HD
 http://181.225.96.100:8000/play/a06u/index.m3u8
-#EXTINF:-1 tvg-logo="https://upload.wikimedia.org/wikipedia/commons/thumb/f/f1/2019_Discovery_logo.svg/960px-2019_Discovery_logo.svg.png" group-title="32 - DOCUMENTALES Y CIENCIA",Discovery Channel HD
+#EXTINF:-1 tvg-logo="https://upload.wikimedia.org/wikipedia/commons/thumb/f/f1/2019_Discovery_logo.svg/960px-2019_Discovery_logo.svg.png" group-title="31 - DOCUMENTALES Y CIENCIA",Discovery Channel HD
 http://181.225.96.98:8000/play/a06u/index.m3u8
-#EXTINF:-1 tvg-logo="https://upload.wikimedia.org/wikipedia/commons/thumb/f/f1/2019_Discovery_logo.svg/960px-2019_Discovery_logo.svg.png" group-title="32 - DOCUMENTALES Y CIENCIA",Discovery Channel HD
+#EXTINF:-1 tvg-logo="https://upload.wikimedia.org/wikipedia/commons/thumb/f/f1/2019_Discovery_logo.svg/960px-2019_Discovery_logo.svg.png" group-title="31 - DOCUMENTALES Y CIENCIA",Discovery Channel HD
 http://181.225.96.101:8000/play/a06u/index.m3u8
-#EXTINF:-1 tvg-logo="https://upload.wikimedia.org/wikipedia/commons/thumb/f/f1/2019_Discovery_logo.svg/960px-2019_Discovery_logo.svg.png" group-title="32 - DOCUMENTALES Y CIENCIA",Discovery Channel HD
+#EXTINF:-1 tvg-logo="https://upload.wikimedia.org/wikipedia/commons/thumb/f/f1/2019_Discovery_logo.svg/960px-2019_Discovery_logo.svg.png" group-title="31 - DOCUMENTALES Y CIENCIA",Discovery Channel HD
 http://181.225.96.102:8000/play/a06u/index.m3u8
-#EXTINF:-1 tvg-logo="https://upload.wikimedia.org/wikipedia/commons/thumb/f/f1/2019_Discovery_logo.svg/960px-2019_Discovery_logo.svg.png" group-title="32 - DOCUMENTALES Y CIENCIA",DISCOVERY CHANNEL HD
+#EXTINF:-1 tvg-logo="https://upload.wikimedia.org/wikipedia/commons/thumb/f/f1/2019_Discovery_logo.svg/960px-2019_Discovery_logo.svg.png" group-title="31 - DOCUMENTALES Y CIENCIA",DISCOVERY CHANNEL HD
 http://181.225.190.242:8000/play/a019
-#EXTINF:-1 group-title="32 - DOCUMENTALES Y CIENCIA",Discovery H&H
+#EXTINF:-1 group-title="31 - DOCUMENTALES Y CIENCIA",Discovery H&H
 http://181.225.96.99:8000/play/a07r/index.m3u8
-#EXTINF:-1 group-title="32 - DOCUMENTALES Y CIENCIA",Discovery H&H
+#EXTINF:-1 group-title="31 - DOCUMENTALES Y CIENCIA",Discovery H&H
 http://181.225.96.100:8000/play/a07r/index.m3u8
-#EXTINF:-1 group-title="32 - DOCUMENTALES Y CIENCIA",Discovery H&H
+#EXTINF:-1 group-title="31 - DOCUMENTALES Y CIENCIA",Discovery H&H
 http://181.225.96.98:8000/play/a07r/index.m3u8
-#EXTINF:-1 group-title="32 - DOCUMENTALES Y CIENCIA",Discovery H&H
+#EXTINF:-1 group-title="31 - DOCUMENTALES Y CIENCIA",Discovery H&H
 http://181.225.96.101:8000/play/a07r/index.m3u8
-#EXTINF:-1 group-title="32 - DOCUMENTALES Y CIENCIA",Discovery H&H
+#EXTINF:-1 group-title="31 - DOCUMENTALES Y CIENCIA",Discovery H&H
 http://181.225.96.102:8000/play/a07r/index.m3u8
-#EXTINF:-1 group-title="32 - DOCUMENTALES Y CIENCIA",DISCOVERY H&H HD
+#EXTINF:-1 group-title="31 - DOCUMENTALES Y CIENCIA",DISCOVERY H&H HD
 http://181.225.190.242:8000/play/a01a
-#EXTINF:-1 tvg-logo="https://upload.wikimedia.org/wikipedia/commons/thumb/8/8b/Discovery_science_new_logo_2017.png/960px-Discovery_science_new_logo_2017.png" group-title="32 - DOCUMENTALES Y CIENCIA",Discovery Science
+#EXTINF:-1 tvg-logo="https://upload.wikimedia.org/wikipedia/commons/thumb/8/8b/Discovery_science_new_logo_2017.png/960px-Discovery_science_new_logo_2017.png" group-title="31 - DOCUMENTALES Y CIENCIA",Discovery Science
 http://181.225.96.99:8000/play/a05s/index.m3u8
-#EXTINF:-1 tvg-logo="https://upload.wikimedia.org/wikipedia/commons/thumb/8/8b/Discovery_science_new_logo_2017.png/960px-Discovery_science_new_logo_2017.png" group-title="32 - DOCUMENTALES Y CIENCIA",Discovery Science
+#EXTINF:-1 tvg-logo="https://upload.wikimedia.org/wikipedia/commons/thumb/8/8b/Discovery_science_new_logo_2017.png/960px-Discovery_science_new_logo_2017.png" group-title="31 - DOCUMENTALES Y CIENCIA",Discovery Science
 http://181.225.96.100:8000/play/a05s/index.m3u8
-#EXTINF:-1 tvg-logo="https://upload.wikimedia.org/wikipedia/commons/thumb/8/8b/Discovery_science_new_logo_2017.png/960px-Discovery_science_new_logo_2017.png" group-title="32 - DOCUMENTALES Y CIENCIA",Discovery Science
+#EXTINF:-1 tvg-logo="https://upload.wikimedia.org/wikipedia/commons/thumb/8/8b/Discovery_science_new_logo_2017.png/960px-Discovery_science_new_logo_2017.png" group-title="31 - DOCUMENTALES Y CIENCIA",Discovery Science
 http://181.225.96.98:8000/play/a05s/index.m3u8
-#EXTINF:-1 tvg-logo="https://upload.wikimedia.org/wikipedia/commons/thumb/8/8b/Discovery_science_new_logo_2017.png/960px-Discovery_science_new_logo_2017.png" group-title="32 - DOCUMENTALES Y CIENCIA",Discovery Science
+#EXTINF:-1 tvg-logo="https://upload.wikimedia.org/wikipedia/commons/thumb/8/8b/Discovery_science_new_logo_2017.png/960px-Discovery_science_new_logo_2017.png" group-title="31 - DOCUMENTALES Y CIENCIA",Discovery Science
 http://181.225.96.101:8000/play/a05s/index.m3u8
-#EXTINF:-1 tvg-logo="https://upload.wikimedia.org/wikipedia/commons/thumb/8/8b/Discovery_science_new_logo_2017.png/960px-Discovery_science_new_logo_2017.png" group-title="32 - DOCUMENTALES Y CIENCIA",Discovery Science
+#EXTINF:-1 tvg-logo="https://upload.wikimedia.org/wikipedia/commons/thumb/8/8b/Discovery_science_new_logo_2017.png/960px-Discovery_science_new_logo_2017.png" group-title="31 - DOCUMENTALES Y CIENCIA",Discovery Science
 http://181.225.96.102:8000/play/a05s/index.m3u8
-#EXTINF:-1 tvg-logo="https://upload.wikimedia.org/wikipedia/commons/thumb/8/8b/Discovery_science_new_logo_2017.png/960px-Discovery_science_new_logo_2017.png" group-title="32 - DOCUMENTALES Y CIENCIA",DISCOVERY SCIENCE HD
+#EXTINF:-1 tvg-logo="https://upload.wikimedia.org/wikipedia/commons/thumb/8/8b/Discovery_science_new_logo_2017.png/960px-Discovery_science_new_logo_2017.png" group-title="31 - DOCUMENTALES Y CIENCIA",DISCOVERY SCIENCE HD
 http://181.225.190.242:8000/play/a01c
-#EXTINF:-1 tvg-logo="https://i.imgur.com/1pQPxu3.png" group-title="32 - DOCUMENTALES Y CIENCIA",Discovery Turbo
+#EXTINF:-1 tvg-logo="https://i.imgur.com/1pQPxu3.png" group-title="31 - DOCUMENTALES Y CIENCIA",Discovery Turbo
 http://181.225.96.99:8000/play/a05q/index.m3u8
-#EXTINF:-1 tvg-logo="https://i.imgur.com/1pQPxu3.png" group-title="32 - DOCUMENTALES Y CIENCIA",Discovery Turbo
+#EXTINF:-1 tvg-logo="https://i.imgur.com/1pQPxu3.png" group-title="31 - DOCUMENTALES Y CIENCIA",Discovery Turbo
 http://181.225.96.100:8000/play/a05q/index.m3u8
-#EXTINF:-1 tvg-logo="https://i.imgur.com/1pQPxu3.png" group-title="32 - DOCUMENTALES Y CIENCIA",Discovery Turbo
+#EXTINF:-1 tvg-logo="https://i.imgur.com/1pQPxu3.png" group-title="31 - DOCUMENTALES Y CIENCIA",Discovery Turbo
 http://181.225.96.98:8000/play/a05q/index.m3u8
-#EXTINF:-1 tvg-logo="https://i.imgur.com/1pQPxu3.png" group-title="32 - DOCUMENTALES Y CIENCIA",Discovery Turbo
+#EXTINF:-1 tvg-logo="https://i.imgur.com/1pQPxu3.png" group-title="31 - DOCUMENTALES Y CIENCIA",Discovery Turbo
 http://181.225.96.101:8000/play/a05q/index.m3u8
-#EXTINF:-1 tvg-logo="https://i.imgur.com/1pQPxu3.png" group-title="32 - DOCUMENTALES Y CIENCIA",Discovery Turbo
+#EXTINF:-1 tvg-logo="https://i.imgur.com/1pQPxu3.png" group-title="31 - DOCUMENTALES Y CIENCIA",Discovery Turbo
 http://181.225.96.102:8000/play/a05q/index.m3u8
-#EXTINF:-1 tvg-logo="https://i.imgur.com/1pQPxu3.png" group-title="32 - DOCUMENTALES Y CIENCIA",DISCOVERY TURBO SD
+#EXTINF:-1 tvg-logo="https://i.imgur.com/1pQPxu3.png" group-title="31 - DOCUMENTALES Y CIENCIA",DISCOVERY TURBO SD
 http://181.225.190.242:8000/play/a01d
-#EXTINF:-1 group-title="32 - DOCUMENTALES Y CIENCIA",ID DISCOVERY HD
+#EXTINF:-1 group-title="31 - DOCUMENTALES Y CIENCIA",ID DISCOVERY HD
 http://181.225.190.242:8000/play/a026
-#EXTINF:-1 tvg-logo="https://upload.wikimedia.org/wikipedia/commons/thumb/f/fc/Natgeologo.svg/960px-Natgeologo.svg.png" group-title="32 - DOCUMENTALES Y CIENCIA",Nat Geo HD
+#EXTINF:-1 tvg-logo="https://upload.wikimedia.org/wikipedia/commons/thumb/f/fc/Natgeologo.svg/960px-Natgeologo.svg.png" group-title="31 - DOCUMENTALES Y CIENCIA",Nat Geo HD
 http://181.225.96.99:8000/play/a06w/index.m3u8
-#EXTINF:-1 tvg-logo="https://upload.wikimedia.org/wikipedia/commons/thumb/f/fc/Natgeologo.svg/960px-Natgeologo.svg.png" group-title="32 - DOCUMENTALES Y CIENCIA",Nat Geo HD
+#EXTINF:-1 tvg-logo="https://upload.wikimedia.org/wikipedia/commons/thumb/f/fc/Natgeologo.svg/960px-Natgeologo.svg.png" group-title="31 - DOCUMENTALES Y CIENCIA",Nat Geo HD
 http://181.225.96.100:8000/play/a06w/index.m3u8
-#EXTINF:-1 tvg-logo="https://upload.wikimedia.org/wikipedia/commons/thumb/f/fc/Natgeologo.svg/960px-Natgeologo.svg.png" group-title="32 - DOCUMENTALES Y CIENCIA",Nat Geo HD
+#EXTINF:-1 tvg-logo="https://upload.wikimedia.org/wikipedia/commons/thumb/f/fc/Natgeologo.svg/960px-Natgeologo.svg.png" group-title="31 - DOCUMENTALES Y CIENCIA",Nat Geo HD
 http://181.225.96.98:8000/play/a06w/index.m3u8
-#EXTINF:-1 tvg-logo="https://upload.wikimedia.org/wikipedia/commons/thumb/f/fc/Natgeologo.svg/960px-Natgeologo.svg.png" group-title="32 - DOCUMENTALES Y CIENCIA",Nat Geo HD
+#EXTINF:-1 tvg-logo="https://upload.wikimedia.org/wikipedia/commons/thumb/f/fc/Natgeologo.svg/960px-Natgeologo.svg.png" group-title="31 - DOCUMENTALES Y CIENCIA",Nat Geo HD
 http://181.225.96.101:8000/play/a06w/index.m3u8
-#EXTINF:-1 tvg-logo="https://upload.wikimedia.org/wikipedia/commons/thumb/f/fc/Natgeologo.svg/960px-Natgeologo.svg.png" group-title="32 - DOCUMENTALES Y CIENCIA",Nat Geo HD
+#EXTINF:-1 tvg-logo="https://upload.wikimedia.org/wikipedia/commons/thumb/f/fc/Natgeologo.svg/960px-Natgeologo.svg.png" group-title="31 - DOCUMENTALES Y CIENCIA",Nat Geo HD
 http://181.225.96.102:8000/play/a06w/index.m3u8
-#EXTINF:-1 tvg-logo="https://i.imgur.com/zsGt5iH.png" group-title="32 - DOCUMENTALES Y CIENCIA", TravelXP (ES)
+#EXTINF:-1 tvg-logo="https://i.imgur.com/zsGt5iH.png" group-title="31 - DOCUMENTALES Y CIENCIA", TravelXP (ES)
 https://fa20e8a40a8149a2b7e14b7ed1bd4432.mediatailor.us-east-1.amazonaws.com/v1/master/44f73ba4d03e9607dcd9bebdcb8494d86964f1d8/LG-es_TravelXP-1/playlist.m3u8
-#EXTINF:-1 tvg-logo="https://i.ibb.co/S71C9RJC/dronetv.webp" group-title="32 - DOCUMENTALES Y CIENCIA", Drone TV (AirVuz)
+#EXTINF:-1 tvg-logo="https://i.ibb.co/S71C9RJC/dronetv.webp" group-title="31 - DOCUMENTALES Y CIENCIA", Drone TV (AirVuz)
 https://airvuz-dronetv-1-eu.xiaomi.wurl.tv/playlist.m3u8
-#EXTINF:-1 tvg-logo="https://tvpnlogopeu.samsungcloud.tv/platform/image/sourcelogo/vc/00/02/34/ESBA1400006NP_20260210T035845SQUARE.png" group-title="32 - DOCUMENTALES Y CIENCIA",FailArmy (EN)
+#EXTINF:-1 tvg-logo="https://tvpnlogopeu.samsungcloud.tv/platform/image/sourcelogo/vc/00/02/34/ESBA1400006NP_20260210T035845SQUARE.png" group-title="31 - DOCUMENTALES Y CIENCIA",FailArmy (EN)
 https://jmp2.uk/stvp-ESBA1400006NP
-#EXTINF:-1 tvg-logo="https://visualargentina.com.ar/wp-content/uploads/2026/04/5.jpg" group-title="32 - DOCUMENTALES Y CIENCIA",Xphere One
+#EXTINF:-1 tvg-logo="https://visualargentina.com.ar/wp-content/uploads/2026/04/5.jpg" group-title="31 - DOCUMENTALES Y CIENCIA",Xphere One
 https://stmv2.voxtvhd.com.br/xphereone/xphereone/playlist.m3u8
-#EXTINF:-1 tvg-logo="https://visualargentina.com.ar/wp-content/uploads/2026/04/7.jpg" group-title="32 - DOCUMENTALES Y CIENCIA",Xphere Cosmos
+#EXTINF:-1 tvg-logo="https://visualargentina.com.ar/wp-content/uploads/2026/04/7.jpg" group-title="31 - DOCUMENTALES Y CIENCIA",Xphere Cosmos
 https://stmv2.voxtvhd.com.br/xpherecosmos/xpherecosmos/playlist.m3u8
-#EXTINF:-1 tvg-logo="https://visualargentina.com.ar/wp-content/uploads/2026/04/11.jpg" group-title="32 - DOCUMENTALES Y CIENCIA",Xphere Science
+#EXTINF:-1 tvg-logo="https://visualargentina.com.ar/wp-content/uploads/2026/04/11.jpg" group-title="31 - DOCUMENTALES Y CIENCIA",Xphere Science
 https://stmv2.voxtvhd.com.br/xpherescience/xpherescience/playlist.m3u8
-#EXTINF:-1 tvg-logo="https://visualargentina.com.ar/wp-content/uploads/2026/04/6.jpg" group-title="32 - DOCUMENTALES Y CIENCIA",Xphere Aventura
+#EXTINF:-1 tvg-logo="https://visualargentina.com.ar/wp-content/uploads/2026/04/6.jpg" group-title="31 - DOCUMENTALES Y CIENCIA",Xphere Aventura
 https://stmv3.voxtvhd.com.br/aventurastv/aventurastv/playlist.m3u8
-#EXTINF:-1 tvg-logo="https://upload.wikimedia.org/wikipedia/commons/thumb/f/f1/2019_Discovery_logo.svg/960px-2019_Discovery_logo.svg.png" group-title="32 - DOCUMENTALES Y CIENCIA",Discovery Channel HD
+#EXTINF:-1 tvg-logo="https://upload.wikimedia.org/wikipedia/commons/thumb/f/f1/2019_Discovery_logo.svg/960px-2019_Discovery_logo.svg.png" group-title="31 - DOCUMENTALES Y CIENCIA",Discovery Channel HD
 http://181.119.177.253:8000/play/a0cr/index.m3u8
-#EXTINF:-1 tvg-logo="https://upload.wikimedia.org/wikipedia/commons/thumb/f/f1/2019_Discovery_logo.svg/960px-2019_Discovery_logo.svg.png" group-title="32 - DOCUMENTALES Y CIENCIA",Discovery Channel HD [Opc.3]
+#EXTINF:-1 tvg-logo="https://upload.wikimedia.org/wikipedia/commons/thumb/f/f1/2019_Discovery_logo.svg/960px-2019_Discovery_logo.svg.png" group-title="31 - DOCUMENTALES Y CIENCIA",Discovery Channel HD [Opc.3]
 http://205.235.6.29:8000/play/a0yq/index.m3u8?hls
-#EXTINF:-1 tvg-logo="https://upload.wikimedia.org/wikipedia/commons/thumb/3/35/InvestigationDiscoveryLogo2020.svg/960px-InvestigationDiscoveryLogo2020.svg.png" group-title="32 - DOCUMENTALES Y CIENCIA",Discovery ID HD
+#EXTINF:-1 tvg-logo="https://upload.wikimedia.org/wikipedia/commons/thumb/3/35/InvestigationDiscoveryLogo2020.svg/960px-InvestigationDiscoveryLogo2020.svg.png" group-title="31 - DOCUMENTALES Y CIENCIA",Discovery ID HD
 http://186.148.196.100:8000/play/a00n
-#EXTINF:-1 tvg-logo="https://upload.wikimedia.org/wikipedia/commons/thumb/3/35/InvestigationDiscoveryLogo2020.svg/960px-InvestigationDiscoveryLogo2020.svg.png" group-title="32 - DOCUMENTALES Y CIENCIA",Discovery ID HD [Opc.2]
+#EXTINF:-1 tvg-logo="https://upload.wikimedia.org/wikipedia/commons/thumb/3/35/InvestigationDiscoveryLogo2020.svg/960px-InvestigationDiscoveryLogo2020.svg.png" group-title="31 - DOCUMENTALES Y CIENCIA",Discovery ID HD [Opc.2]
 http://186.148.175.138:8000/play/a05m
-#EXTINF:-1 tvg-logo="https://upload.wikimedia.org/wikipedia/commons/thumb/3/35/InvestigationDiscoveryLogo2020.svg/960px-InvestigationDiscoveryLogo2020.svg.png" group-title="32 - DOCUMENTALES Y CIENCIA",Discovery ID HD [Opc.3]
+#EXTINF:-1 tvg-logo="https://upload.wikimedia.org/wikipedia/commons/thumb/3/35/InvestigationDiscoveryLogo2020.svg/960px-InvestigationDiscoveryLogo2020.svg.png" group-title="31 - DOCUMENTALES Y CIENCIA",Discovery ID HD [Opc.3]
 http://181.119.177.253:8000/play/a0cv/index.m3u8
-#EXTINF:-1 tvg-logo="https://i.imgur.com/1pQPxu3.png" group-title="32 - DOCUMENTALES Y CIENCIA",Discovery Turbo SD
+#EXTINF:-1 tvg-logo="https://i.imgur.com/1pQPxu3.png" group-title="31 - DOCUMENTALES Y CIENCIA",Discovery Turbo SD
 http://186.148.196.100:8000/play/a00r
-#EXTINF:-1 tvg-logo="https://i.imgur.com/1pQPxu3.png" group-title="32 - DOCUMENTALES Y CIENCIA",Discovery Turbo SD [Opc.2]
+#EXTINF:-1 tvg-logo="https://i.imgur.com/1pQPxu3.png" group-title="31 - DOCUMENTALES Y CIENCIA",Discovery Turbo SD [Opc.2]
 http://181.119.177.253:8000/play/a04k/index.m3u8
-#EXTINF:-1 tvg-logo="https://i.imgur.com/1pQPxu3.png" group-title="32 - DOCUMENTALES Y CIENCIA",Discovery Turbo HD [Opc.3]
+#EXTINF:-1 tvg-logo="https://i.imgur.com/1pQPxu3.png" group-title="31 - DOCUMENTALES Y CIENCIA",Discovery Turbo HD [Opc.3]
 http://186.148.175.138:8000/play/a05l
-#EXTINF:-1 tvg-logo="https://i.imgur.com/yNFmUkE.png" group-title="32 - DOCUMENTALES Y CIENCIA",Discovery World HD [Opc.3]
+#EXTINF:-1 tvg-logo="https://i.imgur.com/yNFmUkE.png" group-title="31 - DOCUMENTALES Y CIENCIA",Discovery World HD [Opc.3]
 http://181.119.177.253:8000/play/a0cs/index.m3u8
-#EXTINF:-1 tvg-logo="https://i.imgur.com/AqR0Jkn.png" group-title="32 - DOCUMENTALES Y CIENCIA",Discovery Theater HD
+#EXTINF:-1 tvg-logo="https://i.imgur.com/AqR0Jkn.png" group-title="31 - DOCUMENTALES Y CIENCIA",Discovery Theater HD
 http://181.119.177.253:8000/play/a0d0/index.m3u8
-#EXTINF:-1 tvg-logo="https://i.imgur.com/AqR0Jkn.png" group-title="32 - DOCUMENTALES Y CIENCIA",Discovery Theater HD [Opc.3]
+#EXTINF:-1 tvg-logo="https://i.imgur.com/AqR0Jkn.png" group-title="31 - DOCUMENTALES Y CIENCIA",Discovery Theater HD [Opc.3]
 http://186.148.184.22:8000/play/a0lq/index.m3u8
-#EXTINF:-1 tvg-logo="https://upload.wikimedia.org/wikipedia/commons/thumb/9/90/Discovery_H%26H_Logo_2022.webp/960px-Discovery_H%26H_Logo_2022.webp.png" group-title="32 - DOCUMENTALES Y CIENCIA",Discovery Home & Health HD
+#EXTINF:-1 tvg-logo="https://upload.wikimedia.org/wikipedia/commons/thumb/9/90/Discovery_H%26H_Logo_2022.webp/960px-Discovery_H%26H_Logo_2022.webp.png" group-title="31 - DOCUMENTALES Y CIENCIA",Discovery Home & Health HD
 http://181.78.8.199:8000/play/a071/index.m3u8
-#EXTINF:-1 tvg-logo="https://upload.wikimedia.org/wikipedia/commons/thumb/9/90/Discovery_H%26H_Logo_2022.webp/960px-Discovery_H%26H_Logo_2022.webp.png" group-title="32 - DOCUMENTALES Y CIENCIA",Discovery Home & Health SD [Opc.2]
+#EXTINF:-1 tvg-logo="https://upload.wikimedia.org/wikipedia/commons/thumb/9/90/Discovery_H%26H_Logo_2022.webp/960px-Discovery_H%26H_Logo_2022.webp.png" group-title="31 - DOCUMENTALES Y CIENCIA",Discovery Home & Health SD [Opc.2]
 http://179.60.224.196:8000/play/a0ey/index.m3u8
-#EXTINF:-1 tvg-logo="https://upload.wikimedia.org/wikipedia/commons/thumb/9/90/Discovery_H%26H_Logo_2022.webp/960px-Discovery_H%26H_Logo_2022.webp.png" group-title="32 - DOCUMENTALES Y CIENCIA",Discovery Home & Health SD [Opc.3]
+#EXTINF:-1 tvg-logo="https://upload.wikimedia.org/wikipedia/commons/thumb/9/90/Discovery_H%26H_Logo_2022.webp/960px-Discovery_H%26H_Logo_2022.webp.png" group-title="31 - DOCUMENTALES Y CIENCIA",Discovery Home & Health SD [Opc.3]
 http://205.235.6.29:8000/play/a0y6/index.m3u8?hls
-#EXTINF:-1 tvg-logo="https://upload.wikimedia.org/wikipedia/commons/thumb/8/8b/Discovery_science_new_logo_2017.png/960px-Discovery_science_new_logo_2017.png" group-title="32 - DOCUMENTALES Y CIENCIA",Discovery Science SD
+#EXTINF:-1 tvg-logo="https://upload.wikimedia.org/wikipedia/commons/thumb/8/8b/Discovery_science_new_logo_2017.png/960px-Discovery_science_new_logo_2017.png" group-title="31 - DOCUMENTALES Y CIENCIA",Discovery Science SD
 http://200.59.191.177:8000/play/a0qk/index.m3u8?hls
-#EXTINF:-1 tvg-logo="https://upload.wikimedia.org/wikipedia/commons/thumb/f/fc/Natgeologo.svg/960px-Natgeologo.svg.png" group-title="32 - DOCUMENTALES Y CIENCIA",Nat Geo SD
+#EXTINF:-1 tvg-logo="https://upload.wikimedia.org/wikipedia/commons/thumb/f/fc/Natgeologo.svg/960px-Natgeologo.svg.png" group-title="31 - DOCUMENTALES Y CIENCIA",Nat Geo SD
 http://45.5.118.152:8000/play/a01w/index.m3u8
-#EXTINF:-1 tvg-logo="https://upload.wikimedia.org/wikipedia/commons/thumb/f/fc/Natgeologo.svg/960px-Natgeologo.svg.png" group-title="32 - DOCUMENTALES Y CIENCIA",Nat Geo HD [Opc.2]
+#EXTINF:-1 tvg-logo="https://upload.wikimedia.org/wikipedia/commons/thumb/f/fc/Natgeologo.svg/960px-Natgeologo.svg.png" group-title="31 - DOCUMENTALES Y CIENCIA",Nat Geo HD [Opc.2]
 http://181.224.255.210:8001/play/a0m2/index.m3u8?hls
-#EXTINF:-1 tvg-logo="https://upload.wikimedia.org/wikipedia/commons/thumb/f/fc/Natgeologo.svg/960px-Natgeologo.svg.png" group-title="32 - DOCUMENTALES Y CIENCIA",Nat Geo SD [Opc.3]
+#EXTINF:-1 tvg-logo="https://upload.wikimedia.org/wikipedia/commons/thumb/f/fc/Natgeologo.svg/960px-Natgeologo.svg.png" group-title="31 - DOCUMENTALES Y CIENCIA",Nat Geo SD [Opc.3]
 http://181.224.200.5:2277/play/5684/index.m3u8
-#EXTINF:-1 tvg-id="addonlatam-canal-canal-discovery-channel-mexico-mx" tvg-name="Discovery Channel OP2" tvg-logo="https://raw.githubusercontent.com/Droydr13/Addon-Latam-TV/main/logos/addonlatam-canal-canal-discovery-channel-mexico-mx.png?v=6b94453e" group-title="32 - DOCUMENTALES Y CIENCIA",Discovery Channel OP2
+#EXTINF:-1 tvg-id="addonlatam-canal-canal-discovery-channel-mexico-mx" tvg-name="Discovery Channel OP2" tvg-logo="https://raw.githubusercontent.com/Droydr13/Addon-Latam-TV/main/logos/addonlatam-canal-canal-discovery-channel-mexico-mx.png?v=6b94453e" group-title="31 - DOCUMENTALES Y CIENCIA",Discovery Channel OP2
 http://181.119.185.32:8000/play/a01t/index.m3u8?hls
-#EXTINF:-1 tvg-id="addonlatam-canal-canal-discovery-channel-mexico-mx" tvg-name="Discovery Channel OP5" tvg-logo="https://raw.githubusercontent.com/Droydr13/Addon-Latam-TV/main/logos/addonlatam-canal-canal-discovery-channel-mexico-mx.png?v=6b94453e" group-title="32 - DOCUMENTALES Y CIENCIA",Discovery Channel OP5
+#EXTINF:-1 tvg-id="addonlatam-canal-canal-discovery-channel-mexico-mx" tvg-name="Discovery Channel OP5" tvg-logo="https://raw.githubusercontent.com/Droydr13/Addon-Latam-TV/main/logos/addonlatam-canal-canal-discovery-channel-mexico-mx.png?v=6b94453e" group-title="31 - DOCUMENTALES Y CIENCIA",Discovery Channel OP5
 http://181.224.255.210:8001/play/a0m0/index.m3u8?hls
-#EXTINF:-1 tvg-id="addonlatam-canal-canal-discovery-channel-mexico-mx" tvg-name="Discovery Channel OP6" tvg-logo="https://raw.githubusercontent.com/Droydr13/Addon-Latam-TV/main/logos/addonlatam-canal-canal-discovery-channel-mexico-mx.png?v=6b94453e" group-title="32 - DOCUMENTALES Y CIENCIA",Discovery Channel OP6
+#EXTINF:-1 tvg-id="addonlatam-canal-canal-discovery-channel-mexico-mx" tvg-name="Discovery Channel OP6" tvg-logo="https://raw.githubusercontent.com/Droydr13/Addon-Latam-TV/main/logos/addonlatam-canal-canal-discovery-channel-mexico-mx.png?v=6b94453e" group-title="31 - DOCUMENTALES Y CIENCIA",Discovery Channel OP6
 http://190.60.45.197:2222/play/a0gc/index.m3u8?hls
-#EXTINF:-1 tvg-id="addonlatam-canal-canal-discovery-science-latinoamerica-sv" tvg-name="Discovery Science" tvg-logo="https://raw.githubusercontent.com/Droydr13/Addon-Latam-TV/main/logos/addonlatam-canal-canal-discovery-science-latinoamerica-sv.png?v=6b94453e" group-title="32 - DOCUMENTALES Y CIENCIA",Discovery Science
+#EXTINF:-1 tvg-id="addonlatam-canal-canal-discovery-science-latinoamerica-sv" tvg-name="Discovery Science" tvg-logo="https://raw.githubusercontent.com/Droydr13/Addon-Latam-TV/main/logos/addonlatam-canal-canal-discovery-science-latinoamerica-sv.png?v=6b94453e" group-title="31 - DOCUMENTALES Y CIENCIA",Discovery Science
 http://181.119.185.32:8000/play/a01n/index.m3u8?hls
-#EXTINF:-1 tvg-id="addonlatam-canal-canal-discovery-science-latinoamerica-sv" tvg-name="Discovery Science OP3" tvg-logo="https://raw.githubusercontent.com/Droydr13/Addon-Latam-TV/main/logos/addonlatam-canal-canal-discovery-science-latinoamerica-sv.png?v=6b94453e" group-title="32 - DOCUMENTALES Y CIENCIA",Discovery Science OP3
+#EXTINF:-1 tvg-id="addonlatam-canal-canal-discovery-science-latinoamerica-sv" tvg-name="Discovery Science OP3" tvg-logo="https://raw.githubusercontent.com/Droydr13/Addon-Latam-TV/main/logos/addonlatam-canal-canal-discovery-science-latinoamerica-sv.png?v=6b94453e" group-title="31 - DOCUMENTALES Y CIENCIA",Discovery Science OP3
 http://181.224.255.210:8001/play/a0mo/index.m3u8?hls
-#EXTINF:-1 tvg-id="addonlatam-canal-canal-discovery-h-h" tvg-name="Discovery H&H" tvg-logo="https://raw.githubusercontent.com/Droydr13/Addon-Latam-TV/main/logos/addonlatam-canal-canal-discovery-h-h.png?v=6b94453e" group-title="32 - DOCUMENTALES Y CIENCIA",Discovery H&H
+#EXTINF:-1 tvg-id="addonlatam-canal-canal-discovery-h-h" tvg-name="Discovery H&H" tvg-logo="https://raw.githubusercontent.com/Droydr13/Addon-Latam-TV/main/logos/addonlatam-canal-canal-discovery-h-h.png?v=6b94453e" group-title="31 - DOCUMENTALES Y CIENCIA",Discovery H&H
 http://181.119.185.32:8000/play/a01l/index.m3u8?hls
-#EXTINF:-1 tvg-id="addonlatam-canal-canal-discovery-theater-latinoamerica-sv" tvg-name="Discovery Theater" tvg-logo="https://raw.githubusercontent.com/Droydr13/Addon-Latam-TV/main/logos/addonlatam-canal-canal-discovery-theater-latinoamerica-sv.png?v=6b94453e" group-title="32 - DOCUMENTALES Y CIENCIA",Discovery Theater
+#EXTINF:-1 tvg-id="addonlatam-canal-canal-discovery-theater-latinoamerica-sv" tvg-name="Discovery Theater" tvg-logo="https://raw.githubusercontent.com/Droydr13/Addon-Latam-TV/main/logos/addonlatam-canal-canal-discovery-theater-latinoamerica-sv.png?v=6b94453e" group-title="31 - DOCUMENTALES Y CIENCIA",Discovery Theater
 http://181.224.255.210:8001/play/a0fc/index.m3u8?hls
-#EXTINF:-1 tvg-id="addonlatam-canal-canal-discovery-turbo-latinoamerica-sv" tvg-name="Discovery Turbo OP3" tvg-logo="https://raw.githubusercontent.com/Droydr13/Addon-Latam-TV/main/logos/addonlatam-canal-canal-discovery-turbo-latinoamerica-sv.png?v=6b94453e" group-title="32 - DOCUMENTALES Y CIENCIA",Discovery Turbo OP3
+#EXTINF:-1 tvg-id="addonlatam-canal-canal-discovery-turbo-latinoamerica-sv" tvg-name="Discovery Turbo OP3" tvg-logo="https://raw.githubusercontent.com/Droydr13/Addon-Latam-TV/main/logos/addonlatam-canal-canal-discovery-turbo-latinoamerica-sv.png?v=6b94453e" group-title="31 - DOCUMENTALES Y CIENCIA",Discovery Turbo OP3
 http://181.119.185.32:8000/play/a01o/index.m3u8?hls
-#EXTINF:-1 tvg-id="addonlatam-canal-canal-discovery-turbo-latinoamerica-sv" tvg-name="Discovery Turbo OP4" tvg-logo="https://raw.githubusercontent.com/Droydr13/Addon-Latam-TV/main/logos/addonlatam-canal-canal-discovery-turbo-latinoamerica-sv.png?v=6b94453e" group-title="32 - DOCUMENTALES Y CIENCIA",Discovery Turbo OP4
+#EXTINF:-1 tvg-id="addonlatam-canal-canal-discovery-turbo-latinoamerica-sv" tvg-name="Discovery Turbo OP4" tvg-logo="https://raw.githubusercontent.com/Droydr13/Addon-Latam-TV/main/logos/addonlatam-canal-canal-discovery-turbo-latinoamerica-sv.png?v=6b94453e" group-title="31 - DOCUMENTALES Y CIENCIA",Discovery Turbo OP4
 http://181.224.255.210:8001/play/a0q2/index.m3u8?hls
-#EXTINF:-1 tvg-id="addonlatam-canal-canal-discovery-turbo-latinoamerica-sv" tvg-name="Discovery Turbo OP6" tvg-logo="https://raw.githubusercontent.com/Droydr13/Addon-Latam-TV/main/logos/addonlatam-canal-canal-discovery-turbo-latinoamerica-sv.png?v=6b94453e" group-title="32 - DOCUMENTALES Y CIENCIA",Discovery Turbo OP6
+#EXTINF:-1 tvg-id="addonlatam-canal-canal-discovery-turbo-latinoamerica-sv" tvg-name="Discovery Turbo OP6" tvg-logo="https://raw.githubusercontent.com/Droydr13/Addon-Latam-TV/main/logos/addonlatam-canal-canal-discovery-turbo-latinoamerica-sv.png?v=6b94453e" group-title="31 - DOCUMENTALES Y CIENCIA",Discovery Turbo OP6
 http://190.60.45.197:2222/play/a044/index.m3u8?hls
-#EXTINF:-1 tvg-id="addonlatam-canal-canal-discovery-world-latinoamerica-sv" tvg-name="Discovery World" tvg-logo="https://raw.githubusercontent.com/Droydr13/Addon-Latam-TV/main/logos/addonlatam-canal-canal-discovery-world-latinoamerica-sv.png?v=6b94453e" group-title="32 - DOCUMENTALES Y CIENCIA",Discovery World
+#EXTINF:-1 tvg-id="addonlatam-canal-canal-discovery-world-latinoamerica-sv" tvg-name="Discovery World" tvg-logo="https://raw.githubusercontent.com/Droydr13/Addon-Latam-TV/main/logos/addonlatam-canal-canal-discovery-world-latinoamerica-sv.png?v=6b94453e" group-title="31 - DOCUMENTALES Y CIENCIA",Discovery World
 http://181.119.185.32:8000/play/a00m/index.m3u8?hls
-#EXTINF:-1 tvg-id="addonlatam-canal-canal-discovery-world-latinoamerica-sv" tvg-name="Discovery World OP2" tvg-logo="https://raw.githubusercontent.com/Droydr13/Addon-Latam-TV/main/logos/addonlatam-canal-canal-discovery-world-latinoamerica-sv.png?v=6b94453e" group-title="32 - DOCUMENTALES Y CIENCIA",Discovery World OP2
+#EXTINF:-1 tvg-id="addonlatam-canal-canal-discovery-world-latinoamerica-sv" tvg-name="Discovery World OP2" tvg-logo="https://raw.githubusercontent.com/Droydr13/Addon-Latam-TV/main/logos/addonlatam-canal-canal-discovery-world-latinoamerica-sv.png?v=6b94453e" group-title="31 - DOCUMENTALES Y CIENCIA",Discovery World OP2
 http://181.224.255.210:8001/play/a0lt/index.m3u8?hls
-#EXTINF:-1 tvg-id="addonlatam-canal-canal-national-geographic-mexico-mx" tvg-name="National Geographic" tvg-logo="https://raw.githubusercontent.com/Droydr13/Addon-Latam-TV/main/logos/addonlatam-canal-canal-national-geographic-mexico-mx.png?v=6b94453e" group-title="32 - DOCUMENTALES Y CIENCIA",National Geographic
+#EXTINF:-1 tvg-id="addonlatam-canal-canal-national-geographic-mexico-mx" tvg-name="National Geographic" tvg-logo="https://raw.githubusercontent.com/Droydr13/Addon-Latam-TV/main/logos/addonlatam-canal-canal-national-geographic-mexico-mx.png?v=6b94453e" group-title="31 - DOCUMENTALES Y CIENCIA",National Geographic
 http://190.60.45.197:2222/play/a0gx/index.m3u8?hls
-#EXTINF:-1 tvg-id="addonlatam-canal-canal-national-geographic-mexico-mx" tvg-name="National Geographic OP5" tvg-logo="https://raw.githubusercontent.com/Droydr13/Addon-Latam-TV/main/logos/addonlatam-canal-canal-national-geographic-mexico-mx.png?v=6b94453e" group-title="32 - DOCUMENTALES Y CIENCIA",National Geographic OP5
+#EXTINF:-1 tvg-id="addonlatam-canal-canal-national-geographic-mexico-mx" tvg-name="National Geographic OP5" tvg-logo="https://raw.githubusercontent.com/Droydr13/Addon-Latam-TV/main/logos/addonlatam-canal-canal-national-geographic-mexico-mx.png?v=6b94453e" group-title="31 - DOCUMENTALES Y CIENCIA",National Geographic OP5
 http://181.119.185.32:8000/play/a014/index.m3u8?hls
-#EXTINF:-1 tvg-id="addonlatam-canal-canal-id-investigation-discovery-sv" tvg-name="ID (Investigation Discovery)" tvg-logo="https://raw.githubusercontent.com/Droydr13/Addon-Latam-TV/main/logos/addonlatam-canal-canal-id-investigation-discovery-sv.png?v=6b94453e" group-title="32 - DOCUMENTALES Y CIENCIA",ID (Investigation Discovery)
+#EXTINF:-1 tvg-id="addonlatam-canal-canal-id-investigation-discovery-sv" tvg-name="ID (Investigation Discovery)" tvg-logo="https://raw.githubusercontent.com/Droydr13/Addon-Latam-TV/main/logos/addonlatam-canal-canal-id-investigation-discovery-sv.png?v=6b94453e" group-title="31 - DOCUMENTALES Y CIENCIA",ID (Investigation Discovery)
 http://181.224.255.210:8001/play/a0m9/index.m3u8?hls
-#EXTINF:-1 tvg-id="addonlatam-canal-canal-id-investigation-discovery-sv" tvg-name="ID (Investigation Discovery) OP4" tvg-logo="https://raw.githubusercontent.com/Droydr13/Addon-Latam-TV/main/logos/addonlatam-canal-canal-id-investigation-discovery-sv.png?v=6b94453e" group-title="32 - DOCUMENTALES Y CIENCIA",ID (Investigation Discovery) OP4
+#EXTINF:-1 tvg-id="addonlatam-canal-canal-id-investigation-discovery-sv" tvg-name="ID (Investigation Discovery) OP4" tvg-logo="https://raw.githubusercontent.com/Droydr13/Addon-Latam-TV/main/logos/addonlatam-canal-canal-id-investigation-discovery-sv.png?v=6b94453e" group-title="31 - DOCUMENTALES Y CIENCIA",ID (Investigation Discovery) OP4
 http://181.119.185.32:8000/play/a020/index.m3u8?hls
-#EXTINF:-1 tvg-logo="https://visualargentina.com.ar/wp-content/uploads/2026/04/12.jpg" group-title="32 - DOCUMENTALES Y CIENCIA",Xphere Wild (Nature)
+#EXTINF:-1 tvg-logo="https://visualargentina.com.ar/wp-content/uploads/2026/04/12.jpg" group-title="31 - DOCUMENTALES Y CIENCIA",Xphere Wild (Nature)
 https://stmv2.voxtvhd.com.br/xpherewild/xpherewild/playlist.m3u8
-#EXTINF:-1 tvg-id="" tvg-name="Nat Geo" tvg-logo="http://108.175.13.7/logo/5a18d82e6aa28830c4645b83.png" group-title="32 - DOCUMENTALES Y CIENCIA",🟢 P3 - Nat Geo
+#EXTINF:-1 tvg-id="" tvg-name="Nat Geo" tvg-logo="http://108.175.13.7/logo/5a18d82e6aa28830c4645b83.png" group-title="31 - DOCUMENTALES Y CIENCIA",🟢 P3 - Nat Geo
 http://108.175.13.7/live/8cc3580e-7f08-460b-949b-d9044f41d581/9e9e1cca6f4bb725/index.m3u8
-#EXTINF:-1 tvg-id="" tvg-name="Discovery Channel" tvg-logo="http://108.175.13.7/logo/f66576ff43aedb798d0df208.png" group-title="32 - DOCUMENTALES Y CIENCIA",🟢 P3 - Discovery Channel
+#EXTINF:-1 tvg-id="" tvg-name="Discovery Channel" tvg-logo="http://108.175.13.7/logo/f66576ff43aedb798d0df208.png" group-title="31 - DOCUMENTALES Y CIENCIA",🟢 P3 - Discovery Channel
 http://108.175.13.7/live/8cc3580e-7f08-460b-949b-d9044f41d581/3ef990776a196dd3/index.m3u8
-#EXTINF:-1 tvg-logo="https://i.postimg.cc/FHFgYTMW/Diseno-sin-titulo(7).png" group-title="33 - NOTICIAS INTERNACIONALES", Imagen TV Plus HD (Nacional)
+#EXTINF:-1 tvg-logo="https://i.postimg.cc/FHFgYTMW/Diseno-sin-titulo(7).png" group-title="32 - NOTICIAS INTERNACIONALES", Imagen TV Plus HD (Nacional)
 https://stream.ads.ottera.tv/playlist.m3u8?network_id=13917&device_os=html5&livestream=1&custom_targeting=html5
-#EXTINF:-1 group-title="33 - NOTICIAS INTERNACIONALES",CABLE NOTICIAS HD
+#EXTINF:-1 group-title="32 - NOTICIAS INTERNACIONALES",CABLE NOTICIAS HD
 http://181.225.190.242:8000/play/a00e
-#EXTINF:-1 group-title="33 - NOTICIAS INTERNACIONALES",CNN ESPANOL SD
+#EXTINF:-1 group-title="32 - NOTICIAS INTERNACIONALES",CNN ESPANOL SD
 http://181.225.190.242:8000/play/a011
-#EXTINF:-1 group-title="33 - NOTICIAS INTERNACIONALES",CNN EspaÃ±ol
+#EXTINF:-1 group-title="32 - NOTICIAS INTERNACIONALES",CNN EspaÃ±ol
 http://181.225.96.99:8000/play/a05o/index.m3u8
-#EXTINF:-1 group-title="33 - NOTICIAS INTERNACIONALES",CNN EspaÃ±ol
+#EXTINF:-1 group-title="32 - NOTICIAS INTERNACIONALES",CNN EspaÃ±ol
 http://181.225.96.100:8000/play/a05o/index.m3u8
-#EXTINF:-1 group-title="33 - NOTICIAS INTERNACIONALES",CNN EspaÃ±ol
+#EXTINF:-1 group-title="32 - NOTICIAS INTERNACIONALES",CNN EspaÃ±ol
 http://181.225.96.98:8000/play/a05o/index.m3u8
-#EXTINF:-1 group-title="33 - NOTICIAS INTERNACIONALES",CNN EspaÃ±ol
+#EXTINF:-1 group-title="32 - NOTICIAS INTERNACIONALES",CNN EspaÃ±ol
 http://181.225.96.101:8000/play/a05o/index.m3u8
-#EXTINF:-1 group-title="33 - NOTICIAS INTERNACIONALES",CNN EspaÃ±ol
+#EXTINF:-1 group-title="32 - NOTICIAS INTERNACIONALES",CNN EspaÃ±ol
 http://181.225.96.102:8000/play/a05o/index.m3u8
-#EXTINF:-1 group-title="33 - NOTICIAS INTERNACIONALES",DW HD
+#EXTINF:-1 group-title="32 - NOTICIAS INTERNACIONALES",DW HD
 http://181.225.190.242:8000/play/a04q
-#EXTINF:-1 group-title="33 - NOTICIAS INTERNACIONALES",France 24
+#EXTINF:-1 group-title="32 - NOTICIAS INTERNACIONALES",France 24
 http://181.225.96.99:8000/play/a07t/index.m3u8
-#EXTINF:-1 group-title="33 - NOTICIAS INTERNACIONALES",France 24
+#EXTINF:-1 group-title="32 - NOTICIAS INTERNACIONALES",France 24
 http://181.225.96.100:8000/play/a07t/index.m3u8
-#EXTINF:-1 group-title="33 - NOTICIAS INTERNACIONALES",France 24
+#EXTINF:-1 group-title="32 - NOTICIAS INTERNACIONALES",France 24
 http://181.225.96.98:8000/play/a07t/index.m3u8
-#EXTINF:-1 group-title="33 - NOTICIAS INTERNACIONALES",France 24
+#EXTINF:-1 group-title="32 - NOTICIAS INTERNACIONALES",France 24
 http://181.225.96.101:8000/play/a07t/index.m3u8
-#EXTINF:-1 group-title="33 - NOTICIAS INTERNACIONALES",France 24
+#EXTINF:-1 group-title="32 - NOTICIAS INTERNACIONALES",France 24
 http://181.225.96.102:8000/play/a07t/index.m3u8
-#EXTINF:-1 group-title="33 - NOTICIAS INTERNACIONALES",NTN24
+#EXTINF:-1 group-title="32 - NOTICIAS INTERNACIONALES",NTN24
 http://181.225.96.99:8000/play/a07k/index.m3u8
-#EXTINF:-1 group-title="33 - NOTICIAS INTERNACIONALES",NTN24
+#EXTINF:-1 group-title="32 - NOTICIAS INTERNACIONALES",NTN24
 http://181.225.96.100:8000/play/a07k/index.m3u8
-#EXTINF:-1 group-title="33 - NOTICIAS INTERNACIONALES",NTN24
+#EXTINF:-1 group-title="32 - NOTICIAS INTERNACIONALES",NTN24
 http://181.225.96.98:8000/play/a07k/index.m3u8
-#EXTINF:-1 group-title="33 - NOTICIAS INTERNACIONALES",NTN24
+#EXTINF:-1 group-title="32 - NOTICIAS INTERNACIONALES",NTN24
 http://181.225.96.101:8000/play/a07k/index.m3u8
-#EXTINF:-1 group-title="33 - NOTICIAS INTERNACIONALES",NTN24
+#EXTINF:-1 group-title="32 - NOTICIAS INTERNACIONALES",NTN24
 http://181.225.96.102:8000/play/a07k/index.m3u8
-#EXTINF:-1 group-title="33 - NOTICIAS INTERNACIONALES",Telesur
+#EXTINF:-1 group-title="32 - NOTICIAS INTERNACIONALES",Telesur
 http://181.225.96.99:8000/play/a02t/index.m3u8
-#EXTINF:-1 group-title="33 - NOTICIAS INTERNACIONALES",Telesur
+#EXTINF:-1 group-title="32 - NOTICIAS INTERNACIONALES",Telesur
 http://181.225.96.100:8000/play/a02t/index.m3u8
-#EXTINF:-1 group-title="33 - NOTICIAS INTERNACIONALES",Telesur
+#EXTINF:-1 group-title="32 - NOTICIAS INTERNACIONALES",Telesur
 http://181.225.96.98:8000/play/a02t/index.m3u8
-#EXTINF:-1 group-title="33 - NOTICIAS INTERNACIONALES",Telesur
+#EXTINF:-1 group-title="32 - NOTICIAS INTERNACIONALES",Telesur
 http://181.225.96.101:8000/play/a02t/index.m3u8
-#EXTINF:-1 group-title="33 - NOTICIAS INTERNACIONALES",Telesur
+#EXTINF:-1 group-title="32 - NOTICIAS INTERNACIONALES",Telesur
 http://181.225.96.102:8000/play/a02t/index.m3u8
-#EXTINF:-1 group-title="33 - NOTICIAS INTERNACIONALES",Canal del Congreso
+#EXTINF:-1 group-title="32 - NOTICIAS INTERNACIONALES",Canal del Congreso
 http://181.225.96.99:8000/play/a07z/index.m3u8
-#EXTINF:-1 group-title="33 - NOTICIAS INTERNACIONALES",Canal del Congreso
+#EXTINF:-1 group-title="32 - NOTICIAS INTERNACIONALES",Canal del Congreso
 http://181.225.96.100:8000/play/a07z/index.m3u8
-#EXTINF:-1 group-title="33 - NOTICIAS INTERNACIONALES",Canal del Congreso
+#EXTINF:-1 group-title="32 - NOTICIAS INTERNACIONALES",Canal del Congreso
 http://181.225.96.98:8000/play/a07z/index.m3u8
-#EXTINF:-1 group-title="33 - NOTICIAS INTERNACIONALES",Canal del Congreso
+#EXTINF:-1 group-title="32 - NOTICIAS INTERNACIONALES",Canal del Congreso
 http://181.225.96.101:8000/play/a07z/index.m3u8
-#EXTINF:-1 group-title="33 - NOTICIAS INTERNACIONALES",Canal del Congreso
+#EXTINF:-1 group-title="32 - NOTICIAS INTERNACIONALES",Canal del Congreso
 http://181.225.96.102:8000/play/a07z/index.m3u8
-#EXTINF:-1 tvg-id="addonlatam-canal-canal-imagen-television-mx" tvg-name="Imagen TV" tvg-logo="https://raw.githubusercontent.com/Droydr13/Addon-Latam-TV/main/logos/addonlatam-canal-canal-imagen-television-mx.png?v=6b94453e" group-title="33 - NOTICIAS INTERNACIONALES",Imagen TV
+#EXTINF:-1 tvg-id="addonlatam-canal-canal-imagen-television-mx" tvg-name="Imagen TV" tvg-logo="https://raw.githubusercontent.com/Droydr13/Addon-Latam-TV/main/logos/addonlatam-canal-canal-imagen-television-mx.png?v=6b94453e" group-title="32 - NOTICIAS INTERNACIONALES",Imagen TV
 https://stream.ads.ottera.tv/playlist.m3u8?network_id=6149
-#EXTINF:-1 tvg-id="addonlatam-canal-canal-adn-40-sv" tvg-name="ADN40" tvg-logo="https://raw.githubusercontent.com/Droydr13/Addon-Latam-TV/main/logos/addonlatam-canal-canal-adn-40-sv.png?v=6b94453e" group-title="33 - NOTICIAS INTERNACIONALES",ADN40
+#EXTINF:-1 tvg-id="addonlatam-canal-canal-adn-40-sv" tvg-name="ADN40" tvg-logo="https://raw.githubusercontent.com/Droydr13/Addon-Latam-TV/main/logos/addonlatam-canal-canal-adn-40-sv.png?v=6b94453e" group-title="32 - NOTICIAS INTERNACIONALES",ADN40
 https://mdstrm.com/live-stream-playlist/60b578b060947317de7b57ac.m3u8
-#EXTINF:-1 tvg-id="addonlatam-canal-canal-adn-40-sv" tvg-name="ADN40 OP2" tvg-logo="https://raw.githubusercontent.com/Droydr13/Addon-Latam-TV/main/logos/addonlatam-canal-canal-adn-40-sv.png?v=6b94453e" group-title="33 - NOTICIAS INTERNACIONALES",ADN40 OP2
+#EXTINF:-1 tvg-id="addonlatam-canal-canal-adn-40-sv" tvg-name="ADN40 OP2" tvg-logo="https://raw.githubusercontent.com/Droydr13/Addon-Latam-TV/main/logos/addonlatam-canal-canal-adn-40-sv.png?v=6b94453e" group-title="32 - NOTICIAS INTERNACIONALES",ADN40 OP2
 https://mdstrm.com/live-stream-playlist/60b578b060947317de7b57ac.m3u8?PlaylistM3UCL
-#EXTINF:-1 tvg-id="addonlatam-canal-canal-cnn-en-espanol-sv" tvg-name="CNN EspaÃ±ol" tvg-logo="https://raw.githubusercontent.com/Droydr13/Addon-Latam-TV/main/logos/addonlatam-canal-canal-cnn-en-espanol-sv.png?v=6b94453e" group-title="33 - NOTICIAS INTERNACIONALES",CNN EspaÃ±ol
+#EXTINF:-1 tvg-id="addonlatam-canal-canal-cnn-en-espanol-sv" tvg-name="CNN EspaÃ±ol" tvg-logo="https://raw.githubusercontent.com/Droydr13/Addon-Latam-TV/main/logos/addonlatam-canal-canal-cnn-en-espanol-sv.png?v=6b94453e" group-title="32 - NOTICIAS INTERNACIONALES",CNN EspaÃ±ol
 http://181.224.255.210:8001/play/a0q1/index.m3u8?hls
-#EXTINF:-1 tvg-id="addonlatam-canal-canal-cnn-en-espanol-sv" tvg-name="CNN EspaÃ±ol OP3" tvg-logo="https://raw.githubusercontent.com/Droydr13/Addon-Latam-TV/main/logos/addonlatam-canal-canal-cnn-en-espanol-sv.png?v=6b94453e" group-title="33 - NOTICIAS INTERNACIONALES",CNN EspaÃ±ol OP3
+#EXTINF:-1 tvg-id="addonlatam-canal-canal-cnn-en-espanol-sv" tvg-name="CNN EspaÃ±ol OP3" tvg-logo="https://raw.githubusercontent.com/Droydr13/Addon-Latam-TV/main/logos/addonlatam-canal-canal-cnn-en-espanol-sv.png?v=6b94453e" group-title="32 - NOTICIAS INTERNACIONALES",CNN EspaÃ±ol OP3
 http://190.60.45.197:2222/play/a030/index.m3u8?hls
-#EXTINF:-1 tvg-id="addonlatam-canal-canal-cnn-en-espanol-sv" tvg-name="CNN EspaÃ±ol OP4" tvg-logo="https://raw.githubusercontent.com/Droydr13/Addon-Latam-TV/main/logos/addonlatam-canal-canal-cnn-en-espanol-sv.png?v=6b94453e" group-title="33 - NOTICIAS INTERNACIONALES",CNN EspaÃ±ol OP4
+#EXTINF:-1 tvg-id="addonlatam-canal-canal-cnn-en-espanol-sv" tvg-name="CNN EspaÃ±ol OP4" tvg-logo="https://raw.githubusercontent.com/Droydr13/Addon-Latam-TV/main/logos/addonlatam-canal-canal-cnn-en-espanol-sv.png?v=6b94453e" group-title="32 - NOTICIAS INTERNACIONALES",CNN EspaÃ±ol OP4
 http://181.119.185.32:8000/play/a01k/index.m3u8?hls
-#EXTINF:-1 tvg-id="addonlatam-canal-canal-cnn-internacional-sv" tvg-name="CNN Internacional" tvg-logo="https://raw.githubusercontent.com/Droydr13/Addon-Latam-TV/main/logos/addonlatam-canal-canal-cnn-internacional-sv.png?v=6b94453e" group-title="33 - NOTICIAS INTERNACIONALES",CNN Internacional
+#EXTINF:-1 tvg-id="addonlatam-canal-canal-cnn-internacional-sv" tvg-name="CNN Internacional" tvg-logo="https://raw.githubusercontent.com/Droydr13/Addon-Latam-TV/main/logos/addonlatam-canal-canal-cnn-internacional-sv.png?v=6b94453e" group-title="32 - NOTICIAS INTERNACIONALES",CNN Internacional
 http://181.224.255.210:8001/play/a0px/index.m3u8?hls
-#EXTINF:-1 tvg-id="addonlatam-canal-canal-tv4-noticias-sv" tvg-name="TV4 Noticias MÃ©xico" tvg-logo="https://raw.githubusercontent.com/Droydr13/Addon-Latam-TV/main/logos/addonlatam-canal-canal-tv4-noticias-sv.png?v=6b94453e" group-title="33 - NOTICIAS INTERNACIONALES",TV4 Noticias MÃ©xico
+#EXTINF:-1 tvg-id="addonlatam-canal-canal-tv4-noticias-sv" tvg-name="TV4 Noticias MÃ©xico" tvg-logo="https://raw.githubusercontent.com/Droydr13/Addon-Latam-TV/main/logos/addonlatam-canal-canal-tv4-noticias-sv.png?v=6b94453e" group-title="32 - NOTICIAS INTERNACIONALES",TV4 Noticias MÃ©xico
 https://5ca3e84a76d30.streamlock.net/tv4/smil:tv4.smil/playlist.m3u8?PlaylistM3UCL
-#EXTINF:-1 tvg-id="addonlatam-canal-canal-amx-noticias-sv" tvg-name="AMX Noticias MÃ©xico" tvg-logo="https://raw.githubusercontent.com/Droydr13/Addon-Latam-TV/main/logos/addonlatam-canal-canal-amx-noticias-sv.png?v=6b94453e" group-title="33 - NOTICIAS INTERNACIONALES",AMX Noticias MÃ©xico
+#EXTINF:-1 tvg-id="addonlatam-canal-canal-amx-noticias-sv" tvg-name="AMX Noticias MÃ©xico" tvg-logo="https://raw.githubusercontent.com/Droydr13/Addon-Latam-TV/main/logos/addonlatam-canal-canal-amx-noticias-sv.png?v=6b94453e" group-title="32 - NOTICIAS INTERNACIONALES",AMX Noticias MÃ©xico
 https://5e50264bd6766.streamlock.net/mexiquense2/videomexiquense2/playlist.m3u8?PlaylistM3UCL
-#EXTINF:-1 tvg-id="addonlatam-canal-canal-66-el-canal-de-las-noticias-sv" tvg-name="Canal 66 de las Noticias MÃ©xico" tvg-logo="https://raw.githubusercontent.com/Droydr13/Addon-Latam-TV/main/logos/addonlatam-canal-canal-66-el-canal-de-las-noticias-sv.png?v=6b94453e" group-title="33 - NOTICIAS INTERNACIONALES",Canal 66 de las Noticias MÃ©xico
+#EXTINF:-1 tvg-id="addonlatam-canal-canal-66-el-canal-de-las-noticias-sv" tvg-name="Canal 66 de las Noticias MÃ©xico" tvg-logo="https://raw.githubusercontent.com/Droydr13/Addon-Latam-TV/main/logos/addonlatam-canal-canal-66-el-canal-de-las-noticias-sv.png?v=6b94453e" group-title="32 - NOTICIAS INTERNACIONALES",Canal 66 de las Noticias MÃ©xico
 https://60417ddeaf0d9.streamlock.net:443/canal66/smil:canal66.smil/playlist.m3u8?PlaylistM3UCL
-#EXTINF:-1 tvg-id="addonlatam-canal-canal-atacama-noticias-tv-sv" tvg-name="Atacama Noticias TV" tvg-logo="https://raw.githubusercontent.com/Droydr13/Addon-Latam-TV/main/logos/addonlatam-canal-canal-atacama-noticias-tv-sv.png?v=6b94453e" group-title="33 - NOTICIAS INTERNACIONALES",Atacama Noticias TV
+#EXTINF:-1 tvg-id="addonlatam-canal-canal-atacama-noticias-tv-sv" tvg-name="Atacama Noticias TV" tvg-logo="https://raw.githubusercontent.com/Droydr13/Addon-Latam-TV/main/logos/addonlatam-canal-canal-atacama-noticias-tv-sv.png?v=6b94453e" group-title="32 - NOTICIAS INTERNACIONALES",Atacama Noticias TV
 https://v2.tustreaming.cl/atacamanoticias/index.m3u8?PlaylistM3UCL
-#EXTINF:-1 tvg-id="addonlatam-canal-canal-del-congreso-sv" tvg-name="Canal del Congreso" tvg-logo="https://raw.githubusercontent.com/Droydr13/Addon-Latam-TV/main/logos/addonlatam-canal-canal-del-congreso-sv.png?v=6b94453e" group-title="33 - NOTICIAS INTERNACIONALES",Canal del Congreso
+#EXTINF:-1 tvg-id="addonlatam-canal-canal-del-congreso-sv" tvg-name="Canal del Congreso" tvg-logo="https://raw.githubusercontent.com/Droydr13/Addon-Latam-TV/main/logos/addonlatam-canal-canal-del-congreso-sv.png?v=6b94453e" group-title="32 - NOTICIAS INTERNACIONALES",Canal del Congreso
 http://190.60.45.197:2222/play/a03i/index.m3u8?hls
-#EXTINF:-1 tvg-logo="https://graph.facebook.com/cocinafamiliarjr/picture?width=200&height=200" group-title="34 - COCINA Y HOGAR",Cocina Familiar (La Rioja)
+#EXTINF:-1 tvg-logo="https://graph.facebook.com/cocinafamiliarjr/picture?width=200&height=200" group-title="33 - COCINA Y HOGAR",Cocina Familiar (La Rioja)
 https://stream-us-east-1.getpublica.com/playlist.m3u8?network_id=16114
-#EXTINF:-1 tvg-id="addonlatam-canal-canal-elgourmet-sv" tvg-name="El Gourmet" tvg-logo="https://raw.githubusercontent.com/Droydr13/Addon-Latam-TV/main/logos/addonlatam-canal-canal-elgourmet-sv.png?v=6b94453e" group-title="34 - COCINA Y HOGAR",El Gourmet
+#EXTINF:-1 tvg-id="addonlatam-canal-canal-elgourmet-sv" tvg-name="El Gourmet" tvg-logo="https://raw.githubusercontent.com/Droydr13/Addon-Latam-TV/main/logos/addonlatam-canal-canal-elgourmet-sv.png?v=6b94453e" group-title="33 - COCINA Y HOGAR",El Gourmet
 http://181.224.255.210:8001/play/a0ex/index.m3u8?hls
-#EXTINF:-1 tvg-id="addonlatam-canal-canal-food-network-sv" tvg-name="Food Network" tvg-logo="https://raw.githubusercontent.com/Droydr13/Addon-Latam-TV/main/logos/addonlatam-canal-canal-food-network-sv.png?v=6b94453e" group-title="34 - COCINA Y HOGAR",Food Network
+#EXTINF:-1 tvg-id="addonlatam-canal-canal-food-network-sv" tvg-name="Food Network" tvg-logo="https://raw.githubusercontent.com/Droydr13/Addon-Latam-TV/main/logos/addonlatam-canal-canal-food-network-sv.png?v=6b94453e" group-title="33 - COCINA Y HOGAR",Food Network
 http://181.224.255.210:8001/play/a0om/index.m3u8?hls
-#EXTINF:-1 tvg-id="addonlatam-canal-canal-hgtv-sv" tvg-name="HGTV OP2" tvg-logo="https://raw.githubusercontent.com/Droydr13/Addon-Latam-TV/main/logos/addonlatam-canal-canal-hgtv-sv.png?v=6b94453e" group-title="34 - COCINA Y HOGAR",HGTV OP2
+#EXTINF:-1 tvg-id="addonlatam-canal-canal-hgtv-sv" tvg-name="HGTV OP2" tvg-logo="https://raw.githubusercontent.com/Droydr13/Addon-Latam-TV/main/logos/addonlatam-canal-canal-hgtv-sv.png?v=6b94453e" group-title="33 - COCINA Y HOGAR",HGTV OP2
 http://181.224.255.210:8001/play/a0mp/index.m3u8?hls
-#EXTINF:-1 tvg-id="addonlatam-canal-canal-home-health-sv" tvg-name="Home & Health OP2" tvg-logo="https://raw.githubusercontent.com/Droydr13/Addon-Latam-TV/main/logos/addonlatam-canal-canal-home-health-sv.png?v=6b94453e" group-title="34 - COCINA Y HOGAR",Home & Health OP2
+#EXTINF:-1 tvg-id="addonlatam-canal-canal-home-health-sv" tvg-name="Home & Health OP2" tvg-logo="https://raw.githubusercontent.com/Droydr13/Addon-Latam-TV/main/logos/addonlatam-canal-canal-home-health-sv.png?v=6b94453e" group-title="33 - COCINA Y HOGAR",Home & Health OP2
 http://181.224.255.210:8001/play/a0st/index.m3u8?hls
-#EXTINF:-1 group-title="34 - COCINA Y HOGAR",El Gourmet HD
+#EXTINF:-1 group-title="33 - COCINA Y HOGAR",El Gourmet HD
 http://181.225.96.99:8000/play/a065/index.m3u8
-#EXTINF:-1 group-title="34 - COCINA Y HOGAR",El Gourmet HD
+#EXTINF:-1 group-title="33 - COCINA Y HOGAR",El Gourmet HD
 http://181.225.96.100:8000/play/a065/index.m3u8
-#EXTINF:-1 group-title="34 - COCINA Y HOGAR",El Gourmet HD
+#EXTINF:-1 group-title="33 - COCINA Y HOGAR",El Gourmet HD
 http://181.225.96.98:8000/play/a065/index.m3u8
-#EXTINF:-1 group-title="34 - COCINA Y HOGAR",El Gourmet HD
+#EXTINF:-1 group-title="33 - COCINA Y HOGAR",El Gourmet HD
 http://181.225.96.101:8000/play/a065/index.m3u8
-#EXTINF:-1 group-title="34 - COCINA Y HOGAR",El Gourmet HD
+#EXTINF:-1 group-title="33 - COCINA Y HOGAR",El Gourmet HD
 http://181.225.96.102:8000/play/a065/index.m3u8
-#EXTINF:-1 group-title="34 - COCINA Y HOGAR",Food Network
+#EXTINF:-1 group-title="33 - COCINA Y HOGAR",Food Network
 http://181.225.96.99:8000/play/a05y/index.m3u8
-#EXTINF:-1 group-title="34 - COCINA Y HOGAR",Food Network
+#EXTINF:-1 group-title="33 - COCINA Y HOGAR",Food Network
 http://181.225.96.100:8000/play/a05y/index.m3u8
-#EXTINF:-1 group-title="34 - COCINA Y HOGAR",Food Network
+#EXTINF:-1 group-title="33 - COCINA Y HOGAR",Food Network
 http://181.225.96.98:8000/play/a05y/index.m3u8
-#EXTINF:-1 group-title="34 - COCINA Y HOGAR",Food Network
+#EXTINF:-1 group-title="33 - COCINA Y HOGAR",Food Network
 http://181.225.96.101:8000/play/a05y/index.m3u8
-#EXTINF:-1 group-title="34 - COCINA Y HOGAR",Food Network
+#EXTINF:-1 group-title="33 - COCINA Y HOGAR",Food Network
 http://181.225.96.102:8000/play/a05y/index.m3u8
-#EXTINF:-1 group-title="34 - COCINA Y HOGAR",FOOD NETWORK HD
+#EXTINF:-1 group-title="33 - COCINA Y HOGAR",FOOD NETWORK HD
 http://181.225.190.242:8000/play/a01t
-#EXTINF:-1 group-title="34 - COCINA Y HOGAR",HGTV HD
+#EXTINF:-1 group-title="33 - COCINA Y HOGAR",HGTV HD
 http://181.225.190.242:8000/play/a020
-#EXTINF:-1 group-title="34 - COCINA Y HOGAR",HOGARTV HD
+#EXTINF:-1 group-title="33 - COCINA Y HOGAR",HOGARTV HD
 http://181.225.190.242:8000/play/a024
-#EXTINF:-1 group-title="34 - COCINA Y HOGAR",Home & Health HD
+#EXTINF:-1 group-title="33 - COCINA Y HOGAR",Home & Health HD
 http://181.225.96.99:8000/play/a03p/index.m3u8
-#EXTINF:-1 group-title="34 - COCINA Y HOGAR",Home & Health HD
+#EXTINF:-1 group-title="33 - COCINA Y HOGAR",Home & Health HD
 http://181.225.96.100:8000/play/a03p/index.m3u8
-#EXTINF:-1 group-title="34 - COCINA Y HOGAR",Home & Health HD
+#EXTINF:-1 group-title="33 - COCINA Y HOGAR",Home & Health HD
 http://181.225.96.98:8000/play/a03p/index.m3u8
-#EXTINF:-1 group-title="34 - COCINA Y HOGAR",Home & Health HD
+#EXTINF:-1 group-title="33 - COCINA Y HOGAR",Home & Health HD
 http://181.225.96.101:8000/play/a03p/index.m3u8
-#EXTINF:-1 group-title="34 - COCINA Y HOGAR",Home & Health HD
+#EXTINF:-1 group-title="33 - COCINA Y HOGAR",Home & Health HD
 http://181.225.96.102:8000/play/a03p/index.m3u8
-#EXTINF:-1 tvg-logo="https://i.imgur.com/Vortgm7.png" group-title="35 - HISTORIA Y CULTURA", DÃ©jate de Historias TV (Nacional)
+#EXTINF:-1 tvg-logo="https://i.imgur.com/Vortgm7.png" group-title="34 - HISTORIA Y CULTURA", DÃ©jate de Historias TV (Nacional)
 https://limited44.todostreaming.es/live/dejatedeh-livestream.m3u8
-#EXTINF:-1 group-title="35 - HISTORIA Y CULTURA",HISTORY
+#EXTINF:-1 group-title="34 - HISTORIA Y CULTURA",HISTORY
 http://181.225.190.242:8000/play/a022
-#EXTINF:-1 group-title="35 - HISTORIA Y CULTURA",History 2
+#EXTINF:-1 group-title="34 - HISTORIA Y CULTURA",History 2
 http://181.225.96.99:8000/play/a07h/index.m3u8
-#EXTINF:-1 group-title="35 - HISTORIA Y CULTURA",History 2
+#EXTINF:-1 group-title="34 - HISTORIA Y CULTURA",History 2
 http://181.225.96.100:8000/play/a07h/index.m3u8
-#EXTINF:-1 group-title="35 - HISTORIA Y CULTURA",History 2
+#EXTINF:-1 group-title="34 - HISTORIA Y CULTURA",History 2
 http://181.225.96.98:8000/play/a07h/index.m3u8
-#EXTINF:-1 group-title="35 - HISTORIA Y CULTURA",History 2
+#EXTINF:-1 group-title="34 - HISTORIA Y CULTURA",History 2
 http://181.225.96.101:8000/play/a07h/index.m3u8
-#EXTINF:-1 group-title="35 - HISTORIA Y CULTURA",History 2
+#EXTINF:-1 group-title="34 - HISTORIA Y CULTURA",History 2
 http://181.225.96.102:8000/play/a07h/index.m3u8
-#EXTINF:-1 group-title="35 - HISTORIA Y CULTURA",HISTORY 2
+#EXTINF:-1 group-title="34 - HISTORIA Y CULTURA",HISTORY 2
 http://181.225.190.242:8000/play/a023
-#EXTINF:-1 tvg-logo="https://upload.wikimedia.org/wikipedia/commons/thumb/0/01/History_%282021%29.svg/500px-History_%282021%29.svg.png" group-title="35 - HISTORIA Y CULTURA",History Channel HD
+#EXTINF:-1 tvg-logo="https://upload.wikimedia.org/wikipedia/commons/thumb/0/01/History_%282021%29.svg/500px-History_%282021%29.svg.png" group-title="34 - HISTORIA Y CULTURA",History Channel HD
 http://181.225.96.99:8000/play/a06v/index.m3u8
-#EXTINF:-1 tvg-logo="https://upload.wikimedia.org/wikipedia/commons/thumb/0/01/History_%282021%29.svg/500px-History_%282021%29.svg.png" group-title="35 - HISTORIA Y CULTURA",History Channel HD
+#EXTINF:-1 tvg-logo="https://upload.wikimedia.org/wikipedia/commons/thumb/0/01/History_%282021%29.svg/500px-History_%282021%29.svg.png" group-title="34 - HISTORIA Y CULTURA",History Channel HD
 http://181.225.96.100:8000/play/a06v/index.m3u8
-#EXTINF:-1 tvg-logo="https://upload.wikimedia.org/wikipedia/commons/thumb/0/01/History_%282021%29.svg/500px-History_%282021%29.svg.png" group-title="35 - HISTORIA Y CULTURA",History Channel HD
+#EXTINF:-1 tvg-logo="https://upload.wikimedia.org/wikipedia/commons/thumb/0/01/History_%282021%29.svg/500px-History_%282021%29.svg.png" group-title="34 - HISTORIA Y CULTURA",History Channel HD
 http://181.225.96.98:8000/play/a06v/index.m3u8
-#EXTINF:-1 tvg-logo="https://upload.wikimedia.org/wikipedia/commons/thumb/0/01/History_%282021%29.svg/500px-History_%282021%29.svg.png" group-title="35 - HISTORIA Y CULTURA",History Channel HD
+#EXTINF:-1 tvg-logo="https://upload.wikimedia.org/wikipedia/commons/thumb/0/01/History_%282021%29.svg/500px-History_%282021%29.svg.png" group-title="34 - HISTORIA Y CULTURA",History Channel HD
 http://181.225.96.101:8000/play/a06v/index.m3u8
-#EXTINF:-1 tvg-logo="https://upload.wikimedia.org/wikipedia/commons/thumb/0/01/History_%282021%29.svg/500px-History_%282021%29.svg.png" group-title="35 - HISTORIA Y CULTURA",History Channel HD
+#EXTINF:-1 tvg-logo="https://upload.wikimedia.org/wikipedia/commons/thumb/0/01/History_%282021%29.svg/500px-History_%282021%29.svg.png" group-title="34 - HISTORIA Y CULTURA",History Channel HD
 http://181.225.96.102:8000/play/a06v/index.m3u8
-#EXTINF:-1 tvg-logo="https://upload.wikimedia.org/wikipedia/commons/thumb/0/01/History_%282021%29.svg/500px-History_%282021%29.svg.png" group-title="35 - HISTORIA Y CULTURA",History Channel HD
+#EXTINF:-1 tvg-logo="https://upload.wikimedia.org/wikipedia/commons/thumb/0/01/History_%282021%29.svg/500px-History_%282021%29.svg.png" group-title="34 - HISTORIA Y CULTURA",History Channel HD
 http://181.119.177.253:8000/play/a020/index.m3u8
-#EXTINF:-1 tvg-logo="https://upload.wikimedia.org/wikipedia/commons/thumb/0/01/History_%282021%29.svg/500px-History_%282021%29.svg.png" group-title="35 - HISTORIA Y CULTURA",History Channel SD [Opc.2]
+#EXTINF:-1 tvg-logo="https://upload.wikimedia.org/wikipedia/commons/thumb/0/01/History_%282021%29.svg/500px-History_%282021%29.svg.png" group-title="34 - HISTORIA Y CULTURA",History Channel SD [Opc.2]
 http://186.33.47.113:8000/play/a08d/index.m3u8
-#EXTINF:-1 tvg-logo="https://upload.wikimedia.org/wikipedia/commons/thumb/0/01/History_%282021%29.svg/500px-History_%282021%29.svg.png" group-title="35 - HISTORIA Y CULTURA",History Channel SD [Opc.3]
+#EXTINF:-1 tvg-logo="https://upload.wikimedia.org/wikipedia/commons/thumb/0/01/History_%282021%29.svg/500px-History_%282021%29.svg.png" group-title="34 - HISTORIA Y CULTURA",History Channel SD [Opc.3]
 http://201.174.175.3:8000/play/a0ra/index.m3u8?hls
-#EXTINF:-1 tvg-logo="https://upload.wikimedia.org/wikipedia/commons/thumb/c/c9/History2_logo_%282022%29.svg/500px-History2_logo_%282022%29.svg.png" group-title="35 - HISTORIA Y CULTURA",H2 HD [Opc.3]
+#EXTINF:-1 tvg-logo="https://upload.wikimedia.org/wikipedia/commons/thumb/c/c9/History2_logo_%282022%29.svg/500px-History2_logo_%282022%29.svg.png" group-title="34 - HISTORIA Y CULTURA",H2 HD [Opc.3]
 http://186.148.196.100:8000/play/a00x
-#EXTINF:-1 tvg-id="addonlatam-canal-canal-history-2-mexico-mx" tvg-name="History 2 OP2" tvg-logo="https://raw.githubusercontent.com/Droydr13/Addon-Latam-TV/main/logos/addonlatam-canal-canal-history-2-mexico-mx.png?v=6b94453e" group-title="35 - HISTORIA Y CULTURA",History 2 OP2
+#EXTINF:-1 tvg-id="addonlatam-canal-canal-history-2-mexico-mx" tvg-name="History 2 OP2" tvg-logo="https://raw.githubusercontent.com/Droydr13/Addon-Latam-TV/main/logos/addonlatam-canal-canal-history-2-mexico-mx.png?v=6b94453e" group-title="34 - HISTORIA Y CULTURA",History 2 OP2
 http://181.224.255.210:8001/play/a0qh/index.m3u8?hls
-#EXTINF:-1 tvg-id="addonlatam-canal-canal-history-channel" tvg-name="History OP2" tvg-logo="https://raw.githubusercontent.com/Droydr13/Addon-Latam-TV/main/logos/addonlatam-canal-canal-history-channel.png?v=6b94453e" group-title="35 - HISTORIA Y CULTURA",History OP2
+#EXTINF:-1 tvg-id="addonlatam-canal-canal-history-channel" tvg-name="History OP2" tvg-logo="https://raw.githubusercontent.com/Droydr13/Addon-Latam-TV/main/logos/addonlatam-canal-canal-history-channel.png?v=6b94453e" group-title="34 - HISTORIA Y CULTURA",History OP2
 http://181.119.185.32:8000/play/a011/index.m3u8?hls
-#EXTINF:-1 tvg-id="addonlatam-canal-canal-history-channel" tvg-name="History OP4" tvg-logo="https://raw.githubusercontent.com/Droydr13/Addon-Latam-TV/main/logos/addonlatam-canal-canal-history-channel.png?v=6b94453e" group-title="35 - HISTORIA Y CULTURA",History OP4
+#EXTINF:-1 tvg-id="addonlatam-canal-canal-history-channel" tvg-name="History OP4" tvg-logo="https://raw.githubusercontent.com/Droydr13/Addon-Latam-TV/main/logos/addonlatam-canal-canal-history-channel.png?v=6b94453e" group-title="34 - HISTORIA Y CULTURA",History OP4
 http://181.224.255.210:8001/play/a0m1/index.m3u8?hls
-#EXTINF:-1 tvg-id="addonlatam-canal-canal-history-channel" tvg-name="History OP5" tvg-logo="https://raw.githubusercontent.com/Droydr13/Addon-Latam-TV/main/logos/addonlatam-canal-canal-history-channel.png?v=6b94453e" group-title="35 - HISTORIA Y CULTURA",History OP5
+#EXTINF:-1 tvg-id="addonlatam-canal-canal-history-channel" tvg-name="History OP5" tvg-logo="https://raw.githubusercontent.com/Droydr13/Addon-Latam-TV/main/logos/addonlatam-canal-canal-history-channel.png?v=6b94453e" group-title="34 - HISTORIA Y CULTURA",History OP5
 http://190.60.45.197:2222/play/a0ge/index.m3u8?hls
-#EXTINF:-1 tvg-id="" tvg-name="History" tvg-logo="http://108.175.13.7/logo/8a1eecdda27d23d045d867a1.png" group-title="35 - HISTORIA Y CULTURA",🟢 P3 - History
+#EXTINF:-1 tvg-id="" tvg-name="History" tvg-logo="http://108.175.13.7/logo/8a1eecdda27d23d045d867a1.png" group-title="34 - HISTORIA Y CULTURA",🟢 P3 - History
 http://108.175.13.7/live/8cc3580e-7f08-460b-949b-d9044f41d581/c5093731811d9a4a/index.m3u8
-#EXTINF:-1 tvg-id="" tvg-name="History 2" tvg-logo="http://108.175.13.7/logo/8768cc2b697fd3db8604f7e6.png" group-title="35 - HISTORIA Y CULTURA",🟢 P3 - History 2
+#EXTINF:-1 tvg-id="" tvg-name="History 2" tvg-logo="http://108.175.13.7/logo/8768cc2b697fd3db8604f7e6.png" group-title="34 - HISTORIA Y CULTURA",🟢 P3 - History 2
 http://108.175.13.7/live/8cc3580e-7f08-460b-949b-d9044f41d581/743ad9452a9e72ab/index.m3u8
-#EXTINF:-1 tvg-id="addonlatam-canal-canal-love-nature-sv" tvg-name="Love Nature" tvg-logo="https://raw.githubusercontent.com/Droydr13/Addon-Latam-TV/main/logos/addonlatam-canal-canal-love-nature-sv.png?v=6b94453e" group-title="36 - NATURALEZA Y ANIMALES",Love Nature
+#EXTINF:-1 tvg-id="addonlatam-canal-canal-love-nature-sv" tvg-name="Love Nature" tvg-logo="https://raw.githubusercontent.com/Droydr13/Addon-Latam-TV/main/logos/addonlatam-canal-canal-love-nature-sv.png?v=6b94453e" group-title="35 - NATURALEZA Y ANIMALES",Love Nature
 http://181.224.255.210:8001/play/a0sr/index.m3u8?hls
-#EXTINF:-1 tvg-logo="https://upload.wikimedia.org/wikipedia/commons/thumb/2/20/2018_Animal_Planet_logo.svg/960px-2018_Animal_Planet_logo.svg.png" group-title="36 - NATURALEZA Y ANIMALES",Animal Planet
+#EXTINF:-1 tvg-logo="https://upload.wikimedia.org/wikipedia/commons/thumb/2/20/2018_Animal_Planet_logo.svg/960px-2018_Animal_Planet_logo.svg.png" group-title="35 - NATURALEZA Y ANIMALES",Animal Planet
 http://181.225.96.99:8000/play/a06t/index.m3u8
-#EXTINF:-1 tvg-logo="https://upload.wikimedia.org/wikipedia/commons/thumb/2/20/2018_Animal_Planet_logo.svg/960px-2018_Animal_Planet_logo.svg.png" group-title="36 - NATURALEZA Y ANIMALES",Animal Planet
+#EXTINF:-1 tvg-logo="https://upload.wikimedia.org/wikipedia/commons/thumb/2/20/2018_Animal_Planet_logo.svg/960px-2018_Animal_Planet_logo.svg.png" group-title="35 - NATURALEZA Y ANIMALES",Animal Planet
 http://181.225.96.100:8000/play/a06t/index.m3u8
-#EXTINF:-1 tvg-logo="https://upload.wikimedia.org/wikipedia/commons/thumb/2/20/2018_Animal_Planet_logo.svg/960px-2018_Animal_Planet_logo.svg.png" group-title="36 - NATURALEZA Y ANIMALES",Animal Planet
+#EXTINF:-1 tvg-logo="https://upload.wikimedia.org/wikipedia/commons/thumb/2/20/2018_Animal_Planet_logo.svg/960px-2018_Animal_Planet_logo.svg.png" group-title="35 - NATURALEZA Y ANIMALES",Animal Planet
 http://181.225.96.98:8000/play/a06t/index.m3u8
-#EXTINF:-1 tvg-logo="https://upload.wikimedia.org/wikipedia/commons/thumb/2/20/2018_Animal_Planet_logo.svg/960px-2018_Animal_Planet_logo.svg.png" group-title="36 - NATURALEZA Y ANIMALES",Animal Planet
+#EXTINF:-1 tvg-logo="https://upload.wikimedia.org/wikipedia/commons/thumb/2/20/2018_Animal_Planet_logo.svg/960px-2018_Animal_Planet_logo.svg.png" group-title="35 - NATURALEZA Y ANIMALES",Animal Planet
 http://181.225.96.101:8000/play/a06t/index.m3u8
-#EXTINF:-1 tvg-logo="https://upload.wikimedia.org/wikipedia/commons/thumb/2/20/2018_Animal_Planet_logo.svg/960px-2018_Animal_Planet_logo.svg.png" group-title="36 - NATURALEZA Y ANIMALES",Animal Planet
+#EXTINF:-1 tvg-logo="https://upload.wikimedia.org/wikipedia/commons/thumb/2/20/2018_Animal_Planet_logo.svg/960px-2018_Animal_Planet_logo.svg.png" group-title="35 - NATURALEZA Y ANIMALES",Animal Planet
 http://181.225.96.102:8000/play/a06t/index.m3u8
-#EXTINF:-1 tvg-logo="https://upload.wikimedia.org/wikipedia/commons/thumb/2/20/2018_Animal_Planet_logo.svg/960px-2018_Animal_Planet_logo.svg.png" group-title="36 - NATURALEZA Y ANIMALES",ANIMAL PLANET SD
+#EXTINF:-1 tvg-logo="https://upload.wikimedia.org/wikipedia/commons/thumb/2/20/2018_Animal_Planet_logo.svg/960px-2018_Animal_Planet_logo.svg.png" group-title="35 - NATURALEZA Y ANIMALES",ANIMAL PLANET SD
 http://181.225.190.242:8000/play/a003
-#EXTINF:-1 group-title="36 - NATURALEZA Y ANIMALES",LOVE NATURE HD
+#EXTINF:-1 group-title="35 - NATURALEZA Y ANIMALES",LOVE NATURE HD
 http://181.225.190.242:8000/play/a02a
-#EXTINF:-1 tvg-logo="https://upload.wikimedia.org/wikipedia/commons/thumb/2/20/2018_Animal_Planet_logo.svg/960px-2018_Animal_Planet_logo.svg.png" group-title="36 - NATURALEZA Y ANIMALES",Animal Planet HD [Opc.1]
+#EXTINF:-1 tvg-logo="https://upload.wikimedia.org/wikipedia/commons/thumb/2/20/2018_Animal_Planet_logo.svg/960px-2018_Animal_Planet_logo.svg.png" group-title="35 - NATURALEZA Y ANIMALES",Animal Planet HD [Opc.1]
 http://45.5.118.152:8000/play/a09l/index.m3u8
-#EXTINF:-1 tvg-logo="https://upload.wikimedia.org/wikipedia/commons/thumb/2/20/2018_Animal_Planet_logo.svg/960px-2018_Animal_Planet_logo.svg.png" group-title="36 - NATURALEZA Y ANIMALES",Animal Planet SD [Opc.3]
+#EXTINF:-1 tvg-logo="https://upload.wikimedia.org/wikipedia/commons/thumb/2/20/2018_Animal_Planet_logo.svg/960px-2018_Animal_Planet_logo.svg.png" group-title="35 - NATURALEZA Y ANIMALES",Animal Planet SD [Opc.3]
 http://190.61.101.11:7050/play/a07v/index.m3u8?hls
-#EXTINF:-1 tvg-id="addonlatam-canal-canal-animal-planet-mexico-mx" tvg-name="Animal Planet OP2" tvg-logo="https://raw.githubusercontent.com/Droydr13/Addon-Latam-TV/main/logos/addonlatam-canal-canal-animal-planet-mexico-mx.png?v=6b94453e" group-title="36 - NATURALEZA Y ANIMALES",Animal Planet OP2
+#EXTINF:-1 tvg-id="addonlatam-canal-canal-animal-planet-mexico-mx" tvg-name="Animal Planet OP2" tvg-logo="https://raw.githubusercontent.com/Droydr13/Addon-Latam-TV/main/logos/addonlatam-canal-canal-animal-planet-mexico-mx.png?v=6b94453e" group-title="35 - NATURALEZA Y ANIMALES",Animal Planet OP2
 http://181.119.185.32:8000/play/a01s/index.m3u8?hls
-#EXTINF:-1 tvg-id="addonlatam-canal-canal-animal-planet-mexico-mx" tvg-name="Animal Planet OP4" tvg-logo="https://raw.githubusercontent.com/Droydr13/Addon-Latam-TV/main/logos/addonlatam-canal-canal-animal-planet-mexico-mx.png?v=6b94453e" group-title="36 - NATURALEZA Y ANIMALES",Animal Planet OP4
+#EXTINF:-1 tvg-id="addonlatam-canal-canal-animal-planet-mexico-mx" tvg-name="Animal Planet OP4" tvg-logo="https://raw.githubusercontent.com/Droydr13/Addon-Latam-TV/main/logos/addonlatam-canal-canal-animal-planet-mexico-mx.png?v=6b94453e" group-title="35 - NATURALEZA Y ANIMALES",Animal Planet OP4
 http://181.224.255.210:8001/play/a0lz/index.m3u8?hls
-#EXTINF:-1 group-title="37 - RELIGIOSOS INTERNACIONALES",TELEVID HD
+#EXTINF:-1 group-title="36 - RELIGIOSOS INTERNACIONALES",TELEVID HD
 http://181.225.190.242:8000/play/a03d
-#EXTINF:-1 group-title="37 - RELIGIOSOS INTERNACIONALES",3ABN
+#EXTINF:-1 group-title="36 - RELIGIOSOS INTERNACIONALES",3ABN
 http://181.225.190.242:8000/play/a001
-#EXTINF:-1 group-title="37 - RELIGIOSOS INTERNACIONALES",AVIVAMIENTO
+#EXTINF:-1 group-title="36 - RELIGIOSOS INTERNACIONALES",AVIVAMIENTO
 http://181.225.190.242:8000/play/a004
-#EXTINF:-1 group-title="37 - RELIGIOSOS INTERNACIONALES",BETHEL HD
+#EXTINF:-1 group-title="36 - RELIGIOSOS INTERNACIONALES",BETHEL HD
 http://181.225.190.242:8000/play/a04r
-#EXTINF:-1 group-title="37 - RELIGIOSOS INTERNACIONALES",BETHEL TV
+#EXTINF:-1 group-title="36 - RELIGIOSOS INTERNACIONALES",BETHEL TV
 http://181.225.96.99:8000/play/a06r/index.m3u8
-#EXTINF:-1 group-title="37 - RELIGIOSOS INTERNACIONALES",BETHEL TV
+#EXTINF:-1 group-title="36 - RELIGIOSOS INTERNACIONALES",BETHEL TV
 http://181.225.96.100:8000/play/a06r/index.m3u8
-#EXTINF:-1 group-title="37 - RELIGIOSOS INTERNACIONALES",BETHEL TV
+#EXTINF:-1 group-title="36 - RELIGIOSOS INTERNACIONALES",BETHEL TV
 http://181.225.96.98:8000/play/a06r/index.m3u8
-#EXTINF:-1 group-title="37 - RELIGIOSOS INTERNACIONALES",BETHEL TV
+#EXTINF:-1 group-title="36 - RELIGIOSOS INTERNACIONALES",BETHEL TV
 http://181.225.96.101:8000/play/a06r/index.m3u8
-#EXTINF:-1 group-title="37 - RELIGIOSOS INTERNACIONALES",BETHEL TV
+#EXTINF:-1 group-title="36 - RELIGIOSOS INTERNACIONALES",BETHEL TV
 http://181.225.96.102:8000/play/a06r/index.m3u8
-#EXTINF:-1 group-title="37 - RELIGIOSOS INTERNACIONALES",CRISTO VISION
+#EXTINF:-1 group-title="36 - RELIGIOSOS INTERNACIONALES",CRISTO VISION
 http://181.225.96.99:8000/play/a058/index.m3u8
-#EXTINF:-1 group-title="37 - RELIGIOSOS INTERNACIONALES",CRISTO VISION
+#EXTINF:-1 group-title="36 - RELIGIOSOS INTERNACIONALES",CRISTO VISION
 http://181.225.96.100:8000/play/a058/index.m3u8
-#EXTINF:-1 group-title="37 - RELIGIOSOS INTERNACIONALES",CRISTO VISION
+#EXTINF:-1 group-title="36 - RELIGIOSOS INTERNACIONALES",CRISTO VISION
 http://181.225.96.98:8000/play/a058/index.m3u8
-#EXTINF:-1 group-title="37 - RELIGIOSOS INTERNACIONALES",CRISTO VISION
+#EXTINF:-1 group-title="36 - RELIGIOSOS INTERNACIONALES",CRISTO VISION
 http://181.225.96.101:8000/play/a058/index.m3u8
-#EXTINF:-1 group-title="37 - RELIGIOSOS INTERNACIONALES",CRISTO VISION
+#EXTINF:-1 group-title="36 - RELIGIOSOS INTERNACIONALES",CRISTO VISION
 http://181.225.96.102:8000/play/a058/index.m3u8
-#EXTINF:-1 group-title="37 - RELIGIOSOS INTERNACIONALES",CRISTOVISION SD
+#EXTINF:-1 group-title="36 - RELIGIOSOS INTERNACIONALES",CRISTOVISION SD
 http://181.225.190.242:8000/play/a014
-#EXTINF:-1 group-title="37 - RELIGIOSOS INTERNACIONALES",Enlace
+#EXTINF:-1 group-title="36 - RELIGIOSOS INTERNACIONALES",Enlace
 http://181.225.96.99:8000/play/a08l/index.m3u8
-#EXTINF:-1 group-title="37 - RELIGIOSOS INTERNACIONALES",Enlace
+#EXTINF:-1 group-title="36 - RELIGIOSOS INTERNACIONALES",Enlace
 http://181.225.96.100:8000/play/a08l/index.m3u8
-#EXTINF:-1 group-title="37 - RELIGIOSOS INTERNACIONALES",Enlace
+#EXTINF:-1 group-title="36 - RELIGIOSOS INTERNACIONALES",Enlace
 http://181.225.96.98:8000/play/a08l/index.m3u8
-#EXTINF:-1 group-title="37 - RELIGIOSOS INTERNACIONALES",Enlace
+#EXTINF:-1 group-title="36 - RELIGIOSOS INTERNACIONALES",Enlace
 http://181.225.96.101:8000/play/a08l/index.m3u8
-#EXTINF:-1 group-title="37 - RELIGIOSOS INTERNACIONALES",Enlace
+#EXTINF:-1 group-title="36 - RELIGIOSOS INTERNACIONALES",Enlace
 http://181.225.96.102:8000/play/a08l/index.m3u8
-#EXTINF:-1 group-title="37 - RELIGIOSOS INTERNACIONALES",ENLACE HD
+#EXTINF:-1 group-title="36 - RELIGIOSOS INTERNACIONALES",ENLACE HD
 http://181.225.190.242:8000/play/a01k
-#EXTINF:-1 group-title="37 - RELIGIOSOS INTERNACIONALES",EWTN
+#EXTINF:-1 group-title="36 - RELIGIOSOS INTERNACIONALES",EWTN
 http://181.225.96.99:8000/play/a05v/index.m3u8
-#EXTINF:-1 group-title="37 - RELIGIOSOS INTERNACIONALES",EWTN
+#EXTINF:-1 group-title="36 - RELIGIOSOS INTERNACIONALES",EWTN
 http://181.225.96.100:8000/play/a05v/index.m3u8
-#EXTINF:-1 group-title="37 - RELIGIOSOS INTERNACIONALES",EWTN
+#EXTINF:-1 group-title="36 - RELIGIOSOS INTERNACIONALES",EWTN
 http://181.225.96.98:8000/play/a05v/index.m3u8
-#EXTINF:-1 group-title="37 - RELIGIOSOS INTERNACIONALES",EWTN
+#EXTINF:-1 group-title="36 - RELIGIOSOS INTERNACIONALES",EWTN
 http://181.225.96.101:8000/play/a05v/index.m3u8
-#EXTINF:-1 group-title="37 - RELIGIOSOS INTERNACIONALES",EWTN
+#EXTINF:-1 group-title="36 - RELIGIOSOS INTERNACIONALES",EWTN
 http://181.225.96.102:8000/play/a05v/index.m3u8
-#EXTINF:-1 group-title="37 - RELIGIOSOS INTERNACIONALES",EWTN SD
+#EXTINF:-1 group-title="36 - RELIGIOSOS INTERNACIONALES",EWTN SD
 http://181.225.190.242:8000/play/a01s
-#EXTINF:-1 group-title="37 - RELIGIOSOS INTERNACIONALES",HOPE CHANNEL
+#EXTINF:-1 group-title="36 - RELIGIOSOS INTERNACIONALES",HOPE CHANNEL
 http://181.225.96.99:8000/play/a09m/index.m3u8
-#EXTINF:-1 group-title="37 - RELIGIOSOS INTERNACIONALES",HOPE CHANNEL
+#EXTINF:-1 group-title="36 - RELIGIOSOS INTERNACIONALES",HOPE CHANNEL
 http://181.225.96.100:8000/play/a09m/index.m3u8
-#EXTINF:-1 group-title="37 - RELIGIOSOS INTERNACIONALES",HOPE CHANNEL
+#EXTINF:-1 group-title="36 - RELIGIOSOS INTERNACIONALES",HOPE CHANNEL
 http://181.225.96.98:8000/play/a09m/index.m3u8
-#EXTINF:-1 group-title="37 - RELIGIOSOS INTERNACIONALES",HOPE CHANNEL
+#EXTINF:-1 group-title="36 - RELIGIOSOS INTERNACIONALES",HOPE CHANNEL
 http://181.225.96.101:8000/play/a09m/index.m3u8
-#EXTINF:-1 group-title="37 - RELIGIOSOS INTERNACIONALES",HOPE CHANNEL
+#EXTINF:-1 group-title="36 - RELIGIOSOS INTERNACIONALES",HOPE CHANNEL
 http://181.225.96.102:8000/play/a09m/index.m3u8
-#EXTINF:-1 group-title="37 - RELIGIOSOS INTERNACIONALES",MARIA VISION HD
+#EXTINF:-1 group-title="36 - RELIGIOSOS INTERNACIONALES",MARIA VISION HD
 http://181.225.190.242:8000/play/a02b
-#EXTINF:-1 group-title="37 - RELIGIOSOS INTERNACIONALES",TELEVID
+#EXTINF:-1 group-title="36 - RELIGIOSOS INTERNACIONALES",TELEVID
 http://181.225.96.99:8000/play/a09l/index.m3u8
-#EXTINF:-1 group-title="37 - RELIGIOSOS INTERNACIONALES",TELEVID
+#EXTINF:-1 group-title="36 - RELIGIOSOS INTERNACIONALES",TELEVID
 http://181.225.96.100:8000/play/a09l/index.m3u8
-#EXTINF:-1 group-title="37 - RELIGIOSOS INTERNACIONALES",TELEVID
+#EXTINF:-1 group-title="36 - RELIGIOSOS INTERNACIONALES",TELEVID
 http://181.225.96.98:8000/play/a09l/index.m3u8
-#EXTINF:-1 group-title="37 - RELIGIOSOS INTERNACIONALES",TELEVID
+#EXTINF:-1 group-title="36 - RELIGIOSOS INTERNACIONALES",TELEVID
 http://181.225.96.101:8000/play/a09l/index.m3u8
-#EXTINF:-1 group-title="37 - RELIGIOSOS INTERNACIONALES",TELEVID
+#EXTINF:-1 group-title="36 - RELIGIOSOS INTERNACIONALES",TELEVID
 http://181.225.96.102:8000/play/a09l/index.m3u8
-#EXTINF:-1 tvg-id="addonlatam-canal-canal-enlace-sv" tvg-name="Enlace" tvg-logo="https://raw.githubusercontent.com/Droydr13/Addon-Latam-TV/main/logos/addonlatam-canal-canal-enlace-sv.png?v=6b94453e" group-title="37 - RELIGIOSOS INTERNACIONALES",Enlace
+#EXTINF:-1 tvg-id="addonlatam-canal-canal-enlace-sv" tvg-name="Enlace" tvg-logo="https://raw.githubusercontent.com/Droydr13/Addon-Latam-TV/main/logos/addonlatam-canal-canal-enlace-sv.png?v=6b94453e" group-title="36 - RELIGIOSOS INTERNACIONALES",Enlace
 http://181.224.255.210:8001/play/a0q7/index.m3u8?hls
-#EXTINF:-1 tvg-id="addonlatam-canal-canal-htv-sv" tvg-name="HTV OP2" tvg-logo="https://raw.githubusercontent.com/Droydr13/Addon-Latam-TV/main/logos/addonlatam-canal-canal-htv-sv.png?v=6b94453e" group-title="38 - MÚSICA INTERNACIONAL",HTV OP2
+#EXTINF:-1 tvg-id="addonlatam-canal-canal-htv-sv" tvg-name="HTV OP2" tvg-logo="https://raw.githubusercontent.com/Droydr13/Addon-Latam-TV/main/logos/addonlatam-canal-canal-htv-sv.png?v=6b94453e" group-title="37 - MÚSICA INTERNACIONAL",HTV OP2
 http://181.119.185.32:8000/play/a01e/index.m3u8?hls
-#EXTINF:-1 tvg-logo="" group-title="38 - MÚSICA INTERNACIONAL",CCTV-Storm Music
+#EXTINF:-1 tvg-logo="" group-title="37 - MÚSICA INTERNACIONAL",CCTV-Storm Music
 http://38.75.136.137:98/gslb/dsdqpub/fyyy.m3u8?auth=testpub
-#EXTINF:-1 tvg-logo="https://i.ibb.co/PzznMmW1/Miami-TV-Music.png" group-title="38 - MÚSICA INTERNACIONAL",Miami TV Music
+#EXTINF:-1 tvg-logo="https://i.ibb.co/PzznMmW1/Miami-TV-Music.png" group-title="37 - MÚSICA INTERNACIONAL",Miami TV Music
 https://c234d2ca4266488cabe6eef411767d3b.mediatailor.us-east-2.amazonaws.com/v1/master/c3d3fd1c31fa281b88eab2cd253e2ca576b6628b/fast-Music/playlist.m3u8
-#EXTINF:-1 group-title="38 - MÚSICA INTERNACIONAL",BANDAMAX HD
+#EXTINF:-1 group-title="37 - MÚSICA INTERNACIONAL",BANDAMAX HD
 http://181.225.190.242:8000/play/a00c
-#EXTINF:-1 group-title="38 - MÚSICA INTERNACIONAL",HTV
+#EXTINF:-1 group-title="37 - MÚSICA INTERNACIONAL",HTV
 http://181.225.96.99:8000/play/a07j/index.m3u8
-#EXTINF:-1 group-title="38 - MÚSICA INTERNACIONAL",HTV
+#EXTINF:-1 group-title="37 - MÚSICA INTERNACIONAL",HTV
 http://181.225.96.100:8000/play/a07j/index.m3u8
-#EXTINF:-1 group-title="38 - MÚSICA INTERNACIONAL",HTV
+#EXTINF:-1 group-title="37 - MÚSICA INTERNACIONAL",HTV
 http://181.225.96.98:8000/play/a07j/index.m3u8
-#EXTINF:-1 group-title="38 - MÚSICA INTERNACIONAL",HTV
+#EXTINF:-1 group-title="37 - MÚSICA INTERNACIONAL",HTV
 http://181.225.96.101:8000/play/a07j/index.m3u8
-#EXTINF:-1 group-title="38 - MÚSICA INTERNACIONAL",HTV
+#EXTINF:-1 group-title="37 - MÚSICA INTERNACIONAL",HTV
 http://181.225.96.102:8000/play/a07j/index.m3u8
-#EXTINF:-1 group-title="38 - MÚSICA INTERNACIONAL",HTV SD
+#EXTINF:-1 group-title="37 - MÚSICA INTERNACIONAL",HTV SD
 http://181.225.190.242:8000/play/a025
-#EXTINF:-1 group-title="38 - MÚSICA INTERNACIONAL",MTV HD
+#EXTINF:-1 group-title="37 - MÚSICA INTERNACIONAL",MTV HD
 http://181.225.96.99:8000/play/a06f/index.m3u8
-#EXTINF:-1 group-title="38 - MÚSICA INTERNACIONAL",MTV HD
+#EXTINF:-1 group-title="37 - MÚSICA INTERNACIONAL",MTV HD
 http://181.225.96.100:8000/play/a06f/index.m3u8
-#EXTINF:-1 group-title="38 - MÚSICA INTERNACIONAL",MTV HD
+#EXTINF:-1 group-title="37 - MÚSICA INTERNACIONAL",MTV HD
 http://181.225.96.98:8000/play/a06f/index.m3u8
-#EXTINF:-1 group-title="38 - MÚSICA INTERNACIONAL",MTV HD
+#EXTINF:-1 group-title="37 - MÚSICA INTERNACIONAL",MTV HD
 http://181.225.96.101:8000/play/a06f/index.m3u8
-#EXTINF:-1 group-title="38 - MÚSICA INTERNACIONAL",MTV HD
+#EXTINF:-1 group-title="37 - MÚSICA INTERNACIONAL",MTV HD
 http://181.225.96.102:8000/play/a06f/index.m3u8
-#EXTINF:-1 group-title="38 - MÚSICA INTERNACIONAL",MTV SD
+#EXTINF:-1 group-title="37 - MÚSICA INTERNACIONAL",MTV SD
 http://181.225.190.242:8000/play/a02h
-#EXTINF:-1 group-title="38 - MÚSICA INTERNACIONAL",Rumba TV HD
+#EXTINF:-1 group-title="37 - MÚSICA INTERNACIONAL",Rumba TV HD
 http://181.225.96.99:8000/play/a03u/index.m3u8
-#EXTINF:-1 group-title="38 - MÚSICA INTERNACIONAL",Rumba TV HD
+#EXTINF:-1 group-title="37 - MÚSICA INTERNACIONAL",Rumba TV HD
 http://181.225.96.100:8000/play/a03u/index.m3u8
-#EXTINF:-1 group-title="38 - MÚSICA INTERNACIONAL",Rumba TV HD
+#EXTINF:-1 group-title="37 - MÚSICA INTERNACIONAL",Rumba TV HD
 http://181.225.96.98:8000/play/a03u/index.m3u8
-#EXTINF:-1 group-title="38 - MÚSICA INTERNACIONAL",Rumba TV HD
+#EXTINF:-1 group-title="37 - MÚSICA INTERNACIONAL",Rumba TV HD
 http://181.225.96.101:8000/play/a03u/index.m3u8
-#EXTINF:-1 group-title="38 - MÚSICA INTERNACIONAL",Rumba TV HD
+#EXTINF:-1 group-title="37 - MÚSICA INTERNACIONAL",Rumba TV HD
 http://181.225.96.102:8000/play/a03u/index.m3u8
-#EXTINF:-1 group-title="38 - MÚSICA INTERNACIONAL",RUMBA TV HD
+#EXTINF:-1 group-title="37 - MÚSICA INTERNACIONAL",RUMBA TV HD
 http://181.225.190.242:8000/play/a02r
-#EXTINF:-1 group-title="38 - MÚSICA INTERNACIONAL",TELEHIT HD
+#EXTINF:-1 group-title="37 - MÚSICA INTERNACIONAL",TELEHIT HD
 http://181.225.190.242:8000/play/a035
-#EXTINF:-1 tvg-logo="https://i.postimg.cc/N09XXSpN/1125-294x165-FFFFFF.png" group-title="38 - MÚSICA INTERNACIONAL", FMTV Mundo (Cadena Internacional)
+#EXTINF:-1 tvg-logo="https://i.postimg.cc/N09XXSpN/1125-294x165-FFFFFF.png" group-title="37 - MÚSICA INTERNACIONAL", FMTV Mundo (Cadena Internacional)
 https://s2.tvdatta.com:3307/live/fmtvmatrizlive.m3u8
-#EXTINF:-1 tvg-logo="https://energy-tv.com/assets/img/canales/CanalDJ.jpg" group-title="38 - MÚSICA INTERNACIONAL",Energy TV DJ
+#EXTINF:-1 tvg-logo="https://energy-tv.com/assets/img/canales/CanalDJ.jpg" group-title="37 - MÚSICA INTERNACIONAL",Energy TV DJ
 https://59ec5453559f0.streamlock.net/energytvDJ/smil:WEB/playlist.m3u8
-#EXTINF:-1 tvg-logo="https://energy-tv.com/assets/img/canales/CanalMusic.jpg" group-title="38 - MÚSICA INTERNACIONAL",Energy TV Music
+#EXTINF:-1 tvg-logo="https://energy-tv.com/assets/img/canales/CanalMusic.jpg" group-title="37 - MÚSICA INTERNACIONAL",Energy TV Music
 https://59ec5453559f0.streamlock.net/energytvmusic/smil:WEB/playlist.m3u8
-#EXTINF:-1 tvg-logo="https://energy-tv.com/assets/img/canales/CanalLatino.jpg" group-title="38 - MÚSICA INTERNACIONAL",Energy TV Latino
+#EXTINF:-1 tvg-logo="https://energy-tv.com/assets/img/canales/CanalLatino.jpg" group-title="37 - MÚSICA INTERNACIONAL",Energy TV Latino
 https://59ec5453559f0.streamlock.net/energytvlatino/smil:WEB/playlist.m3u8
-#EXTINF:-1 tvg-id="addonlatam-canal-teleritmo" tvg-name="Teleritmo" tvg-logo="https://raw.githubusercontent.com/Droydr13/Addon-Latam-TV/main/logos/addonlatam-canal-teleritmo.png?v=6b94453e" group-title="38 - MÚSICA INTERNACIONAL",Teleritmo
+#EXTINF:-1 tvg-id="addonlatam-canal-teleritmo" tvg-name="Teleritmo" tvg-logo="https://raw.githubusercontent.com/Droydr13/Addon-Latam-TV/main/logos/addonlatam-canal-teleritmo.png?v=6b94453e" group-title="37 - MÚSICA INTERNACIONAL",Teleritmo
 http://mdstrm.com/live-stream-playlist/57b4dc126338448314449d0c.m3u8
-#EXTINF:-1 tvg-id="addonlatam-canal-retromusictelevision" tvg-name="Retro Music Television" tvg-logo="https://raw.githubusercontent.com/Droydr13/Addon-Latam-TV/main/logos/addonlatam-canal-retromusictelevision.png?v=6b94453e" group-title="38 - MÚSICA INTERNACIONAL",Retro Music Television
+#EXTINF:-1 tvg-id="addonlatam-canal-retromusictelevision" tvg-name="Retro Music Television" tvg-logo="https://raw.githubusercontent.com/Droydr13/Addon-Latam-TV/main/logos/addonlatam-canal-retromusictelevision.png?v=6b94453e" group-title="37 - MÚSICA INTERNACIONAL",Retro Music Television
 https://stream.mediawork.cz/retrotv/smil:retrotv2.smil/playlist.m3u8
-#EXTINF:-1 tvg-id="addonlatam-canal-canal-classic-rock-sv" tvg-name="Classic Rock" tvg-logo="https://raw.githubusercontent.com/Droydr13/Addon-Latam-TV/main/logos/addonlatam-canal-canal-classic-rock-sv.png?v=6b94453e" group-title="38 - MÚSICA INTERNACIONAL",Classic Rock
+#EXTINF:-1 tvg-id="addonlatam-canal-canal-classic-rock-sv" tvg-name="Classic Rock" tvg-logo="https://raw.githubusercontent.com/Droydr13/Addon-Latam-TV/main/logos/addonlatam-canal-canal-classic-rock-sv.png?v=6b94453e" group-title="37 - MÚSICA INTERNACIONAL",Classic Rock
 http://190.60.45.197:2222/play/a0fq/index.m3u8?hls
-#EXTINF:-1 tvg-id="addonlatam-canal-canal-love-music-sv" tvg-name="Love Music" tvg-logo="https://raw.githubusercontent.com/Droydr13/Addon-Latam-TV/main/logos/addonlatam-canal-canal-love-music-sv.png?v=6b94453e" group-title="38 - MÚSICA INTERNACIONAL",Love Music
+#EXTINF:-1 tvg-id="addonlatam-canal-canal-love-music-sv" tvg-name="Love Music" tvg-logo="https://raw.githubusercontent.com/Droydr13/Addon-Latam-TV/main/logos/addonlatam-canal-canal-love-music-sv.png?v=6b94453e" group-title="37 - MÚSICA INTERNACIONAL",Love Music
 http://190.60.45.197:2222/play/a0fp/index.m3u8?hls
-#EXTINF:-1 tvg-id="addonlatam-canal-canal-mtv-sv" tvg-name="MTV" tvg-logo="https://raw.githubusercontent.com/Droydr13/Addon-Latam-TV/main/logos/addonlatam-canal-canal-mtv-sv.png?v=6b94453e" group-title="38 - MÚSICA INTERNACIONAL",MTV
+#EXTINF:-1 tvg-id="addonlatam-canal-canal-mtv-sv" tvg-name="MTV" tvg-logo="https://raw.githubusercontent.com/Droydr13/Addon-Latam-TV/main/logos/addonlatam-canal-canal-mtv-sv.png?v=6b94453e" group-title="37 - MÚSICA INTERNACIONAL",MTV
 http://181.119.185.32:8000/play/a013/index.m3u8?hls
-#EXTINF:-1 tvg-id="addonlatam-canal-canal-mtv-sv" tvg-name="MTV OP2" tvg-logo="https://raw.githubusercontent.com/Droydr13/Addon-Latam-TV/main/logos/addonlatam-canal-canal-mtv-sv.png?v=6b94453e" group-title="38 - MÚSICA INTERNACIONAL",MTV OP2
+#EXTINF:-1 tvg-id="addonlatam-canal-canal-mtv-sv" tvg-name="MTV OP2" tvg-logo="https://raw.githubusercontent.com/Droydr13/Addon-Latam-TV/main/logos/addonlatam-canal-canal-mtv-sv.png?v=6b94453e" group-title="37 - MÚSICA INTERNACIONAL",MTV OP2
 http://181.224.255.210:8001/play/a0f9/index.m3u8?hls
-#EXTINF:-1 tvg-id="addonlatam-canal-canal-reggaeton-sv" tvg-name="Reggaeton" tvg-logo="https://raw.githubusercontent.com/Droydr13/Addon-Latam-TV/main/logos/addonlatam-canal-canal-reggaeton-sv.png?v=6b94453e" group-title="38 - MÚSICA INTERNACIONAL",Reggaeton
+#EXTINF:-1 tvg-id="addonlatam-canal-canal-reggaeton-sv" tvg-name="Reggaeton" tvg-logo="https://raw.githubusercontent.com/Droydr13/Addon-Latam-TV/main/logos/addonlatam-canal-canal-reggaeton-sv.png?v=6b94453e" group-title="37 - MÚSICA INTERNACIONAL",Reggaeton
 http://190.60.45.197:2222/play/a0fu/index.m3u8?hls
-#EXTINF:-1 tvg-id="addonlatam-canal-canal-rock-latino-sv" tvg-name="Rock Latino" tvg-logo="https://raw.githubusercontent.com/Droydr13/Addon-Latam-TV/main/logos/addonlatam-canal-canal-rock-latino-sv.png?v=6b94453e" group-title="38 - MÚSICA INTERNACIONAL",Rock Latino
+#EXTINF:-1 tvg-id="addonlatam-canal-canal-rock-latino-sv" tvg-name="Rock Latino" tvg-logo="https://raw.githubusercontent.com/Droydr13/Addon-Latam-TV/main/logos/addonlatam-canal-canal-rock-latino-sv.png?v=6b94453e" group-title="37 - MÚSICA INTERNACIONAL",Rock Latino
 http://190.60.45.197:2222/play/a0fv/index.m3u8?hls
-#EXTINF:-1 tvg-id="addonlatam-canal-canal-zona-latina-sv" tvg-name="Zona Latina" tvg-logo="https://raw.githubusercontent.com/Droydr13/Addon-Latam-TV/main/logos/addonlatam-canal-canal-zona-latina-sv.png?v=6b94453e" group-title="38 - MÚSICA INTERNACIONAL",Zona Latina
+#EXTINF:-1 tvg-id="addonlatam-canal-canal-zona-latina-sv" tvg-name="Zona Latina" tvg-logo="https://raw.githubusercontent.com/Droydr13/Addon-Latam-TV/main/logos/addonlatam-canal-canal-zona-latina-sv.png?v=6b94453e" group-title="37 - MÚSICA INTERNACIONAL",Zona Latina
 http://190.60.45.197:2222/play/a08o/index.m3u8?hls
-#EXTINF:-1 tvg-logo="https://graph.facebook.com/radionacionalrne/picture?width=200&height=200" group-title="39 - RADIOS Y MÚSICA LATINA",Radio Nacional[Geo-blocked]
+#EXTINF:-1 tvg-logo="https://graph.facebook.com/radionacionalrne/picture?width=200&height=200" group-title="38 - RADIOS Y MÚSICA LATINA",Radio Nacional[Geo-blocked]
 https://ztnr.rtve.es/ztnr/6982891.m3u8
-#EXTINF:-1 tvg-logo="https://graph.facebook.com/radio3/picture?width=200&height=200" group-title="39 - RADIOS Y MÚSICA LATINA" ,Radio 3 [Geo-blocked]
+#EXTINF:-1 tvg-logo="https://graph.facebook.com/radio3/picture?width=200&height=200" group-title="38 - RADIOS Y MÚSICA LATINA" ,Radio 3 [Geo-blocked]
 https://ztnr.rtve.es/ztnr/6982918.m3u8
-#EXTINF:-1 tvg-logo="https://pbs.twimg.com/profile_images/1405097207339028480/H7nP_7Ti_200x200.jpg" group-title="39 - RADIOS Y MÚSICA LATINA",Radio 5 [Geo-blocked]
+#EXTINF:-1 tvg-logo="https://pbs.twimg.com/profile_images/1405097207339028480/H7nP_7Ti_200x200.jpg" group-title="38 - RADIOS Y MÚSICA LATINA",Radio 5 [Geo-blocked]
 https://ztnr.rtve.es/ztnr/6982917.m3u8
-#EXTINF:-1 group-title="39 - RADIOS Y MÚSICA LATINA",LA FM RADIO
+#EXTINF:-1 group-title="38 - RADIOS Y MÚSICA LATINA",LA FM RADIO
 http://181.225.96.99:8000/play/a08x/index.m3u8
-#EXTINF:-1 group-title="39 - RADIOS Y MÚSICA LATINA",LA FM RADIO
+#EXTINF:-1 group-title="38 - RADIOS Y MÚSICA LATINA",LA FM RADIO
 http://181.225.96.100:8000/play/a08x/index.m3u8
-#EXTINF:-1 group-title="39 - RADIOS Y MÚSICA LATINA",LA FM RADIO
+#EXTINF:-1 group-title="38 - RADIOS Y MÚSICA LATINA",LA FM RADIO
 http://181.225.96.98:8000/play/a08x/index.m3u8
-#EXTINF:-1 group-title="39 - RADIOS Y MÚSICA LATINA",LA FM RADIO
+#EXTINF:-1 group-title="38 - RADIOS Y MÚSICA LATINA",LA FM RADIO
 http://181.225.96.101:8000/play/a08x/index.m3u8
-#EXTINF:-1 group-title="39 - RADIOS Y MÚSICA LATINA",LA FM RADIO
+#EXTINF:-1 group-title="38 - RADIOS Y MÚSICA LATINA",LA FM RADIO
 http://181.225.96.102:8000/play/a08x/index.m3u8
-#EXTINF:-1 tvg-logo="https://tvpnlogopeu.samsungcloud.tv/platform/image/sourcelogo/vc/00/02/34/ES1700005ME_20251013T053458SQUARE.png" group-title="40 - ANIME Y CULTURA ASIÁTICA",NEW KPOP
+#EXTINF:-1 tvg-logo="https://tvpnlogopeu.samsungcloud.tv/platform/image/sourcelogo/vc/00/02/34/ES1700005ME_20251013T053458SQUARE.png" group-title="39 - ANIME Y CULTURA ASIÁTICA",NEW KPOP
 https://jmp2.uk/stvp-ES1700005ME
-#EXTINF:-1 group-title="40 - ANIME Y CULTURA ASIÁTICA" tvg-logo="https://images-0.rakuten.tv/storage/global-live-channel/translation/artwork/18918110-1ab1-4aa8-9879-24473b095497.jpeg", K-Drama+ (Rakuten)
+#EXTINF:-1 group-title="39 - ANIME Y CULTURA ASIÁTICA" tvg-logo="https://images-0.rakuten.tv/storage/global-live-channel/translation/artwork/18918110-1ab1-4aa8-9879-24473b095497.jpeg", K-Drama+ (Rakuten)
 https://ca7c8b78.wurl.com/master/f36d25e7e52f1ba8d7e56eb859c636563214f541/UmFrdXRlblRWLWVzX0tEcmFtYV9ITFM/manifest.m3u8
-#EXTINF:-1 tvg-logo="https://i.ibb.co/jWszKpW/K-POP-TV-PLAY.jpg" group-title="40 - ANIME Y CULTURA ASIÁTICA", K-POP SD
+#EXTINF:-1 tvg-logo="https://i.ibb.co/jWszKpW/K-POP-TV-PLAY.jpg" group-title="39 - ANIME Y CULTURA ASIÁTICA", K-POP SD
 https://ads.its-newid.net/api/manifest.m3u8?ads.service_id=GB17000088V&channel_id=newid_086&tp=samsung_tvplus
-#EXTINF:-1 tvg-logo="https://tvpnlogopeu.samsungcloud.tv/platform/image/sourcelogo/vc/00/02/34/ESBD4100001DU_20251013T053448SQUARE.png" group-title="40 - ANIME Y CULTURA ASIÁTICA",K-Drama+
+#EXTINF:-1 tvg-logo="https://tvpnlogopeu.samsungcloud.tv/platform/image/sourcelogo/vc/00/02/34/ESBD4100001DU_20251013T053448SQUARE.png" group-title="39 - ANIME Y CULTURA ASIÁTICA",K-Drama+
 https://jmp2.uk/stvp-ESBD4100001DU
-#EXTINF:-1 tvg-logo="https://tvpnlogopeu.samsungcloud.tv/platform/image/sourcelogo/vc/00/02/34/ES3900001QG_20251125T101427SQUARE.png" group-title="40 - ANIME Y CULTURA ASIÁTICA",K-POP by CJ ENM
+#EXTINF:-1 tvg-logo="https://tvpnlogopeu.samsungcloud.tv/platform/image/sourcelogo/vc/00/02/34/ES3900001QG_20251125T101427SQUARE.png" group-title="39 - ANIME Y CULTURA ASIÁTICA",K-POP by CJ ENM
 https://jmp2.uk/stvp-ES3900001QG
-#EXTINF:-1 tvg-logo="https://tvpnlogopeu.samsungcloud.tv/platform/image/sourcelogo/vc/00/02/34/ES300029LP_20250326T013525SQUARE.png" group-title="40 - ANIME Y CULTURA ASIÁTICA",Anime VisiÃ³n (EspaÃ±a)[Opc.1]
+#EXTINF:-1 tvg-logo="https://tvpnlogopeu.samsungcloud.tv/platform/image/sourcelogo/vc/00/02/34/ES300029LP_20250326T013525SQUARE.png" group-title="39 - ANIME Y CULTURA ASIÁTICA",Anime VisiÃ³n (EspaÃ±a)[Opc.1]
 https://jmp2.uk/stvp-ES300029LP
-#EXTINF:-1 tvg-logo="https://tvpnlogopeu.samsungcloud.tv/platform/image/sourcelogo/vc/00/02/34/ES3000288I_20250326T013528SQUARE.png" group-title="40 - ANIME Y CULTURA ASIÁTICA",Anime VisiÃ³n Classics (EspaÃ±a)[Opc.1]
+#EXTINF:-1 tvg-logo="https://tvpnlogopeu.samsungcloud.tv/platform/image/sourcelogo/vc/00/02/34/ES3000288I_20250326T013528SQUARE.png" group-title="39 - ANIME Y CULTURA ASIÁTICA",Anime VisiÃ³n Classics (EspaÃ±a)[Opc.1]
 https://jmp2.uk/stvp-ES3000288I
-#EXTINF:-1 tvg-logo="https://www.pngkit.com/png/full/71-713310_yugioh-logo-yu-gi-oh-png.png" group-title="40 - ANIME Y CULTURA ASIÁTICA",Yu-Gi-Oh! (EspaÃ±a)
+#EXTINF:-1 tvg-logo="https://www.pngkit.com/png/full/71-713310_yugioh-logo-yu-gi-oh-png.png" group-title="39 - ANIME Y CULTURA ASIÁTICA",Yu-Gi-Oh! (EspaÃ±a)
 https://amg01796-amg01796c18-rakuten-es-7491.playouts.now.amagi.tv/playlist/amg01796-fastmediafast-yugiohees-rakutenes/playlist.m3u8
-#EXTINF:-1 tvg-logo="https://www.pngarts.com/files/12/Beyblade-Logo-PNG-Image.png" group-title="40 - ANIME Y CULTURA ASIÁTICA",Beyblade (EspaÃ±a)
+#EXTINF:-1 tvg-logo="https://www.pngarts.com/files/12/Beyblade-Logo-PNG-Image.png" group-title="39 - ANIME Y CULTURA ASIÁTICA",Beyblade (EspaÃ±a)
 https://amg01796-amg01796c8-rakuten-es-5333.playouts.now.amagi.tv/playlist/amg01796-fastmediafast-beybladees-rakutenes/playlist.m3u8
-#EXTINF:-1 tvg-id="" tvg-name="Tooncast" tvg-logo="http://108.175.13.7/logo/ad47898a5faea85323cb519f.png" group-title="40 - ANIME Y CULTURA ASIÁTICA",🟢 P3 - Tooncast
+#EXTINF:-1 tvg-id="" tvg-name="Tooncast" tvg-logo="http://108.175.13.7/logo/ad47898a5faea85323cb519f.png" group-title="39 - ANIME Y CULTURA ASIÁTICA",🟢 P3 - Tooncast
 http://108.175.13.7/live/8cc3580e-7f08-460b-949b-d9044f41d581/84144fa8f63a194f/index.m3u8
-#EXTINF:-1 tvg-logo="https://pbs.twimg.com/profile_images/1634293543987453954/mb1Rzmso_200x200.jpg" group-title="41 - CANALES 24/7 INTERNACIONALES",24h
+#EXTINF:-1 tvg-logo="https://pbs.twimg.com/profile_images/1634293543987453954/mb1Rzmso_200x200.jpg" group-title="40 - CANALES 24/7 INTERNACIONALES",24h
 https://rtvelivestream.rtve.es/rtvesec/24h/24h_main_dvr.m3u8
-#EXTINF:-1 tvg-logo="https://pbs.twimg.com/profile_images/1634293543987453954/mb1Rzmso_200x200.jpg" group-title="41 - CANALES 24/7 INTERNACIONALES",24h [Opc.2]
+#EXTINF:-1 tvg-logo="https://pbs.twimg.com/profile_images/1634293543987453954/mb1Rzmso_200x200.jpg" group-title="40 - CANALES 24/7 INTERNACIONALES",24h [Opc.2]
 https://stream.ads.ottera.tv/playlist.m3u8?network_id=15621
-#EXTINF:-1 tvg-logo="https://graph.facebook.com/television.imas/picture?width=200&height=200" group-title="41 - CANALES 24/7 INTERNACIONALES",ImÃ¡s TV [No 24/7]
+#EXTINF:-1 tvg-logo="https://graph.facebook.com/television.imas/picture?width=200&height=200" group-title="40 - CANALES 24/7 INTERNACIONALES",ImÃ¡s TV [No 24/7]
 https://secure3.todostreaming.es/live/imastv-livestream.m3u8
-#EXTINF:-1 tvg-logo="https://graph.facebook.com/rtva.andorra/picture?width=200&height=200" group-title="41 - CANALES 24/7 INTERNACIONALES",ATV Andorra [No 24/7] (Int. Europa)
+#EXTINF:-1 tvg-logo="https://graph.facebook.com/rtva.andorra/picture?width=200&height=200" group-title="40 - CANALES 24/7 INTERNACIONALES",ATV Andorra [No 24/7] (Int. Europa)
 https://livesg1.rtva.hiway.media/11a6d6f4-ee13-47c7-9c27-7313cf5424e2/manifest.m3u8
-#EXTINF:-1 tvg-logo="https://graph.facebook.com/TG7tv/picture?width=200&height=200" group-title="41 - CANALES 24/7 INTERNACIONALES",TG7 [No 24/7](AndalucÃ­a)
+#EXTINF:-1 tvg-logo="https://graph.facebook.com/TG7tv/picture?width=200&height=200" group-title="40 - CANALES 24/7 INTERNACIONALES",TG7 [No 24/7](AndalucÃ­a)
 https://flu-01.hucame.es/TG7/index.fmp4.m3u8
-#EXTINF:-1 tvg-logo="https://graph.facebook.com/SalTelevision/picture?width=200&height=200" group-title="41 - CANALES 24/7 INTERNACIONALES",Sal TV [No 24/7]
+#EXTINF:-1 tvg-logo="https://graph.facebook.com/SalTelevision/picture?width=200&height=200" group-title="40 - CANALES 24/7 INTERNACIONALES",Sal TV [No 24/7]
 https://nimble.tuyapro.es/saltv/tv/playlist.m3u8
-#EXTINF:-1 tvg-logo="https://i.imgur.com/mVWydMw.png" group-title="42 - OTROS INTERNACIONALES",Canal TV Carioca Internacional (Brasil)[SUB]
+#EXTINF:-1 tvg-logo="https://i.imgur.com/mVWydMw.png" group-title="41 - OTROS INTERNACIONALES",Canal TV Carioca Internacional (Brasil)[SUB]
 https://video03.logicahost.com.br/cariocainternacional1/cariocainternacional1/playlist.m3u8
-#EXTINF:-1 group-title="42 - OTROS INTERNACIONALES",CGTN HD
+#EXTINF:-1 group-title="41 - OTROS INTERNACIONALES",CGTN HD
 http://181.225.190.242:8000/play/a00u
-#EXTINF:-1 tvg-logo="https://i.imgur.com/jsuXXIg.png" group-title="42 - OTROS INTERNACIONALES",CANAL TRECE SD
+#EXTINF:-1 tvg-logo="https://i.imgur.com/jsuXXIg.png" group-title="41 - OTROS INTERNACIONALES",CANAL TRECE SD
 http://181.225.190.242:8000/play/a00l
-#EXTINF:-1 group-title="42 - OTROS INTERNACIONALES",CANAL TRO SD
+#EXTINF:-1 group-title="41 - OTROS INTERNACIONALES",CANAL TRO SD
 http://181.225.190.242:8000/play/a00m
-#EXTINF:-1 group-title="42 - OTROS INTERNACIONALES",Zoom
+#EXTINF:-1 group-title="41 - OTROS INTERNACIONALES",Zoom
 http://181.225.96.99:8000/play/a081/index.m3u8
-#EXTINF:-1 group-title="42 - OTROS INTERNACIONALES",Zoom
+#EXTINF:-1 group-title="41 - OTROS INTERNACIONALES",Zoom
 http://181.225.96.100:8000/play/a081/index.m3u8
-#EXTINF:-1 group-title="42 - OTROS INTERNACIONALES",Zoom
+#EXTINF:-1 group-title="41 - OTROS INTERNACIONALES",Zoom
 http://181.225.96.98:8000/play/a081/index.m3u8
-#EXTINF:-1 group-title="42 - OTROS INTERNACIONALES",Zoom
+#EXTINF:-1 group-title="41 - OTROS INTERNACIONALES",Zoom
 http://181.225.96.101:8000/play/a081/index.m3u8
-#EXTINF:-1 group-title="42 - OTROS INTERNACIONALES",Zoom
+#EXTINF:-1 group-title="41 - OTROS INTERNACIONALES",Zoom
 http://181.225.96.102:8000/play/a081/index.m3u8
-#EXTINF:-1 tvg-logo="https://tvpnlogopeu.samsungcloud.tv/platform/image/sourcelogo/vc/00/02/34/ES1700003C6_20250826T004843SQUARE.png" group-title="42 - OTROS INTERNACIONALES",Coreano by CJ ENM
+#EXTINF:-1 tvg-logo="https://tvpnlogopeu.samsungcloud.tv/platform/image/sourcelogo/vc/00/02/34/ES1700003C6_20250826T004843SQUARE.png" group-title="41 - OTROS INTERNACIONALES",Coreano by CJ ENM
 https://jmp2.uk/stvp-ES1700003C6
-#EXTINF:-1 tvg-logo="https://tvpnlogopeu.samsungcloud.tv/platform/image/sourcelogo/vc/00/02/34/ES170000433_20251013T053454SQUARE.png" group-title="42 - OTROS INTERNACIONALES" , NEW K-MOVIES (SUB)
+#EXTINF:-1 tvg-logo="https://tvpnlogopeu.samsungcloud.tv/platform/image/sourcelogo/vc/00/02/34/ES170000433_20251013T053454SQUARE.png" group-title="41 - OTROS INTERNACIONALES" , NEW K-MOVIES (SUB)
 https://jmp2.uk/stvp-ES170000433
-#EXTINF:-1 tvg-logo="https://i.ibb.co/MxJNPHsn/La-1.png" group-title="42 - OTROS INTERNACIONALES", La 1 Cataluya (CataluÃ±a)
+#EXTINF:-1 tvg-logo="https://i.ibb.co/MxJNPHsn/La-1.png" group-title="41 - OTROS INTERNACIONALES", La 1 Cataluya (CataluÃ±a)
 https://rtvelivestream.rtve.es/rtvesec/cat/la1_cat_main.m3u8
-#EXTINF:-1 tvg-logo="https://i.ibb.co/rfsr9PSh/La-2.png" group-title="42 - OTROS INTERNACIONALES", La 2 (Nacional)
+#EXTINF:-1 tvg-logo="https://i.ibb.co/rfsr9PSh/La-2.png" group-title="41 - OTROS INTERNACIONALES", La 2 (Nacional)
 https://rtvelivestream.rtve.es/rtvesec/la2/la2_main_dvr.m3u8
-#EXTINF:-1 tvg-logo="https://i.ibb.co/rfsr9PSh/La-2.png" group-title="42 - OTROS INTERNACIONALES", La 2 (Nacional)[Opc.2]
+#EXTINF:-1 tvg-logo="https://i.ibb.co/rfsr9PSh/La-2.png" group-title="41 - OTROS INTERNACIONALES", La 2 (Nacional)[Opc.2]
 https://stream.ads.ottera.tv/playlist.m3u8?network_id=15618
-#EXTINF:-1 tvg-logo="https://graph.facebook.com/TRECEtves/picture?width=200&height=200" group-title="42 - OTROS INTERNACIONALES",TRECE
+#EXTINF:-1 tvg-logo="https://graph.facebook.com/TRECEtves/picture?width=200&height=200" group-title="41 - OTROS INTERNACIONALES",TRECE
 https://play.cdn.enetres.net/091DB7AFBD77442B9BA2F141DCC182F5021/021/playlist.m3u8
-#EXTINF:-1 tvg-logo="https://graph.facebook.com/radionacionalrne/picture?width=200&height=200" group-title="42 - OTROS INTERNACIONALES",RNE para todos
+#EXTINF:-1 tvg-logo="https://graph.facebook.com/radionacionalrne/picture?width=200&height=200" group-title="41 - OTROS INTERNACIONALES",RNE para todos
 https://ztnr.rtve.es/ztnr/6688753.m3u8
-#EXTINF:-1 tvg-logo="https://graph.facebook.com/radionacionalrne/picture?width=200&height=200" group-title="42 - OTROS INTERNACIONALES",RNE para todos[Opc.2]
+#EXTINF:-1 tvg-logo="https://graph.facebook.com/radionacionalrne/picture?width=200&height=200" group-title="41 - OTROS INTERNACIONALES",RNE para todos[Opc.2]
 https://rtvelivestream.rtve.es/rtvesec/rne/rne_para_todos_main.m3u8
-#EXTINF:-1 tvg-logo="https://graph.facebook.com/elpais/picture?width=200&height=200" group-title="42 - OTROS INTERNACIONALES",El PaÃ­s
+#EXTINF:-1 tvg-logo="https://graph.facebook.com/elpais/picture?width=200&height=200" group-title="41 - OTROS INTERNACIONALES",El PaÃ­s
 https://d2epgk1fomaa1g.cloudfront.net/v1/master/3722c60a815c199d9c0ef36c5b73da68a62b09d1/cc-9n8y4tw0bk3an/live/fast-channel-el-pais/fast-channel-el-pais.m3u8
-#EXTINF:-1 tvg-logo="https://pbs.twimg.com/profile_images/1634293543987453954/mb1Rzmso_200x200.jpg" group-title="42 - OTROS INTERNACIONALES",+24
+#EXTINF:-1 tvg-logo="https://pbs.twimg.com/profile_images/1634293543987453954/mb1Rzmso_200x200.jpg" group-title="41 - OTROS INTERNACIONALES",+24
 https://ztnr.rtve.es/ztnr/6108696.m3u8
-#EXTINF:-1 tvg-logo="https://pbs.twimg.com/profile_images/1634293543987453954/mb1Rzmso_200x200.jpg" group-title="42 - OTROS INTERNACIONALES",+24 [Opc.2]
+#EXTINF:-1 tvg-logo="https://pbs.twimg.com/profile_images/1634293543987453954/mb1Rzmso_200x200.jpg" group-title="41 - OTROS INTERNACIONALES",+24 [Opc.2]
 https://ztnr.rtve.es/ztnr/6108704.m3u8
-#EXTINF:-1 tvg-logo="https://m.media-amazon.com/images/I/21HEgSJn2gL.png" group-title="42 - OTROS INTERNACIONALES", Negocios TV (Nacional)
+#EXTINF:-1 tvg-logo="https://m.media-amazon.com/images/I/21HEgSJn2gL.png" group-title="41 - OTROS INTERNACIONALES", Negocios TV (Nacional)
 https://streaming013.gestec-video.com/hls/negociostv.m3u8
-#EXTINF:-1 tvg-logo="https://graph.facebook.com/Radio4RNE/picture?width=200&height=200" group-title="42 - OTROS INTERNACIONALES",RÃ dio 4 [Geo-Blocked]
+#EXTINF:-1 tvg-logo="https://graph.facebook.com/Radio4RNE/picture?width=200&height=200" group-title="41 - OTROS INTERNACIONALES",RÃ dio 4 [Geo-Blocked]
 https://ztnr.rtve.es/ztnr/6982935.m3u8
-#EXTINF:-1 tvg-logo="https://mediaproxy.tvtropes.org/width/1200/https://static.tvtropes.org/pmwiki/pub/images/nf_3.jpg" group-title="42 - OTROS INTERNACIONALES", CuÃ©ntame cÃ³mo pasÃ³ (Nacional)
+#EXTINF:-1 tvg-logo="https://mediaproxy.tvtropes.org/width/1200/https://static.tvtropes.org/pmwiki/pub/images/nf_3.jpg" group-title="41 - OTROS INTERNACIONALES", CuÃ©ntame cÃ³mo pasÃ³ (Nacional)
 https://d20rtuj9lomnbi.cloudfront.net/v1/master/3722c60a815c199d9c0ef36c5b73da68a62b09d1/cc-j8rzuh15ncdea/Cuentamecomopaso_GB.m3u8
-#EXTINF:-1 tvg-logo="https://i.imgur.com/GvqbLZB.png" group-title="42 - OTROS INTERNACIONALES", Moconomy EconomÃ­a y Finanzas (Nacional)
+#EXTINF:-1 tvg-logo="https://i.imgur.com/GvqbLZB.png" group-title="41 - OTROS INTERNACIONALES", Moconomy EconomÃ­a y Finanzas (Nacional)
 https://05121b0bfc74401283b3f3848ab06336.mediatailor.us-east-1.amazonaws.com/v1/master/0fb304b2320b25f067414d481a779b77db81760d/LG-es_MoconomyEconomiayFinanzas/playlist.m3u8
-#EXTINF:-1 tvg-logo="https://i.imgur.com/VwAMqA7.png" group-title="42 - OTROS INTERNACIONALES", INFAST (Nacional)
+#EXTINF:-1 tvg-logo="https://i.imgur.com/VwAMqA7.png" group-title="41 - OTROS INTERNACIONALES", INFAST (Nacional)
 https://cdn-uw2-prod.tsv2.amagi.tv/linear/amg00861-terninternation-lifestylelatam-lges/playlist.m3u8
-#EXTINF:-1 tvg-logo="https://graph.facebook.com/grup.televisio/picture?width=200&height=200" group-title="42 - OTROS INTERNACIONALES",Ribera TV
+#EXTINF:-1 tvg-logo="https://graph.facebook.com/grup.televisio/picture?width=200&height=200" group-title="41 - OTROS INTERNACIONALES",Ribera TV
 https://common01.todostreaming.es/live/ribera-livestream.m3u8
-#EXTINF:-1 tvg-logo="https://i.imgur.com/QSUOxtM.png" group-title="42 - OTROS INTERNACIONALES", Canal MÃ¡laga (MÃ¡laga)
+#EXTINF:-1 tvg-logo="https://i.imgur.com/QSUOxtM.png" group-title="41 - OTROS INTERNACIONALES", Canal MÃ¡laga (MÃ¡laga)
 https://canalmalaga-tv-live.flumotion.com/playlist.m3u8
-#EXTINF:-1 tvg-logo="https://i.imgur.com/3QPJIpa.png" group-title="42 - OTROS INTERNACIONALES", Canal CoÃ­n TV MÃ¡laga (CoÃ­n - MÃ¡laga)
+#EXTINF:-1 tvg-logo="https://i.imgur.com/3QPJIpa.png" group-title="41 - OTROS INTERNACIONALES", Canal CoÃ­n TV MÃ¡laga (CoÃ­n - MÃ¡laga)
 https://canalcoin.garjim.es/hls/directo.m3u8
-#EXTINF:-1 tvg-logo="https://i.imgur.com/RH1zLLs.png" group-title="42 - OTROS INTERNACIONALES", Mijas 3.40TV (Mijas - MÃ¡laga)
+#EXTINF:-1 tvg-logo="https://i.imgur.com/RH1zLLs.png" group-title="41 - OTROS INTERNACIONALES", Mijas 3.40TV (Mijas - MÃ¡laga)
 https://streaming004.gestec-video.com/hls/MIJAS.m3u8
-#EXTINF:-1 tvg-logo="https://i.imgur.com/rMAB720.png" group-title="42 - OTROS INTERNACIONALES", Estepona TelevisiÃ³n (Estepona - MÃ¡laga)
+#EXTINF:-1 tvg-logo="https://i.imgur.com/rMAB720.png" group-title="41 - OTROS INTERNACIONALES", Estepona TelevisiÃ³n (Estepona - MÃ¡laga)
 https://cloudvideo.servers10.com:8081/8022/index.m3u8
-#EXTINF:-1 tvg-logo="https://i.imgur.com/94rn7pb.png" group-title="42 - OTROS INTERNACIONALES", Canal Sierra de CÃ¡diz (CÃ¡diz)
+#EXTINF:-1 tvg-logo="https://i.imgur.com/94rn7pb.png" group-title="41 - OTROS INTERNACIONALES", Canal Sierra de CÃ¡diz (CÃ¡diz)
 https://s.emisoras.tv:8081/sierradecadiz/index.m3u8
-#EXTINF:-1 tvg-logo="https://i.imgur.com/kUhFkVF.png" group-title="42 - OTROS INTERNACIONALES", Onda Algeciras TV CÃ¡diz (Algeciras - CÃ¡diz)
+#EXTINF:-1 tvg-logo="https://i.imgur.com/kUhFkVF.png" group-title="41 - OTROS INTERNACIONALES", Onda Algeciras TV CÃ¡diz (Algeciras - CÃ¡diz)
 https://cloudtv.provideo.es/live/algecirastv-livestream.m3u8
-#EXTINF:-1 tvg-logo="https://i.imgur.com/yEfSnGt.png" group-title="42 - OTROS INTERNACIONALES", Canal 45 JaÃ©n (JaÃ©n)
+#EXTINF:-1 tvg-logo="https://i.imgur.com/yEfSnGt.png" group-title="41 - OTROS INTERNACIONALES", Canal 45 JaÃ©n (JaÃ©n)
 https://nlb1-live.emitstream.com/hls/625csn5et2iszm9oze65/master.m3u8
-#EXTINF:-1 tvg-logo="https://i.imgur.com/QTA40lP.png" group-title="42 - OTROS INTERNACIONALES", Diez TV Las Villas (Villacarrillo - JaÃ©n)
+#EXTINF:-1 tvg-logo="https://i.imgur.com/QTA40lP.png" group-title="41 - OTROS INTERNACIONALES", Diez TV Las Villas (Villacarrillo - JaÃ©n)
 https://streaming.cloud.innovasur.es/mmj2/index.m3u8
-#EXTINF:-1 tvg-logo="https://images.seeklogo.com/logo-png/51/3/canal-reus-tv-logo-png_seeklogo-510873.png" group-title="42 - OTROS INTERNACIONALES", Canal Reus TV (Reus - Tarragona)
+#EXTINF:-1 tvg-logo="https://images.seeklogo.com/logo-png/51/3/canal-reus-tv-logo-png_seeklogo-510873.png" group-title="41 - OTROS INTERNACIONALES", Canal Reus TV (Reus - Tarragona)
 https://eu1.servers10.com:8081/8166/index.m3u8
-#EXTINF:-1 tvg-logo="https://i.imgur.com/pzJAYan.png" group-title="42 - OTROS INTERNACIONALES", Alcarria TV (Guadalajara)
+#EXTINF:-1 tvg-logo="https://i.imgur.com/pzJAYan.png" group-title="41 - OTROS INTERNACIONALES", Alcarria TV (Guadalajara)
 https://cls.alcarria.tv/alcarriatv/livestream/playlist.m3u8
-#EXTINF:-1 tvg-logo="https://i.imgur.com/YaDNsYN.png" group-title="42 - OTROS INTERNACIONALES", Guada TV Guadalajara (Guadalajara)
+#EXTINF:-1 tvg-logo="https://i.imgur.com/YaDNsYN.png" group-title="41 - OTROS INTERNACIONALES", Guada TV Guadalajara (Guadalajara)
 https://stream-us-east-1.getpublica.com/playlist.m3u8?network_id=12689
-#EXTINF:-1 tvg-logo="https://graph.facebook.com/Rtvalhaurin/picture?width=200&height=200" group-title="42 - OTROS INTERNACIONALES",TelevisiÃ³n AlhaurÃ­n
+#EXTINF:-1 tvg-logo="https://graph.facebook.com/Rtvalhaurin/picture?width=200&height=200" group-title="41 - OTROS INTERNACIONALES",TelevisiÃ³n AlhaurÃ­n
 https://stream-us-east-1.getpublica.com/playlist.m3u8?network_id=13354&live=1
-#EXTINF:-1 tvg-logo="https://graph.facebook.com/Interalmeriatv/picture?width=200&height=200" group-title="42 - OTROS INTERNACIONALES",InteralmerÃ­a TV
+#EXTINF:-1 tvg-logo="https://graph.facebook.com/Interalmeriatv/picture?width=200&height=200" group-title="41 - OTROS INTERNACIONALES",InteralmerÃ­a TV
 https://interalmeria.tv/directo/live.m3u8
-#EXTINF:-1 tvg-logo="https://graph.facebook.com/AlmerTV/picture?width=200&height=200" group-title="42 - OTROS INTERNACIONALES",AlmerÃ­a TV
+#EXTINF:-1 tvg-logo="https://graph.facebook.com/AlmerTV/picture?width=200&height=200" group-title="41 - OTROS INTERNACIONALES",AlmerÃ­a TV
 https://broadcast1.radioponiente.org/atv/index.m3u8
-#EXTINF:-1 tvg-logo="https://yt3.googleusercontent.com/6SgTMpyVCJlMGBcip6gvloYy2u-BP4vY-H2paJ2zO471owJq_YcgPhUUB0tBaKIKlNUKzeRf=s200" group-title="42 - OTROS INTERNACIONALES",Canal San Roque
+#EXTINF:-1 tvg-logo="https://yt3.googleusercontent.com/6SgTMpyVCJlMGBcip6gvloYy2u-BP4vY-H2paJ2zO471owJq_YcgPhUUB0tBaKIKlNUKzeRf=s200" group-title="41 - OTROS INTERNACIONALES",Canal San Roque
 https://cdnlivevlc.codev8.net/aytosanroquelive/smil:channel1.smil/playlist.m3u8
-#EXTINF:-1 tvg-logo="https://graph.facebook.com/torremolinostv/picture?width=200&height=200" group-title="42 - OTROS INTERNACIONALES",Torremolinos TV
+#EXTINF:-1 tvg-logo="https://graph.facebook.com/torremolinostv/picture?width=200&height=200" group-title="41 - OTROS INTERNACIONALES",Torremolinos TV
 https://cdnlivevlc.codev8.net/canaltorremolinoslive/smil:channel1.smil/playlist.m3u8
-#EXTINF:-1 tvg-logo="https://graph.facebook.com/dieztv/picture?width=200&height=200" group-title="42 - OTROS INTERNACIONALES",Diez TV AndÃºjar
+#EXTINF:-1 tvg-logo="https://graph.facebook.com/dieztv/picture?width=200&height=200" group-title="41 - OTROS INTERNACIONALES",Diez TV AndÃºjar
 https://streamtv2.elitecomunicacion.cloud:3305/live/10tvandujarlive.m3u8
-#EXTINF:-1 tvg-logo="https://graph.facebook.com/dieztv/picture?width=200&height=200" group-title="42 - OTROS INTERNACIONALES",Diez TV Ãšbeda
+#EXTINF:-1 tvg-logo="https://graph.facebook.com/dieztv/picture?width=200&height=200" group-title="41 - OTROS INTERNACIONALES",Diez TV Ãšbeda
 https://streaming.cloud.innovasur.es/mmj/index.m3u8
-#EXTINF:-1 tvg-logo="https://graph.facebook.com/TVM.Cordoba/picture?width=200&height=200" group-title="42 - OTROS INTERNACIONALES",TVM CÃ³rdoba
+#EXTINF:-1 tvg-logo="https://graph.facebook.com/TVM.Cordoba/picture?width=200&height=200" group-title="41 - OTROS INTERNACIONALES",TVM CÃ³rdoba
 https://d16pwlnz9msuji.cloudfront.net/wct-dad9c712-1c61-4a61-aeee-8be9f5c9e6e9/continuous/8fbfd2f5-30c2-4d48-a24e-73f5d35ba491/index.m3u8
-#EXTINF:-1 tvg-logo="https://graph.facebook.com/RadioTelevisionCanaria/picture?width=200&height=200" group-title="42 - OTROS INTERNACIONALES",TV Canaria (RTVC)
+#EXTINF:-1 tvg-logo="https://graph.facebook.com/RadioTelevisionCanaria/picture?width=200&height=200" group-title="41 - OTROS INTERNACIONALES",TV Canaria (RTVC)
 https://d1oyt3v08gcy18.cloudfront.net/index-events.m3u8
-#EXTINF:-1 tvg-logo="https://graph.facebook.com/RadioTelevisionCanaria/picture?width=200&height=200" group-title="42 - OTROS INTERNACIONALES",TV Canaria (RTVC)[Opc.2]
+#EXTINF:-1 tvg-logo="https://graph.facebook.com/RadioTelevisionCanaria/picture?width=200&height=200" group-title="41 - OTROS INTERNACIONALES",TV Canaria (RTVC)[Opc.2]
 https://d2q93scm3qt8zp.cloudfront.net/index-events.m3u8
-#EXTINF:-1 tvg-logo="https://graph.facebook.com/mirametvcom/picture?width=200&height=200" group-title="42 - OTROS INTERNACIONALES",MÃ­rame TV
+#EXTINF:-1 tvg-logo="https://graph.facebook.com/mirametvcom/picture?width=200&height=200" group-title="41 - OTROS INTERNACIONALES",MÃ­rame TV
 https://stream-us-east-1.getpublica.com/playlist.m3u8?network_id=13696&live=1
-#EXTINF:-1 tvg-logo="https://graph.facebook.com/aljoamyvisual/picture?width=200&height=200" group-title="42 - OTROS INTERNACIONALES",NORTEvisiÃ³n
+#EXTINF:-1 tvg-logo="https://graph.facebook.com/aljoamyvisual/picture?width=200&height=200" group-title="41 - OTROS INTERNACIONALES",NORTEvisiÃ³n
 http://amaru.dyndns.org:8870/0.m3u8
-#EXTINF:-1 tvg-logo="https://graph.facebook.com/GuadaTV.TV/picture?width=200&height=200" group-title="42 - OTROS INTERNACIONALES",Guada TV Media
+#EXTINF:-1 tvg-logo="https://graph.facebook.com/GuadaTV.TV/picture?width=200&height=200" group-title="41 - OTROS INTERNACIONALES",Guada TV Media
 https://stream-us-east-1.getpublica.com/playlist.m3u8?network_id=12689&live=1
-#EXTINF:-1 tvg-logo="https://graph.facebook.com/AlcarriaTV/picture?width=200&height=200" group-title="42 - OTROS INTERNACIONALES",Alcarria TV
+#EXTINF:-1 tvg-logo="https://graph.facebook.com/AlcarriaTV/picture?width=200&height=200" group-title="41 - OTROS INTERNACIONALES",Alcarria TV
 https://cls.alcarria.tv/live/alcarriatv-livestream.m3u8
-#EXTINF:-1 tvg-logo="https://graph.facebook.com/AlcarriaTV/picture?width=200&height=200" group-title="42 - OTROS INTERNACIONALES",Alcarria TV[Opc.2]
+#EXTINF:-1 tvg-logo="https://graph.facebook.com/AlcarriaTV/picture?width=200&height=200" group-title="41 - OTROS INTERNACIONALES",Alcarria TV[Opc.2]
 http://217.182.77.27/live/alcarriatv-livestream.m3u8
-#EXTINF:-1 tvg-logo="https://graph.facebook.com/575943555801687/picture?width=200&height=200" group-title="42 - OTROS INTERNACIONALES",TV Aranda
+#EXTINF:-1 tvg-logo="https://graph.facebook.com/575943555801687/picture?width=200&height=200" group-title="41 - OTROS INTERNACIONALES",TV Aranda
 https://stream-us-east-1.getpublica.com/playlist.m3u8?network_id=12686&live=1
-#EXTINF:-1 tvg-logo="https://graph.facebook.com/2004860103163343/picture?width=200&height=200" group-title="42 - OTROS INTERNACIONALES",Distrito TV
+#EXTINF:-1 tvg-logo="https://graph.facebook.com/2004860103163343/picture?width=200&height=200" group-title="41 - OTROS INTERNACIONALES",Distrito TV
 https://live.emitstream.com/hls/3mn7wpcv7hbmxmdzaxap/master.m3u8
-#EXTINF:-1 tvg-logo="https://graph.facebook.com/iprotvspain/picture?width=200&height=200" group-title="42 - OTROS INTERNACIONALES",iPROtv
+#EXTINF:-1 tvg-logo="https://graph.facebook.com/iprotvspain/picture?width=200&height=200" group-title="41 - OTROS INTERNACIONALES",iPROtv
 https://59ec5453559f0.streamlock.net/iprotv/iprotv/playlist.m3u8
-#EXTINF:-1 tvg-logo="https://graph.facebook.com/liratvlive/picture?width=200&height=200" group-title="42 - OTROS INTERNACIONALES",LIRA TV
+#EXTINF:-1 tvg-logo="https://graph.facebook.com/liratvlive/picture?width=200&height=200" group-title="41 - OTROS INTERNACIONALES",LIRA TV
 https://cloud2.streaminglivehd.com:1936/liratv/liratv/playlist.m3u8
-#EXTINF:-1 tvg-logo="https://graph.facebook.com/guka.eus/picture?width=200&height=200" group-title="42 - OTROS INTERNACIONALES",GUKA TB (PaÃ­s Vasco)
+#EXTINF:-1 tvg-logo="https://graph.facebook.com/guka.eus/picture?width=200&height=200" group-title="41 - OTROS INTERNACIONALES",GUKA TB (PaÃ­s Vasco)
 https://streaming.ukt.eus/hls/test.m3u8
-#EXTINF:-1 tvg-logo="https://graph.facebook.com/goiena.eus/picture?width=200&height=200" group-title="42 - OTROS INTERNACIONALES",Goiena Eus (PaÃ­s Vasco)
+#EXTINF:-1 tvg-logo="https://graph.facebook.com/goiena.eus/picture?width=200&height=200" group-title="41 - OTROS INTERNACIONALES",Goiena Eus (PaÃ­s Vasco)
 https://zuzenean.goienamedia.eus/goiena-telebista.m3u8
-#EXTINF:-1 tvg-logo="https://graph.facebook.com/GoierriIrratiTelebista/picture?width=200&height=200" group-title="42 - OTROS INTERNACIONALES",Goierri Irrati TV (PaÃ­s Vasco)
+#EXTINF:-1 tvg-logo="https://graph.facebook.com/GoierriIrratiTelebista/picture?width=200&height=200" group-title="41 - OTROS INTERNACIONALES",Goierri Irrati TV (PaÃ­s Vasco)
 https://streaming.gitb.eus/hls/z.m3u8
-#EXTINF:-1 tvg-logo="https://graph.facebook.com/28kanala/picture?width=200&height=200" group-title="42 - OTROS INTERNACIONALES" tvg-name="28 Kanala",28 Kanala (PaÃ­s Vasco)
+#EXTINF:-1 tvg-logo="https://graph.facebook.com/28kanala/picture?width=200&height=200" group-title="41 - OTROS INTERNACIONALES" tvg-name="28 Kanala",28 Kanala (PaÃ­s Vasco)
 https://streaming.28kanala.eus/hls/z.m3u8
-#EXTINF:-1 tvg-logo="https://graph.facebook.com/urolatelebista/picture?width=200&height=200" group-title="42 - OTROS INTERNACIONALES",Urola TB (PaÃ­s Vasco)
+#EXTINF:-1 tvg-logo="https://graph.facebook.com/urolatelebista/picture?width=200&height=200" group-title="41 - OTROS INTERNACIONALES",Urola TB (PaÃ­s Vasco)
 https://5940924978228.streamlock.net/j_Directo2/j_Directo2/playlist.m3u8
-#EXTINF:-1 tvg-logo="https://i.imgur.com/CTQgqsM.png" group-title="42 - OTROS INTERNACIONALES", Ciudades del Ocio TV (EspaÃ±a)
+#EXTINF:-1 tvg-logo="https://i.imgur.com/CTQgqsM.png" group-title="41 - OTROS INTERNACIONALES", Ciudades del Ocio TV (EspaÃ±a)
 https://cloudvideo.servers10.com:8081/8024/index.m3u8
-#EXTINF:-1 tvg-logo="https://graph.facebook.com/TEFTV/picture?width=200&height=200" group-title="42 - OTROS INTERNACIONALES",TEF (EspaÃ±a)
+#EXTINF:-1 tvg-logo="https://graph.facebook.com/TEFTV/picture?width=200&height=200" group-title="41 - OTROS INTERNACIONALES",TEF (EspaÃ±a)
 https://tef.servertv.online:3268/live/teflive.m3u8
-#EXTINF:-1 tvg-logo="https://i.imgur.com/79hrcx8.png" group-title="42 - OTROS INTERNACIONALES",BITME HD
+#EXTINF:-1 tvg-logo="https://i.imgur.com/79hrcx8.png" group-title="41 - OTROS INTERNACIONALES",BITME HD
 http://181.225.190.242:8000/play/a00d
-#EXTINF:-1 tvg-logo="https://upload.wikimedia.org/wikipedia/commons/thumb/6/6b/DistritoComediaLOGO2018.png/960px-DistritoComediaLOGO2018.png" group-title="42 - OTROS INTERNACIONALES",Distrito Comedia
+#EXTINF:-1 tvg-logo="https://upload.wikimedia.org/wikipedia/commons/thumb/6/6b/DistritoComediaLOGO2018.png/960px-DistritoComediaLOGO2018.png" group-title="41 - OTROS INTERNACIONALES",Distrito Comedia
 http://181.225.96.99:8000/play/a08m/index.m3u8
-#EXTINF:-1 tvg-logo="https://upload.wikimedia.org/wikipedia/commons/thumb/6/6b/DistritoComediaLOGO2018.png/960px-DistritoComediaLOGO2018.png" group-title="42 - OTROS INTERNACIONALES",Distrito Comedia
+#EXTINF:-1 tvg-logo="https://upload.wikimedia.org/wikipedia/commons/thumb/6/6b/DistritoComediaLOGO2018.png/960px-DistritoComediaLOGO2018.png" group-title="41 - OTROS INTERNACIONALES",Distrito Comedia
 http://181.225.96.100:8000/play/a08m/index.m3u8
-#EXTINF:-1 tvg-logo="https://upload.wikimedia.org/wikipedia/commons/thumb/6/6b/DistritoComediaLOGO2018.png/960px-DistritoComediaLOGO2018.png" group-title="42 - OTROS INTERNACIONALES",Distrito Comedia
+#EXTINF:-1 tvg-logo="https://upload.wikimedia.org/wikipedia/commons/thumb/6/6b/DistritoComediaLOGO2018.png/960px-DistritoComediaLOGO2018.png" group-title="41 - OTROS INTERNACIONALES",Distrito Comedia
 http://181.225.96.98:8000/play/a08m/index.m3u8
-#EXTINF:-1 tvg-logo="https://upload.wikimedia.org/wikipedia/commons/thumb/6/6b/DistritoComediaLOGO2018.png/960px-DistritoComediaLOGO2018.png" group-title="42 - OTROS INTERNACIONALES",Distrito Comedia
+#EXTINF:-1 tvg-logo="https://upload.wikimedia.org/wikipedia/commons/thumb/6/6b/DistritoComediaLOGO2018.png/960px-DistritoComediaLOGO2018.png" group-title="41 - OTROS INTERNACIONALES",Distrito Comedia
 http://181.225.96.101:8000/play/a08m/index.m3u8
-#EXTINF:-1 tvg-logo="https://upload.wikimedia.org/wikipedia/commons/thumb/6/6b/DistritoComediaLOGO2018.png/960px-DistritoComediaLOGO2018.png" group-title="42 - OTROS INTERNACIONALES",Distrito Comedia
+#EXTINF:-1 tvg-logo="https://upload.wikimedia.org/wikipedia/commons/thumb/6/6b/DistritoComediaLOGO2018.png/960px-DistritoComediaLOGO2018.png" group-title="41 - OTROS INTERNACIONALES",Distrito Comedia
 http://181.225.96.102:8000/play/a08m/index.m3u8
-#EXTINF:-1 tvg-logo="https://upload.wikimedia.org/wikipedia/commons/thumb/6/6b/DistritoComediaLOGO2018.png/960px-DistritoComediaLOGO2018.png" group-title="42 - OTROS INTERNACIONALES",DISTRITO COMEDIA HD
+#EXTINF:-1 tvg-logo="https://upload.wikimedia.org/wikipedia/commons/thumb/6/6b/DistritoComediaLOGO2018.png/960px-DistritoComediaLOGO2018.png" group-title="41 - OTROS INTERNACIONALES",DISTRITO COMEDIA HD
 http://181.225.190.242:8000/play/a01g
-#EXTINF:-1 tvg-logo="https://i.imgur.com/vcY5uHe.png" group-title="42 - OTROS INTERNACIONALES", Canal 11 Internacional HD (Nacional)
+#EXTINF:-1 tvg-logo="https://i.imgur.com/vcY5uHe.png" group-title="41 - OTROS INTERNACIONALES", Canal 11 Internacional HD (Nacional)
 https://vivo.canaloncelive.tv/secureoncedos/oncedigital/playlist.m3u8
-#EXTINF:-1 tvg-logo="https://i.imgur.com/IZxjnyp.png" group-title="42 - OTROS INTERNACIONALES", Estrella TV HD (Nacional)
+#EXTINF:-1 tvg-logo="https://i.imgur.com/IZxjnyp.png" group-title="41 - OTROS INTERNACIONALES", Estrella TV HD (Nacional)
 https://estrellatv-oando.amagi.tv/playlist.m3u8
-#EXTINF:-1 tvg-logo="https://i.imgur.com/Z52nEnH.png" group-title="42 - OTROS INTERNACIONALES", Estrella TV Games HD (Nacional)
+#EXTINF:-1 tvg-logo="https://i.imgur.com/Z52nEnH.png" group-title="41 - OTROS INTERNACIONALES", Estrella TV Games HD (Nacional)
 https://cdn-uw2-prod.tsv2.amagi.tv/linear/amg00567-estrellamedia-estrellagames-estrellamedia/playlist.m3u8
-#EXTINF:-1 tvg-logo="https://i.imgur.com/2TWk8JT.png" group-title="42 - OTROS INTERNACIONALES", Canal 15 ILCE HD (Nacional)
+#EXTINF:-1 tvg-logo="https://i.imgur.com/2TWk8JT.png" group-title="41 - OTROS INTERNACIONALES", Canal 15 ILCE HD (Nacional)
 https://live-ilce.ovp-vivaro.digital/ovp-origin-abr/ngrp:6359ef999f3fb_all/playlist.m3u8
-#EXTINF:-1 tvg-logo="https://i.imgur.com/3fzB7zY.png" group-title="42 - OTROS INTERNACIONALES", Nueve TV HD (San Luis PotosÃ­)
+#EXTINF:-1 tvg-logo="https://i.imgur.com/3fzB7zY.png" group-title="41 - OTROS INTERNACIONALES", Nueve TV HD (San Luis PotosÃ­)
 https://5ca9af4645e15.streamlock.net/nuevetv/videonuevetv/.m3u8
-#EXTINF:-1 tvg-logo="https://i.imgur.com/g9j0ze8.png" group-title="42 - OTROS INTERNACIONALES", Turistik HD (Nacional)
+#EXTINF:-1 tvg-logo="https://i.imgur.com/g9j0ze8.png" group-title="41 - OTROS INTERNACIONALES", Turistik HD (Nacional)
 https://cdn1.cef-technology.com/stream_web/turistik/playlist.m3u8
-#EXTINF:-1 tvg-logo="https://i.imgur.com/79hrcx8.png" group-title="42 - OTROS INTERNACIONALES",Bitme HD (MÃ©xico)[Opc.1]
+#EXTINF:-1 tvg-logo="https://i.imgur.com/79hrcx8.png" group-title="41 - OTROS INTERNACIONALES",Bitme HD (MÃ©xico)[Opc.1]
 http://190.61.101.11:7050/play/a091/index.m3u8?hls
-#EXTINF:-1 tvg-logo="https://i.imgur.com/5qlVblr.png" group-title="42 - OTROS INTERNACIONALES", VB Media TV (MÃ©xico)
+#EXTINF:-1 tvg-logo="https://i.imgur.com/5qlVblr.png" group-title="41 - OTROS INTERNACIONALES", VB Media TV (MÃ©xico)
 https://capomo01-enitv.eninetworks.com/locales_vbmedia_publico/index.m3u8
-#EXTINF:-1 tvg-logo="https://i.postimg.cc/yx0fLNBc/mytime-movie-network-MÃ©xico-mx.png" group-title="42 - OTROS INTERNACIONALES", MyTime Movie Network (MÃ©xico)(ES)
+#EXTINF:-1 tvg-logo="https://i.postimg.cc/yx0fLNBc/mytime-movie-network-MÃ©xico-mx.png" group-title="41 - OTROS INTERNACIONALES", MyTime Movie Network (MÃ©xico)(ES)
 https://appletree-mytime-samsungmexico.amagi.tv/playlist.m3u8
-#EXTINF:-1 tvg-logo="https://upload.wikimedia.org/wikipedia/commons/thumb/6/6b/DistritoComediaLOGO2018.png/960px-DistritoComediaLOGO2018.png" group-title="42 - OTROS INTERNACIONALES",Distrito Comedia SD (Opc.1)
+#EXTINF:-1 tvg-logo="https://upload.wikimedia.org/wikipedia/commons/thumb/6/6b/DistritoComediaLOGO2018.png/960px-DistritoComediaLOGO2018.png" group-title="41 - OTROS INTERNACIONALES",Distrito Comedia SD (Opc.1)
 http://205.235.6.29:8000/play/a0z5/index.m3u8?hls
-#EXTINF:-1 tvg-logo="https://upload.wikimedia.org/wikipedia/commons/thumb/6/6b/DistritoComediaLOGO2018.png/960px-DistritoComediaLOGO2018.png" group-title="42 - OTROS INTERNACIONALES",Distrito Comedia HD (Opc.3)
+#EXTINF:-1 tvg-logo="https://upload.wikimedia.org/wikipedia/commons/thumb/6/6b/DistritoComediaLOGO2018.png/960px-DistritoComediaLOGO2018.png" group-title="41 - OTROS INTERNACIONALES",Distrito Comedia HD (Opc.3)
 http://190.60.48.150:8000/play/distrito-comedia/index.m3u8
-#EXTINF:-1 tvg-id="addonlatam-canal-canal-telemundo-mexico-mx" tvg-name="Telemundo OP2" tvg-logo="https://raw.githubusercontent.com/Droydr13/Addon-Latam-TV/main/logos/addonlatam-canal-canal-telemundo-mexico-mx.png?v=6b94453e" group-title="42 - OTROS INTERNACIONALES",Telemundo OP2
+#EXTINF:-1 tvg-id="addonlatam-canal-canal-telemundo-mexico-mx" tvg-name="Telemundo OP2" tvg-logo="https://raw.githubusercontent.com/Droydr13/Addon-Latam-TV/main/logos/addonlatam-canal-canal-telemundo-mexico-mx.png?v=6b94453e" group-title="41 - OTROS INTERNACIONALES",Telemundo OP2
 http://181.119.185.32:8000/play/a01r/index.m3u8?hls
-#EXTINF:-1 tvg-id="addonlatam-canal-canal-telemundo-mexico-mx" tvg-name="Telemundo OP4" tvg-logo="https://raw.githubusercontent.com/Droydr13/Addon-Latam-TV/main/logos/addonlatam-canal-canal-telemundo-mexico-mx.png?v=6b94453e" group-title="42 - OTROS INTERNACIONALES",Telemundo OP4
+#EXTINF:-1 tvg-id="addonlatam-canal-canal-telemundo-mexico-mx" tvg-name="Telemundo OP4" tvg-logo="https://raw.githubusercontent.com/Droydr13/Addon-Latam-TV/main/logos/addonlatam-canal-canal-telemundo-mexico-mx.png?v=6b94453e" group-title="41 - OTROS INTERNACIONALES",Telemundo OP4
 http://190.60.45.197:2222/play/a028/index.m3u8?hls
-#EXTINF:-1 group-title="42 - OTROS INTERNACIONALES",Latina HD
+#EXTINF:-1 group-title="41 - OTROS INTERNACIONALES",Latina HD
 http://181.225.96.99:8000/play/a08p/index.m3u8
-#EXTINF:-1 group-title="42 - OTROS INTERNACIONALES",Latina HD
+#EXTINF:-1 group-title="41 - OTROS INTERNACIONALES",Latina HD
 http://181.225.96.100:8000/play/a08p/index.m3u8
-#EXTINF:-1 group-title="42 - OTROS INTERNACIONALES",Latina HD
+#EXTINF:-1 group-title="41 - OTROS INTERNACIONALES",Latina HD
 http://181.225.96.98:8000/play/a08p/index.m3u8
-#EXTINF:-1 group-title="42 - OTROS INTERNACIONALES",Latina HD
+#EXTINF:-1 group-title="41 - OTROS INTERNACIONALES",Latina HD
 http://181.225.96.101:8000/play/a08p/index.m3u8
-#EXTINF:-1 group-title="42 - OTROS INTERNACIONALES",Latina HD
+#EXTINF:-1 group-title="41 - OTROS INTERNACIONALES",Latina HD
 http://181.225.96.102:8000/play/a08p/index.m3u8
-#EXTINF:-1 tvg-id="addonlatam-canal-canal-latina-sv" tvg-name="Latina PerÃº OP2" tvg-logo="https://raw.githubusercontent.com/Droydr13/Addon-Latam-TV/main/logos/addonlatam-canal-canal-latina-sv.png?v=6b94453e" group-title="42 - OTROS INTERNACIONALES",Latina PerÃº OP2
+#EXTINF:-1 tvg-id="addonlatam-canal-canal-latina-sv" tvg-name="Latina PerÃº OP2" tvg-logo="https://raw.githubusercontent.com/Droydr13/Addon-Latam-TV/main/logos/addonlatam-canal-canal-latina-sv.png?v=6b94453e" group-title="41 - OTROS INTERNACIONALES",Latina PerÃº OP2
 https://redirector.rudo.video/hls-video/plus226/latina2/latina2.smil/playlist.m3u8?PlaylistM3UCL
-#EXTINF:-1 tvg-id="addonlatam-canal-canal-latina-sv" tvg-name="Latina PerÃº OP3" tvg-logo="https://raw.githubusercontent.com/Droydr13/Addon-Latam-TV/main/logos/addonlatam-canal-canal-latina-sv.png?v=6b94453e" group-title="42 - OTROS INTERNACIONALES",Latina PerÃº OP3
+#EXTINF:-1 tvg-id="addonlatam-canal-canal-latina-sv" tvg-name="Latina PerÃº OP3" tvg-logo="https://raw.githubusercontent.com/Droydr13/Addon-Latam-TV/main/logos/addonlatam-canal-canal-latina-sv.png?v=6b94453e" group-title="41 - OTROS INTERNACIONALES",Latina PerÃº OP3
 https://redirector.rudo.video/hls-video/567ffde3fa319fadf3419efda25619456231dfea/latina/latina.smil/playlist.m3u8?PlaylistM3UCL
-#EXTINF:-1 tvg-id="addonlatam-canal-canal-exitosa-sv" tvg-name="Exitosa PerÃº" tvg-logo="https://raw.githubusercontent.com/Droydr13/Addon-Latam-TV/main/logos/addonlatam-canal-canal-exitosa-sv.png?v=6b94453e" group-title="42 - OTROS INTERNACIONALES",Exitosa PerÃº
+#EXTINF:-1 tvg-id="addonlatam-canal-canal-exitosa-sv" tvg-name="Exitosa PerÃº" tvg-logo="https://raw.githubusercontent.com/Droydr13/Addon-Latam-TV/main/logos/addonlatam-canal-canal-exitosa-sv.png?v=6b94453e" group-title="41 - OTROS INTERNACIONALES",Exitosa PerÃº
 https://streamtv.onliv3.online:1936/exito-tv/exito-tv/playlist.m3u8?PlaylistM3UCL
-#EXTINF:-1 tvg-id="addonlatam-canal-canal-foro-tv-sv" tvg-name="Foro TV PerÃº" tvg-logo="https://raw.githubusercontent.com/Droydr13/Addon-Latam-TV/main/logos/addonlatam-canal-canal-foro-tv-sv.png?v=6b94453e" group-title="42 - OTROS INTERNACIONALES",Foro TV PerÃº
+#EXTINF:-1 tvg-id="addonlatam-canal-canal-foro-tv-sv" tvg-name="Foro TV PerÃº" tvg-logo="https://raw.githubusercontent.com/Droydr13/Addon-Latam-TV/main/logos/addonlatam-canal-canal-foro-tv-sv.png?v=6b94453e" group-title="41 - OTROS INTERNACIONALES",Foro TV PerÃº
 https://mc.servidor.stream:19360/8274/8274.m3u8?PlaylistM3UCL
-#EXTINF:-1 tvg-id="addonlatam-canal-canal-atv-sv" tvg-name="ATV" tvg-logo="https://raw.githubusercontent.com/Droydr13/Addon-Latam-TV/main/logos/addonlatam-canal-canal-atv-sv.png?v=6b94453e" group-title="42 - OTROS INTERNACIONALES",ATV
+#EXTINF:-1 tvg-id="addonlatam-canal-canal-atv-sv" tvg-name="ATV" tvg-logo="https://raw.githubusercontent.com/Droydr13/Addon-Latam-TV/main/logos/addonlatam-canal-canal-atv-sv.png?v=6b94453e" group-title="41 - OTROS INTERNACIONALES",ATV
 http://181.224.255.210:8001/play/a0s6/index.m3u8?hls
-#EXTINF:-1 tvg-id="addonlatam-canal-canal-atv-sv" tvg-name="ATV OP3" tvg-logo="https://raw.githubusercontent.com/Droydr13/Addon-Latam-TV/main/logos/addonlatam-canal-canal-atv-sv.png?v=6b94453e" group-title="42 - OTROS INTERNACIONALES",ATV OP3
+#EXTINF:-1 tvg-id="addonlatam-canal-canal-atv-sv" tvg-name="ATV OP3" tvg-logo="https://raw.githubusercontent.com/Droydr13/Addon-Latam-TV/main/logos/addonlatam-canal-canal-atv-sv.png?v=6b94453e" group-title="41 - OTROS INTERNACIONALES",ATV OP3
 http://181.224.255.210:8001/play/a0r7/index.m3u8?hls
-#EXTINF:-1 tvg-id="addonlatam-canal-canal-telecafe-sv" tvg-name="TelecafÃ© OP2" tvg-logo="https://raw.githubusercontent.com/Droydr13/Addon-Latam-TV/main/logos/addonlatam-canal-canal-telecafe-sv.png?v=6b94453e" group-title="42 - OTROS INTERNACIONALES",TelecafÃ© OP2
+#EXTINF:-1 tvg-id="addonlatam-canal-canal-telecafe-sv" tvg-name="TelecafÃ© OP2" tvg-logo="https://raw.githubusercontent.com/Droydr13/Addon-Latam-TV/main/logos/addonlatam-canal-canal-telecafe-sv.png?v=6b94453e" group-title="41 - OTROS INTERNACIONALES",TelecafÃ© OP2
 http://190.60.45.197:2222/play/a048/index.m3u8?hls
-#EXTINF:-1 tvg-id="addonlatam-canal-corazon-fast" tvg-name="CorazÃ³n Fast" tvg-logo="https://raw.githubusercontent.com/Droydr13/Addon-Latam-TV/main/logos/addonlatam-canal-corazon-fast.png?v=6b94453e" group-title="42 - OTROS INTERNACIONALES",CorazÃ³n Fast
+#EXTINF:-1 tvg-id="addonlatam-canal-corazon-fast" tvg-name="CorazÃ³n Fast" tvg-logo="https://raw.githubusercontent.com/Droydr13/Addon-Latam-TV/main/logos/addonlatam-canal-corazon-fast.png?v=6b94453e" group-title="41 - OTROS INTERNACIONALES",CorazÃ³n Fast
 https://stream.ads.ottera.tv/playlist.m3u8?network_id=4826
-#EXTINF:-1 group-title="42 - OTROS INTERNACIONALES",ID HD
+#EXTINF:-1 group-title="41 - OTROS INTERNACIONALES",ID HD
 http://181.225.96.99:8000/play/a073/index.m3u8
-#EXTINF:-1 group-title="42 - OTROS INTERNACIONALES",ID HD
+#EXTINF:-1 group-title="41 - OTROS INTERNACIONALES",ID HD
 http://181.225.96.100:8000/play/a073/index.m3u8
-#EXTINF:-1 group-title="42 - OTROS INTERNACIONALES",ID HD
+#EXTINF:-1 group-title="41 - OTROS INTERNACIONALES",ID HD
 http://181.225.96.98:8000/play/a073/index.m3u8
-#EXTINF:-1 group-title="42 - OTROS INTERNACIONALES",ID HD
+#EXTINF:-1 group-title="41 - OTROS INTERNACIONALES",ID HD
 http://181.225.96.101:8000/play/a073/index.m3u8
-#EXTINF:-1 group-title="42 - OTROS INTERNACIONALES",ID HD
+#EXTINF:-1 group-title="41 - OTROS INTERNACIONALES",ID HD
 http://181.225.96.102:8000/play/a073/index.m3u8
-#EXTINF:-1 group-title="42 - OTROS INTERNACIONALES",NATGEO HD
+#EXTINF:-1 group-title="41 - OTROS INTERNACIONALES",NATGEO HD
 http://181.225.190.242:8000/play/a02i
-#EXTINF:-1 group-title="42 - OTROS INTERNACIONALES",Tv Agro
+#EXTINF:-1 group-title="41 - OTROS INTERNACIONALES",Tv Agro
 http://181.225.96.99:8000/play/a02m/index.m3u8
-#EXTINF:-1 group-title="42 - OTROS INTERNACIONALES",Tv Agro
+#EXTINF:-1 group-title="41 - OTROS INTERNACIONALES",Tv Agro
 http://181.225.96.100:8000/play/a02m/index.m3u8
-#EXTINF:-1 group-title="42 - OTROS INTERNACIONALES",Tv Agro
+#EXTINF:-1 group-title="41 - OTROS INTERNACIONALES",Tv Agro
 http://181.225.96.98:8000/play/a02m/index.m3u8
-#EXTINF:-1 group-title="42 - OTROS INTERNACIONALES",Tv Agro
+#EXTINF:-1 group-title="41 - OTROS INTERNACIONALES",Tv Agro
 http://181.225.96.101:8000/play/a02m/index.m3u8
-#EXTINF:-1 group-title="42 - OTROS INTERNACIONALES",Tv Agro
+#EXTINF:-1 group-title="41 - OTROS INTERNACIONALES",Tv Agro
 http://181.225.96.102:8000/play/a02m/index.m3u8
-#EXTINF:-1 group-title="42 - OTROS INTERNACIONALES",TV AGRO HD
+#EXTINF:-1 group-title="41 - OTROS INTERNACIONALES",TV AGRO HD
 http://181.225.190.242:8000/play/a03l
-#EXTINF:-1 group-title="42 - OTROS INTERNACIONALES",AE HD
+#EXTINF:-1 group-title="41 - OTROS INTERNACIONALES",AE HD
 http://181.225.96.99:8000/play/a063/index.m3u8
-#EXTINF:-1 group-title="42 - OTROS INTERNACIONALES",AE HD
+#EXTINF:-1 group-title="41 - OTROS INTERNACIONALES",AE HD
 http://181.225.96.100:8000/play/a063/index.m3u8
-#EXTINF:-1 group-title="42 - OTROS INTERNACIONALES",AE HD
+#EXTINF:-1 group-title="41 - OTROS INTERNACIONALES",AE HD
 http://181.225.96.98:8000/play/a063/index.m3u8
-#EXTINF:-1 group-title="42 - OTROS INTERNACIONALES",AE HD
+#EXTINF:-1 group-title="41 - OTROS INTERNACIONALES",AE HD
 http://181.225.96.101:8000/play/a063/index.m3u8
-#EXTINF:-1 group-title="42 - OTROS INTERNACIONALES",AE HD
+#EXTINF:-1 group-title="41 - OTROS INTERNACIONALES",AE HD
 http://181.225.96.102:8000/play/a063/index.m3u8
-#EXTINF:-1 group-title="42 - OTROS INTERNACIONALES",FMH ATLAS
+#EXTINF:-1 group-title="41 - OTROS INTERNACIONALES",FMH ATLAS
 http://181.225.96.99:8000/play/a01u/index.m3u8
-#EXTINF:-1 group-title="42 - OTROS INTERNACIONALES",FMH ATLAS
+#EXTINF:-1 group-title="41 - OTROS INTERNACIONALES",FMH ATLAS
 http://181.225.96.100:8000/play/a01u/index.m3u8
-#EXTINF:-1 group-title="42 - OTROS INTERNACIONALES",FMH ATLAS
+#EXTINF:-1 group-title="41 - OTROS INTERNACIONALES",FMH ATLAS
 http://181.225.96.98:8000/play/a01u/index.m3u8
-#EXTINF:-1 group-title="42 - OTROS INTERNACIONALES",FMH ATLAS
+#EXTINF:-1 group-title="41 - OTROS INTERNACIONALES",FMH ATLAS
 http://181.225.96.101:8000/play/a01u/index.m3u8
-#EXTINF:-1 group-title="42 - OTROS INTERNACIONALES",FMH ATLAS
+#EXTINF:-1 group-title="41 - OTROS INTERNACIONALES",FMH ATLAS
 http://181.225.96.102:8000/play/a01u/index.m3u8
-#EXTINF:-1 tvg-id="addonlatam-canal-canal-tlc-mx" tvg-name="TLC" tvg-logo="https://raw.githubusercontent.com/Droydr13/Addon-Latam-TV/main/logos/addonlatam-canal-canal-tlc-mx.png?v=6b94453e" group-title="42 - OTROS INTERNACIONALES",TLC
+#EXTINF:-1 tvg-id="addonlatam-canal-canal-tlc-mx" tvg-name="TLC" tvg-logo="https://raw.githubusercontent.com/Droydr13/Addon-Latam-TV/main/logos/addonlatam-canal-canal-tlc-mx.png?v=6b94453e" group-title="41 - OTROS INTERNACIONALES",TLC
 http://181.224.255.210:8001/play/a0mn/index.m3u8?hls
-#EXTINF:-1 tvg-id="addonlatam-canal-canal-a-e-sv" tvg-name="A&E OP2" tvg-logo="https://raw.githubusercontent.com/Droydr13/Addon-Latam-TV/main/logos/addonlatam-canal-canal-a-e-sv.png?v=6b94453e" group-title="42 - OTROS INTERNACIONALES",A&E OP2
+#EXTINF:-1 tvg-id="addonlatam-canal-canal-a-e-sv" tvg-name="A&E OP2" tvg-logo="https://raw.githubusercontent.com/Droydr13/Addon-Latam-TV/main/logos/addonlatam-canal-canal-a-e-sv.png?v=6b94453e" group-title="41 - OTROS INTERNACIONALES",A&E OP2
 http://181.119.185.32:8000/play/a00i/index.m3u8?hls
-#EXTINF:-1 tvg-id="addonlatam-canal-canal-a-e-sv" tvg-name="A&E OP3" tvg-logo="https://raw.githubusercontent.com/Droydr13/Addon-Latam-TV/main/logos/addonlatam-canal-canal-a-e-sv.png?v=6b94453e" group-title="42 - OTROS INTERNACIONALES",A&E OP3
+#EXTINF:-1 tvg-id="addonlatam-canal-canal-a-e-sv" tvg-name="A&E OP3" tvg-logo="https://raw.githubusercontent.com/Droydr13/Addon-Latam-TV/main/logos/addonlatam-canal-canal-a-e-sv.png?v=6b94453e" group-title="41 - OTROS INTERNACIONALES",A&E OP3
 http://181.224.255.210:8001/play/a0edfhg/index.m3u8?hls
-#EXTINF:-1 group-title="42 - OTROS INTERNACIONALES",DW EspaÃ±ol
+#EXTINF:-1 group-title="41 - OTROS INTERNACIONALES",DW EspaÃ±ol
 http://181.225.96.99:8000/play/a07u/index.m3u8
-#EXTINF:-1 group-title="42 - OTROS INTERNACIONALES",DW EspaÃ±ol
+#EXTINF:-1 group-title="41 - OTROS INTERNACIONALES",DW EspaÃ±ol
 http://181.225.96.100:8000/play/a07u/index.m3u8
-#EXTINF:-1 group-title="42 - OTROS INTERNACIONALES",DW EspaÃ±ol
+#EXTINF:-1 group-title="41 - OTROS INTERNACIONALES",DW EspaÃ±ol
 http://181.225.96.98:8000/play/a07u/index.m3u8
-#EXTINF:-1 group-title="42 - OTROS INTERNACIONALES",DW EspaÃ±ol
+#EXTINF:-1 group-title="41 - OTROS INTERNACIONALES",DW EspaÃ±ol
 http://181.225.96.101:8000/play/a07u/index.m3u8
-#EXTINF:-1 group-title="42 - OTROS INTERNACIONALES",DW EspaÃ±ol
+#EXTINF:-1 group-title="41 - OTROS INTERNACIONALES",DW EspaÃ±ol
 http://181.225.96.102:8000/play/a07u/index.m3u8
-#EXTINF:-1 tvg-logo="https://graph.facebook.com/TRECEtves/picture?width=200&height=200" group-title="42 - OTROS INTERNACIONALES",Trece
+#EXTINF:-1 tvg-logo="https://graph.facebook.com/TRECEtves/picture?width=200&height=200" group-title="41 - OTROS INTERNACIONALES",Trece
 http://181.225.96.99:8000/play/a08e/index.m3u8
-#EXTINF:-1 tvg-logo="https://graph.facebook.com/TRECEtves/picture?width=200&height=200" group-title="42 - OTROS INTERNACIONALES",Trece
+#EXTINF:-1 tvg-logo="https://graph.facebook.com/TRECEtves/picture?width=200&height=200" group-title="41 - OTROS INTERNACIONALES",Trece
 http://181.225.96.100:8000/play/a08e/index.m3u8
-#EXTINF:-1 tvg-logo="https://graph.facebook.com/TRECEtves/picture?width=200&height=200" group-title="42 - OTROS INTERNACIONALES",Trece
+#EXTINF:-1 tvg-logo="https://graph.facebook.com/TRECEtves/picture?width=200&height=200" group-title="41 - OTROS INTERNACIONALES",Trece
 http://181.225.96.98:8000/play/a08e/index.m3u8
-#EXTINF:-1 tvg-logo="https://graph.facebook.com/TRECEtves/picture?width=200&height=200" group-title="42 - OTROS INTERNACIONALES",Trece
+#EXTINF:-1 tvg-logo="https://graph.facebook.com/TRECEtves/picture?width=200&height=200" group-title="41 - OTROS INTERNACIONALES",Trece
 http://181.225.96.101:8000/play/a08e/index.m3u8
-#EXTINF:-1 tvg-logo="https://graph.facebook.com/TRECEtves/picture?width=200&height=200" group-title="42 - OTROS INTERNACIONALES",Trece
+#EXTINF:-1 tvg-logo="https://graph.facebook.com/TRECEtves/picture?width=200&height=200" group-title="41 - OTROS INTERNACIONALES",Trece
 http://181.225.96.102:8000/play/a08e/index.m3u8
-#EXTINF:-1 tvg-id="addonlatam-canal-canal-milenio-tv-mx" tvg-name="Milenio TelevisiÃ³n" tvg-logo="https://raw.githubusercontent.com/Droydr13/Addon-Latam-TV/main/logos/addonlatam-canal-canal-milenio-tv-mx.png?v=6b94453e" group-title="42 - OTROS INTERNACIONALES",Milenio TelevisiÃ³n
+#EXTINF:-1 tvg-id="addonlatam-canal-canal-milenio-tv-mx" tvg-name="Milenio TelevisiÃ³n" tvg-logo="https://raw.githubusercontent.com/Droydr13/Addon-Latam-TV/main/logos/addonlatam-canal-canal-milenio-tv-mx.png?v=6b94453e" group-title="41 - OTROS INTERNACIONALES",Milenio TelevisiÃ³n
 https://stream.ads.ottera.tv/playlist.m3u8?network_id=6403
-#EXTINF:-1 tvg-id="addonlatam-canal-canal-dw-espanol-sv" tvg-name="DW EspaÃ±ol" tvg-logo="https://raw.githubusercontent.com/Droydr13/Addon-Latam-TV/main/logos/addonlatam-canal-canal-dw-espanol-sv.png?v=6b94453e" group-title="42 - OTROS INTERNACIONALES",DW EspaÃ±ol
+#EXTINF:-1 tvg-id="addonlatam-canal-canal-dw-espanol-sv" tvg-name="DW EspaÃ±ol" tvg-logo="https://raw.githubusercontent.com/Droydr13/Addon-Latam-TV/main/logos/addonlatam-canal-canal-dw-espanol-sv.png?v=6b94453e" group-title="41 - OTROS INTERNACIONALES",DW EspaÃ±ol
 http://181.224.255.210:8001/play/a0rj/index.m3u8?hls
-#EXTINF:-1 group-title="42 - OTROS INTERNACIONALES",E! HD
+#EXTINF:-1 group-title="41 - OTROS INTERNACIONALES",E! HD
 http://181.225.190.242:8000/play/a01i
-#EXTINF:-1 tvg-logo="https://upload.wikimedia.org/wikipedia/commons/thumb/7/74/TLC_Logo.svg/960px-TLC_Logo.svg.png" group-title="42 - OTROS INTERNACIONALES",TLC
+#EXTINF:-1 tvg-logo="https://upload.wikimedia.org/wikipedia/commons/thumb/7/74/TLC_Logo.svg/960px-TLC_Logo.svg.png" group-title="41 - OTROS INTERNACIONALES",TLC
 http://181.225.96.99:8000/play/a05r/index.m3u8
-#EXTINF:-1 tvg-logo="https://upload.wikimedia.org/wikipedia/commons/thumb/7/74/TLC_Logo.svg/960px-TLC_Logo.svg.png" group-title="42 - OTROS INTERNACIONALES",TLC
+#EXTINF:-1 tvg-logo="https://upload.wikimedia.org/wikipedia/commons/thumb/7/74/TLC_Logo.svg/960px-TLC_Logo.svg.png" group-title="41 - OTROS INTERNACIONALES",TLC
 http://181.225.96.100:8000/play/a05r/index.m3u8
-#EXTINF:-1 tvg-logo="https://upload.wikimedia.org/wikipedia/commons/thumb/7/74/TLC_Logo.svg/960px-TLC_Logo.svg.png" group-title="42 - OTROS INTERNACIONALES",TLC
+#EXTINF:-1 tvg-logo="https://upload.wikimedia.org/wikipedia/commons/thumb/7/74/TLC_Logo.svg/960px-TLC_Logo.svg.png" group-title="41 - OTROS INTERNACIONALES",TLC
 http://181.225.96.98:8000/play/a05r/index.m3u8
-#EXTINF:-1 tvg-logo="https://upload.wikimedia.org/wikipedia/commons/thumb/7/74/TLC_Logo.svg/960px-TLC_Logo.svg.png" group-title="42 - OTROS INTERNACIONALES",TLC
+#EXTINF:-1 tvg-logo="https://upload.wikimedia.org/wikipedia/commons/thumb/7/74/TLC_Logo.svg/960px-TLC_Logo.svg.png" group-title="41 - OTROS INTERNACIONALES",TLC
 http://181.225.96.101:8000/play/a05r/index.m3u8
-#EXTINF:-1 tvg-logo="https://upload.wikimedia.org/wikipedia/commons/thumb/7/74/TLC_Logo.svg/960px-TLC_Logo.svg.png" group-title="42 - OTROS INTERNACIONALES",TLC
+#EXTINF:-1 tvg-logo="https://upload.wikimedia.org/wikipedia/commons/thumb/7/74/TLC_Logo.svg/960px-TLC_Logo.svg.png" group-title="41 - OTROS INTERNACIONALES",TLC
 http://181.225.96.102:8000/play/a05r/index.m3u8
-#EXTINF:-1 tvg-logo="https://upload.wikimedia.org/wikipedia/commons/thumb/7/74/TLC_Logo.svg/960px-TLC_Logo.svg.png" group-title="42 - OTROS INTERNACIONALES",TLC HD
+#EXTINF:-1 tvg-logo="https://upload.wikimedia.org/wikipedia/commons/thumb/7/74/TLC_Logo.svg/960px-TLC_Logo.svg.png" group-title="41 - OTROS INTERNACIONALES",TLC HD
 http://181.225.190.242:8000/play/a03e
-#EXTINF:-1 tvg-logo="https://img.static-ottera.com/prod/run/linear_channel/logo/YECKAbCgFevzZ29V9z63YYJBzO_2PHeK42PRTrTirgg.jpg" group-title="42 - OTROS INTERNACIONALES", MyTime Movie Network (RuntimeTV)(ES)
+#EXTINF:-1 tvg-logo="https://img.static-ottera.com/prod/run/linear_channel/logo/YECKAbCgFevzZ29V9z63YYJBzO_2PHeK42PRTrTirgg.jpg" group-title="41 - OTROS INTERNACIONALES", MyTime Movie Network (RuntimeTV)(ES)
 https://cdn-uw2-prod.tsv2.amagi.tv/linear/amg00500-studiocitypictu-mytimespanish-runtimees/playlist.m3u8
-#EXTINF:-1 tvg-logo="https://upload.wikimedia.org/wikipedia/commons/thumb/7/74/TLC_Logo.svg/960px-TLC_Logo.svg.png" group-title="42 - OTROS INTERNACIONALES",TLC SD
+#EXTINF:-1 tvg-logo="https://upload.wikimedia.org/wikipedia/commons/thumb/7/74/TLC_Logo.svg/960px-TLC_Logo.svg.png" group-title="41 - OTROS INTERNACIONALES",TLC SD
 http://186.148.196.100:8000/play/a00p
-#EXTINF:-1 tvg-logo="https://upload.wikimedia.org/wikipedia/commons/thumb/7/74/TLC_Logo.svg/960px-TLC_Logo.svg.png" group-title="42 - OTROS INTERNACIONALES",TLC SD [Opc.2]
+#EXTINF:-1 tvg-logo="https://upload.wikimedia.org/wikipedia/commons/thumb/7/74/TLC_Logo.svg/960px-TLC_Logo.svg.png" group-title="41 - OTROS INTERNACIONALES",TLC SD [Opc.2]
 http://179.60.224.196:8000/play/a0f3/index.m3u8
-#EXTINF:-1 tvg-id="addonlatam-canal-canal-maria-vision-mx" tvg-name="MarÃ­a VisiÃ³n" tvg-logo="https://raw.githubusercontent.com/Droydr13/Addon-Latam-TV/main/logos/addonlatam-canal-canal-maria-vision-mx.png?v=6b94453e" group-title="42 - OTROS INTERNACIONALES",MarÃ­a VisiÃ³n
+#EXTINF:-1 tvg-id="addonlatam-canal-canal-maria-vision-mx" tvg-name="MarÃ­a VisiÃ³n" tvg-logo="https://raw.githubusercontent.com/Droydr13/Addon-Latam-TV/main/logos/addonlatam-canal-canal-maria-vision-mx.png?v=6b94453e" group-title="41 - OTROS INTERNACIONALES",MarÃ­a VisiÃ³n
 https://1601580044.rsc.cdn77.org/live/_jcn_/amls:Mariavision/playlist.m3u8
-#EXTINF:-1 group-title="42 - OTROS INTERNACIONALES",LA KALLE
+#EXTINF:-1 group-title="41 - OTROS INTERNACIONALES",LA KALLE
 http://181.225.96.99:8000/play/a00d/index.m3u8
-#EXTINF:-1 group-title="42 - OTROS INTERNACIONALES",LA KALLE
+#EXTINF:-1 group-title="41 - OTROS INTERNACIONALES",LA KALLE
 http://181.225.96.100:8000/play/a00d/index.m3u8
-#EXTINF:-1 group-title="42 - OTROS INTERNACIONALES",LA KALLE
+#EXTINF:-1 group-title="41 - OTROS INTERNACIONALES",LA KALLE
 http://181.225.96.98:8000/play/a00d/index.m3u8
-#EXTINF:-1 group-title="42 - OTROS INTERNACIONALES",LA KALLE
+#EXTINF:-1 group-title="41 - OTROS INTERNACIONALES",LA KALLE
 http://181.225.96.101:8000/play/a00d/index.m3u8
-#EXTINF:-1 group-title="42 - OTROS INTERNACIONALES",LA KALLE
+#EXTINF:-1 group-title="41 - OTROS INTERNACIONALES",LA KALLE
 http://181.225.96.102:8000/play/a00d/index.m3u8
-#EXTINF:-1 group-title="42 - OTROS INTERNACIONALES",LA KALLE HD
+#EXTINF:-1 group-title="41 - OTROS INTERNACIONALES",LA KALLE HD
 http://181.225.190.242:8000/play/a028
-#EXTINF:-1 group-title="42 - OTROS INTERNACIONALES",LA MEGA
+#EXTINF:-1 group-title="41 - OTROS INTERNACIONALES",LA MEGA
 http://181.225.96.99:8000/play/a090/index.m3u8
-#EXTINF:-1 group-title="42 - OTROS INTERNACIONALES",LA MEGA
+#EXTINF:-1 group-title="41 - OTROS INTERNACIONALES",LA MEGA
 http://181.225.96.100:8000/play/a090/index.m3u8
-#EXTINF:-1 group-title="42 - OTROS INTERNACIONALES",LA MEGA
+#EXTINF:-1 group-title="41 - OTROS INTERNACIONALES",LA MEGA
 http://181.225.96.98:8000/play/a090/index.m3u8
-#EXTINF:-1 group-title="42 - OTROS INTERNACIONALES",LA MEGA
+#EXTINF:-1 group-title="41 - OTROS INTERNACIONALES",LA MEGA
 http://181.225.96.101:8000/play/a090/index.m3u8
-#EXTINF:-1 group-title="42 - OTROS INTERNACIONALES",LA MEGA
+#EXTINF:-1 group-title="41 - OTROS INTERNACIONALES",LA MEGA
 http://181.225.96.102:8000/play/a090/index.m3u8
-#EXTINF:-1 group-title="42 - OTROS INTERNACIONALES",HEI HD
+#EXTINF:-1 group-title="41 - OTROS INTERNACIONALES",HEI HD
 http://181.225.96.99:8000/play/a067/index.m3u8
-#EXTINF:-1 group-title="42 - OTROS INTERNACIONALES",HEI HD
+#EXTINF:-1 group-title="41 - OTROS INTERNACIONALES",HEI HD
 http://181.225.96.100:8000/play/a067/index.m3u8
-#EXTINF:-1 group-title="42 - OTROS INTERNACIONALES",HEI HD
+#EXTINF:-1 group-title="41 - OTROS INTERNACIONALES",HEI HD
 http://181.225.96.98:8000/play/a067/index.m3u8
-#EXTINF:-1 group-title="42 - OTROS INTERNACIONALES",HEI HD
+#EXTINF:-1 group-title="41 - OTROS INTERNACIONALES",HEI HD
 http://181.225.96.101:8000/play/a067/index.m3u8
-#EXTINF:-1 group-title="42 - OTROS INTERNACIONALES",HEI HD
+#EXTINF:-1 group-title="41 - OTROS INTERNACIONALES",HEI HD
 http://181.225.96.102:8000/play/a067/index.m3u8
-#EXTINF:-1 tvg-id="addonlatam-canal-m2otv" tvg-name="m2o TV" tvg-logo="https://raw.githubusercontent.com/Droydr13/Addon-Latam-TV/main/logos/addonlatam-canal-m2otv.png?v=6b94453e" group-title="42 - OTROS INTERNACIONALES",m2o TV
+#EXTINF:-1 tvg-id="addonlatam-canal-m2otv" tvg-name="m2o TV" tvg-logo="https://raw.githubusercontent.com/Droydr13/Addon-Latam-TV/main/logos/addonlatam-canal-m2otv.png?v=6b94453e" group-title="41 - OTROS INTERNACIONALES",m2o TV
 https://streamcdne2-4c4b867c89244861ac216426883d1ad0.msvdn.net/live/S62628868/uhdWBlkC1AoO/playlist.m3u8
-#EXTINF:-1 tvg-id="addonlatam-canal-canal-retro-tv-sv" tvg-name="Retro TV" tvg-logo="https://raw.githubusercontent.com/Droydr13/Addon-Latam-TV/main/logos/addonlatam-canal-canal-retro-tv-sv.png?v=6b94453e" group-title="42 - OTROS INTERNACIONALES",Retro TV
+#EXTINF:-1 tvg-id="addonlatam-canal-canal-retro-tv-sv" tvg-name="Retro TV" tvg-logo="https://raw.githubusercontent.com/Droydr13/Addon-Latam-TV/main/logos/addonlatam-canal-canal-retro-tv-sv.png?v=6b94453e" group-title="41 - OTROS INTERNACIONALES",Retro TV
 http://stream.mediawork.cz/retrotv/retrotvHQ1/playlist.m3u8
-#EXTINF:-1 tvg-id="addonlatam-canal-canal-salsagorda-television-sv" tvg-name="Salsagorda Television Estados Unidos" tvg-logo="https://raw.githubusercontent.com/Droydr13/Addon-Latam-TV/main/logos/addonlatam-canal-canal-salsagorda-television-sv.png?v=6b94453e" group-title="42 - OTROS INTERNACIONALES",Salsagorda Television Estados Unidos
+#EXTINF:-1 tvg-id="addonlatam-canal-canal-salsagorda-television-sv" tvg-name="Salsagorda Television Estados Unidos" tvg-logo="https://raw.githubusercontent.com/Droydr13/Addon-Latam-TV/main/logos/addonlatam-canal-canal-salsagorda-television-sv.png?v=6b94453e" group-title="41 - OTROS INTERNACIONALES",Salsagorda Television Estados Unidos
 https://www.televinterserver.com:2020/salsagordatvs/salsagordatvs.m3u8?PlaylistM3UCL
-#EXTINF:-1 tvg-id="addonlatam-canal-canal-70s-hits-sv" tvg-name="70s Hits" tvg-logo="https://raw.githubusercontent.com/Droydr13/Addon-Latam-TV/main/logos/addonlatam-canal-canal-70s-hits-sv.png?v=6b94453e" group-title="42 - OTROS INTERNACIONALES",70s Hits
+#EXTINF:-1 tvg-id="addonlatam-canal-canal-70s-hits-sv" tvg-name="70s Hits" tvg-logo="https://raw.githubusercontent.com/Droydr13/Addon-Latam-TV/main/logos/addonlatam-canal-canal-70s-hits-sv.png?v=6b94453e" group-title="41 - OTROS INTERNACIONALES",70s Hits
 http://190.60.45.197:2222/play/a0fr/index.m3u8?hls
-#EXTINF:-1 tvg-id="addonlatam-canal-canal-80s-hits-sv" tvg-name="80s Hits" tvg-logo="https://raw.githubusercontent.com/Droydr13/Addon-Latam-TV/main/logos/addonlatam-canal-canal-80s-hits-sv.png?v=6b94453e" group-title="42 - OTROS INTERNACIONALES",80s Hits
+#EXTINF:-1 tvg-id="addonlatam-canal-canal-80s-hits-sv" tvg-name="80s Hits" tvg-logo="https://raw.githubusercontent.com/Droydr13/Addon-Latam-TV/main/logos/addonlatam-canal-canal-80s-hits-sv.png?v=6b94453e" group-title="41 - OTROS INTERNACIONALES",80s Hits
 http://190.60.45.197:2222/play/a0fs/index.m3u8?hls
-#EXTINF:-1 tvg-id="addonlatam-canal-canal-reggae-sv" tvg-name="Reggae" tvg-logo="https://raw.githubusercontent.com/Droydr13/Addon-Latam-TV/main/logos/addonlatam-canal-canal-reggae-sv.png?v=6b94453e" group-title="42 - OTROS INTERNACIONALES",Reggae
+#EXTINF:-1 tvg-id="addonlatam-canal-canal-reggae-sv" tvg-name="Reggae" tvg-logo="https://raw.githubusercontent.com/Droydr13/Addon-Latam-TV/main/logos/addonlatam-canal-canal-reggae-sv.png?v=6b94453e" group-title="41 - OTROS INTERNACIONALES",Reggae
 http://190.60.45.197:2222/play/a0ft/index.m3u8?hls
-#EXTINF:-1 tvg-id="" tvg-name="Latina" tvg-logo="http://108.175.13.7/logo/1fe4f64e87c4fa5c42cc7620.png" group-title="42 - OTROS INTERNACIONALES",🟢 P3 - Latina
+#EXTINF:-1 tvg-id="" tvg-name="Latina" tvg-logo="http://108.175.13.7/logo/1fe4f64e87c4fa5c42cc7620.png" group-title="41 - OTROS INTERNACIONALES",🟢 P3 - Latina
 http://108.175.13.7/live/8cc3580e-7f08-460b-949b-d9044f41d581/75d2ab2e0c4f85d3/index.m3u8
-#EXTINF:-1 tvg-id="" tvg-name="Space" tvg-logo="http://108.175.13.7/logo/bb76a3ca0713f7cbf65c565f.png" group-title="42 - OTROS INTERNACIONALES",🟢 P3 - Space
+#EXTINF:-1 tvg-id="" tvg-name="Space" tvg-logo="http://108.175.13.7/logo/bb76a3ca0713f7cbf65c565f.png" group-title="41 - OTROS INTERNACIONALES",🟢 P3 - Space
 http://108.175.13.7/live/8cc3580e-7f08-460b-949b-d9044f41d581/f2d4e061469df86b/index.m3u8
-#EXTINF:-1 tvg-id="" tvg-name="Warner Bros TV" tvg-logo="http://108.175.13.7/logo/b82513c63d4ab9ceedf710e7.png" group-title="42 - OTROS INTERNACIONALES",🟢 P3 - Warner Bros TV
+#EXTINF:-1 tvg-id="" tvg-name="Warner Bros TV" tvg-logo="http://108.175.13.7/logo/b82513c63d4ab9ceedf710e7.png" group-title="41 - OTROS INTERNACIONALES",🟢 P3 - Warner Bros TV
 http://108.175.13.7/live/8cc3580e-7f08-460b-949b-d9044f41d581/6ff5097f46d20384/index.m3u8
-#EXTINF:-1 tvg-id="" tvg-name="TNT" tvg-logo="http://108.175.13.7/logo/5eeee5315125da9d3190aaa1.png" group-title="42 - OTROS INTERNACIONALES",🟢 P3 - TNT
+#EXTINF:-1 tvg-id="" tvg-name="TNT" tvg-logo="http://108.175.13.7/logo/5eeee5315125da9d3190aaa1.png" group-title="41 - OTROS INTERNACIONALES",🟢 P3 - TNT
 http://108.175.13.7/live/8cc3580e-7f08-460b-949b-d9044f41d581/61fae734503136dd/index.m3u8
-#EXTINF:-1 tvg-id="" tvg-name="Star Channel" tvg-logo="http://108.175.13.7/logo/1dc16270259ff8ffad574909.png" group-title="42 - OTROS INTERNACIONALES",🟢 P3 - Star Channel
+#EXTINF:-1 tvg-id="" tvg-name="Star Channel" tvg-logo="http://108.175.13.7/logo/1dc16270259ff8ffad574909.png" group-title="41 - OTROS INTERNACIONALES",🟢 P3 - Star Channel
 http://108.175.13.7/live/8cc3580e-7f08-460b-949b-d9044f41d581/b2e54744905709eb/index.m3u8
-#EXTINF:-1 tvg-id="" tvg-name="Cinemax" tvg-logo="http://108.175.13.7/logo/d463a354d8ba386f1560b293.png" group-title="42 - OTROS INTERNACIONALES",🟢 P3 - Cinemax
+#EXTINF:-1 tvg-id="" tvg-name="Cinemax" tvg-logo="http://108.175.13.7/logo/d463a354d8ba386f1560b293.png" group-title="41 - OTROS INTERNACIONALES",🟢 P3 - Cinemax
 http://108.175.13.7/live/8cc3580e-7f08-460b-949b-d9044f41d581/ebeb6bb536acdd6d/index.m3u8
-#EXTINF:-1 tvg-id="" tvg-name="Cinecanal" tvg-logo="http://108.175.13.7/logo/f0b309548f6ea13180389c32.png" group-title="42 - OTROS INTERNACIONALES",🟢 P3 - Cinecanal
+#EXTINF:-1 tvg-id="" tvg-name="Cinecanal" tvg-logo="http://108.175.13.7/logo/f0b309548f6ea13180389c32.png" group-title="41 - OTROS INTERNACIONALES",🟢 P3 - Cinecanal
 http://108.175.13.7/live/8cc3580e-7f08-460b-949b-d9044f41d581/6708462a28b4a286/index.m3u8
-#EXTINF:-1 tvg-id="" tvg-name="Telemundo Miami" tvg-logo="http://108.175.13.7/logo/c6c364930b3a99b79417fdea.png" group-title="42 - OTROS INTERNACIONALES",🟢 P3 - Telemundo Miami
+#EXTINF:-1 tvg-id="" tvg-name="Telemundo Miami" tvg-logo="http://108.175.13.7/logo/c6c364930b3a99b79417fdea.png" group-title="41 - OTROS INTERNACIONALES",🟢 P3 - Telemundo Miami
 http://108.175.13.7/live/8cc3580e-7f08-460b-949b-d9044f41d581/7e27b2d35c953a7c/index.m3u8
-#EXTINF:-1 tvg-id="" tvg-name="Univision" tvg-logo="http://108.175.13.7/logo/bfc6f07beb82c60c1805f897.png" group-title="42 - OTROS INTERNACIONALES",🟢 P3 - Univision
+#EXTINF:-1 tvg-id="" tvg-name="Univision" tvg-logo="http://108.175.13.7/logo/bfc6f07beb82c60c1805f897.png" group-title="41 - OTROS INTERNACIONALES",🟢 P3 - Univision
 http://108.175.13.7/live/8cc3580e-7f08-460b-949b-d9044f41d581/40b6578fed6d0829/index.m3u8
-#EXTINF:-1 tvg-id="" tvg-name="FX" tvg-logo="http://108.175.13.7/logo/732088a279d39d1279c87b9e.png" group-title="42 - OTROS INTERNACIONALES",🟢 P3 - FX
+#EXTINF:-1 tvg-id="" tvg-name="FX" tvg-logo="http://108.175.13.7/logo/732088a279d39d1279c87b9e.png" group-title="41 - OTROS INTERNACIONALES",🟢 P3 - FX
 http://108.175.13.7/live/8cc3580e-7f08-460b-949b-d9044f41d581/ff0f8ba6ea9986d2/index.m3u8
-#EXTINF:-1 tvg-id="" tvg-name="Golden Edge" tvg-logo="http://108.175.13.7/logo/71e0cbb618c72d7ae2b132f3.png" group-title="42 - OTROS INTERNACIONALES",🟢 P3 - Golden Edge
+#EXTINF:-1 tvg-id="" tvg-name="Golden Edge" tvg-logo="http://108.175.13.7/logo/71e0cbb618c72d7ae2b132f3.png" group-title="41 - OTROS INTERNACIONALES",🟢 P3 - Golden Edge
 http://108.175.13.7/live/8cc3580e-7f08-460b-949b-d9044f41d581/429536ceefe7a6e3/index.m3u8
-#EXTINF:-1 tvg-id="" tvg-name="AXN" tvg-logo="http://108.175.13.7/logo/64f3604b57f457dd72ddf9bd.png" group-title="42 - OTROS INTERNACIONALES",🟢 P3 - AXN
+#EXTINF:-1 tvg-id="" tvg-name="AXN" tvg-logo="http://108.175.13.7/logo/64f3604b57f457dd72ddf9bd.png" group-title="41 - OTROS INTERNACIONALES",🟢 P3 - AXN
 http://108.175.13.7/live/8cc3580e-7f08-460b-949b-d9044f41d581/c15b3ee2cf76092b/index.m3u8
-#EXTINF:-1 tvg-id="" tvg-name="Universal TV" tvg-logo="http://108.175.13.7/logo/9246f8efe92cbf1ac93e6c47.png" group-title="42 - OTROS INTERNACIONALES",🟢 P3 - Universal TV
+#EXTINF:-1 tvg-id="" tvg-name="Universal TV" tvg-logo="http://108.175.13.7/logo/9246f8efe92cbf1ac93e6c47.png" group-title="41 - OTROS INTERNACIONALES",🟢 P3 - Universal TV
 http://108.175.13.7/live/8cc3580e-7f08-460b-949b-d9044f41d581/caedcd7297a5e70a/index.m3u8
-#EXTINF:-1 tvg-id="" tvg-name="Studio Universal" tvg-logo="http://108.175.13.7/logo/1404ca91f17cf837cf4996c2.png" group-title="42 - OTROS INTERNACIONALES",🟢 P3 - Studio Universal
+#EXTINF:-1 tvg-id="" tvg-name="Studio Universal" tvg-logo="http://108.175.13.7/logo/1404ca91f17cf837cf4996c2.png" group-title="41 - OTROS INTERNACIONALES",🟢 P3 - Studio Universal
 http://108.175.13.7/live/8cc3580e-7f08-460b-949b-d9044f41d581/82e80b126853fdfc/index.m3u8
-#EXTINF:-1 tvg-id="" tvg-name="AMC" tvg-logo="http://108.175.13.7/logo/0ce27aea0c906701044fab3a.png" group-title="42 - OTROS INTERNACIONALES",🟢 P3 - AMC
+#EXTINF:-1 tvg-id="" tvg-name="AMC" tvg-logo="http://108.175.13.7/logo/0ce27aea0c906701044fab3a.png" group-title="41 - OTROS INTERNACIONALES",🟢 P3 - AMC
 http://108.175.13.7/live/8cc3580e-7f08-460b-949b-d9044f41d581/256f6061fc501457/index.m3u8
-#EXTINF:-1 tvg-id="" tvg-name="Disney Channel" tvg-logo="http://108.175.13.7/logo/a5ad2327867e38efe6c61b96.png" group-title="42 - OTROS INTERNACIONALES",🟢 P3 - Disney Channel
+#EXTINF:-1 tvg-id="" tvg-name="Disney Channel" tvg-logo="http://108.175.13.7/logo/a5ad2327867e38efe6c61b96.png" group-title="41 - OTROS INTERNACIONALES",🟢 P3 - Disney Channel
 http://108.175.13.7/live/8cc3580e-7f08-460b-949b-d9044f41d581/589f5c9c796d3bfb/index.m3u8
